@@ -1,0 +1,37 @@
+import { ChainType } from '@/types/guild';
+
+export type ProducerStatus = {
+  id: number;
+  producerId: number;
+  guild: boolean;
+  guildOk: boolean;
+  api: boolean;
+  apiOk: boolean;
+  history: boolean;
+  historyOk: boolean;
+  hyperion: boolean;
+  hyperionOk: boolean;
+  p2P: boolean;
+  p2pOk: boolean;
+  atomicassets: boolean;
+  atomicassetsOk: boolean;
+  pricefeed: boolean;
+  pricefeedOk: boolean;
+  cpu: number | null;
+  chain: ChainType;
+  timestamp: string;
+  producerName: string;
+};
+
+export type Producer = {
+  id: number;
+  name: string;
+  website: string;
+  chainJsonUrl: string;
+  jsonUrl: string;
+  logoSvg: string;
+  logo256: string;
+  chain: string;
+  top21: boolean;
+  countryCode: string;
+};
