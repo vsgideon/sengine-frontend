@@ -35,3 +35,19 @@ export type Producer = {
   top21: boolean;
   countryCode: string;
 };
+
+type State = {
+  date: string;
+  value: number | number[];
+};
+
+export type ProducerStats = {
+  guild: State[];
+  api: State[];
+  history: State[];
+  hyperion: State[];
+  p2p: State[];
+  atomicassets: State[];
+  pricefeed: State[];
+  total_tests: State[];
+};

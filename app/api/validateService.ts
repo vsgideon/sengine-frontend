@@ -7,8 +7,6 @@ const apiClient = getClient({
 });
 
 const validateService = (serviceId: number): Promise<ValidateServiceResponse> => {
-  console.log('serviceId :', serviceId);
-
   return apiClient.get(`/validate-services/${serviceId}`).then((response) => response);
 };
 

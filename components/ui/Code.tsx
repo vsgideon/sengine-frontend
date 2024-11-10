@@ -3,7 +3,7 @@ import { ReactNode } from 'react';
 
 const Code = ({ children }: { children: ReactNode }) => {
   return (
-    <code className="text-xs inline-flex text-left items-center space-x-4 bg-gray-200 rounded-lg p-2">
+    <code className="text-xs inline-flex text-left items-center space-x-4 bg-gray-200 dark:bg-slate-950 rounded-lg p-2">
       <span className="flex gap-4">
         <span className="flex-1">{children}</span>
       </span>

@@ -55,7 +55,10 @@ const ResponseSection = ({
       </div>
       <div className="flex gap-4">
         <div className="w-20 ">
-          <Badge bgColor="bg-gray-100" className="px-2 py-1 rounded-md text-xs text-inherit">
+          <Badge
+            bgColor="bg-gray-100"
+            className="px-2 py-1 rounded-md text-xs text-inherit bg-gray-100 dark:bg-slate-500"
+          >
             Duration
           </Badge>
         </div>

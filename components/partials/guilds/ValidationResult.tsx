@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { ValidateServiceResponse } from '@/types/TestResult';
-import SimpleCard from '@/components/ui/SimpleCard';
+import { SimpleCard, SimpleCardHeadline } from '@/components/ui/SimpleCard';
 import ValidationItem from '@/components/partials/guilds/GuildValidationItem';
 
 interface Props {
@@ -20,14 +20,13 @@ const ValidationSection = ({
   nodeType?: string;
   sectionId: string;
 }) => {
-  // eslint-disable-next-line no-console
-  console.log('results :', results);
-
   if (!results || results.length === 0) return null;
 
   return (
     <SimpleCard className="p-0" id={sectionId}>
-      <h3 className="mb-4 text-2xl p-6">{title}</h3>
+      <SimpleCardHeadline className="mb-4 text-2xl p-6 bg-gray-50 dark:bg-slate-700 rounded-t-sm">
+        {title}
+      </SimpleCardHeadline>
       {Array.isArray(results) ? (
         <div className="flex flex-col gap-2">
           {results.map((validation, index) => (
@@ -36,7 +35,7 @@ const ValidationSection = ({
         </div>
       ) : (
         Object.keys(results).map((url) => (
-          <div key={url} className="m-4 bg-gray-50 dark:bg-slate-700">
+          <div key={url} className="m-4 bg-gray-50 dark:bg-slate-900">
             <div className="flex gap-6 items-center p-6 mb-4">
               <h3 className="text-2xl">{nodeType} Node</h3>
               <div className="text-gray-400">{url}</div>
@@ -70,8 +69,6 @@ const ValidationResult = ({ validationResult }: Props) => {
   }, []);
 
   if (!validationResult) return null;
-  // eslint-disable-next-line no-console
-  console.log('validationResult.pricefeed :', validationResult.pricefeed);
 
   const {
     guild: { null: guildResults },
@@ -82,7 +79,6 @@ const ValidationResult = ({ validationResult }: Props) => {
     'hyperion-v2': hyperionResult,
     'atomic-assets-api': atomicResult,
   } = validationResult;
-  // eslint-disable-next-line no-console
 
   const sections = [
     { id: 'guild', title: 'Guild', results: guildResults },
@@ -95,7 +91,7 @@ const ValidationResult = ({ validationResult }: Props) => {
   ];
 
   const NavigationLink = ({ id, label }: { id: string; label: string }) => (
-    <a href={`#${id}`} className={`p-4 rounded-sm ${activeSection === id ? 'bg-gray-100 dark:bg-slate-700' : ''}`}>
+    <a href={`#${id}`} className={`p-4 rounded-md ${activeSection === id ? 'bg-gray-100 dark:bg-slate-700' : ''}`}>
       {label}
     </a>
   );

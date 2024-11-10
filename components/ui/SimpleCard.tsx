@@ -7,7 +7,7 @@ interface Props {
   id?: string;
 }
 
-const SimpleCard = ({ className, children, id }: Props) => {
+export const SimpleCard = ({ className, children, id }: Props) => {
   return (
     <section
       id={id}
@@ -21,4 +21,13 @@ const SimpleCard = ({ className, children, id }: Props) => {
   );
 };
 
-export default SimpleCard;
+export const SimpleCardHeadline = ({ children, className }: Props) => (
+  <div
+    className={twMerge(
+      'space-y-1.5 p-6 border-b border-solid border-default-200 dark:border-slate-600 mb-6',
+      className,
+    )}
+  >
+    {children}
+  </div>
+);

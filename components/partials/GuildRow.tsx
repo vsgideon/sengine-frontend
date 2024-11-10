@@ -7,7 +7,7 @@ import Icon from '@/components/ui/Icon';
 import { Guild } from '@/types/guild';
 import Image from 'next/image';
 import Skeleton from '@/components/ui/Skeleton';
-import SimpleCard from '@/components/ui/SimpleCard';
+import { SimpleCard } from '@/components/ui/SimpleCard';
 
 interface Props {
   guild: Guild;

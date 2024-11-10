@@ -77,7 +77,7 @@ export default function RootLayout({ children }) {
       )}
       <div className={`content-wrapper transition-all duration-150 ${width > 1280 ? switchHeaderClass() : ''}`}>
         {/* md:min-h-screen will h-full*/}
-        <div className="page-content   page-min-height  ">
+        <div className="page-content page-min-height">
           <div className={contentWidth === 'boxed' ? 'container mx-auto' : 'container-fluid'}>
             <motion.div
               key={location}
