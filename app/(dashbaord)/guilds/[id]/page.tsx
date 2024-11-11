@@ -21,11 +21,11 @@ export const metadata = {
 
 function EndpointState({ icon, name, value, bgColor }: { icon: string; name: string; value: string, bgColor?: string; }) {
   return (
-    <SimpleCard className={twMerge("flex flex-col items-center p-2 border border-success-200 bg-success-50", bgColor)}>
+    <div className={twMerge("flex flex-col items-center p-2 border border-success-200 bg-success-50", bgColor)}>
       <Icon icon={icon} width={56} className="w-8 lg:w-14 mb-2 text-success-600" />
       <div className="text-sm lg:text-base font-medium">{name}</div>
       <div className="text-xs lg:text-sm">{value}</div>
-    </SimpleCard>
+    </div>
   );
 }
 
@@ -63,23 +63,23 @@ const ValidationPage = async ({ params: { id } }: SubPageProps) => {
             </Link>
           </div>
         </div>
-        <div className="grid grid-cols-3 lg:grid-cols-7 gap-6">
-          <EndpointState icon="token:guild" name="Guild" value={`${producerValidationResult.guildOk}%`} />
-          <EndpointState icon="dashicons:rest-api" name="Seed" value={`${producerValidationResult.p2pOk}%`} />
-          <EndpointState icon="tabler:api" name="API" value="100%" />
-          <EndpointState icon="arcticons:hyperion" name="Hyperion" value={`${producerValidationResult.hyperionOk}%`} />
-          <EndpointState icon="ic:baseline-history" name="History" value={`${producerValidationResult.historyOk}%`} />
-          <EndpointState
-            icon="hugeicons:atomic-power"
-            name="Atomic"
-            value={`${producerValidationResult.atomicassetsOk}%`}
-          />
-          <EndpointState
-            icon="material-symbols:rss-feed-rounded"
-            name="Pricefeed"
-            value={`${producerValidationResult.pricefeedOk}%`}
-          />
-        </div>
+        <SimpleCard className="grid grid-cols-3 lg:grid-cols-7 gap-6">
+            <EndpointState icon="token:guild" name="Guild" value={`${producerValidationResult.guildOk}%`} />
+            <EndpointState icon="dashicons:rest-api" name="Seed" value={`${producerValidationResult.p2pOk}%`} />
+            <EndpointState icon="tabler:api" name="API" value="100%" />
+            <EndpointState icon="arcticons:hyperion" name="Hyperion" value={`${producerValidationResult.hyperionOk}%`} />
+            <EndpointState icon="ic:baseline-history" name="History" value={`${producerValidationResult.historyOk}%`} />
+            <EndpointState
+              icon="hugeicons:atomic-power"
+              name="Atomic"
+              value={`${producerValidationResult.atomicassetsOk}%`}
+            />
+            <EndpointState
+              icon="material-symbols:rss-feed-rounded"
+              name="Pricefeed"
+              value={`${producerValidationResult.pricefeedOk}%`}
+            />
+        </SimpleCard>
       </section>
       <section className="grid grid-cols-2 gap-8">
         <SimpleCard></SimpleCard>
