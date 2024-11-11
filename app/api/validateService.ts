@@ -6,8 +6,9 @@ const apiClient = getClient({
   extractResponseData: true,
 });
 
-const validateService = (serviceId: number): Promise<ValidateServiceResponse> => {
-  return apiClient.get(`/validate-services/${serviceId}`).then((response) => response);
+const validateService = async (serviceId: number): Promise<ValidateServiceResponse> => {
+  const response = await apiClient.get(`/validate-services/${serviceId}`);
+  return response as unknown as ValidateServiceResponse;
 };
 
 export default validateService;

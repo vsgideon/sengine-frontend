@@ -7,6 +7,9 @@ import { Guild } from '@/types/guild';
 const HomePage = async () => {
   const latestResults = await getLatestResult('mainnet');
   const producers = await getProducers();
+
+  console.log(latestResults);
+
   const guilds: Array<Guild> = mapToGuilds(latestResults, producers);
   return (
     <div className="flex flex-col gap-2">

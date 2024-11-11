@@ -7,9 +7,10 @@ const apiClient = getClient({
   extractResponseData: true,
 });
 
-const getLatestResult = (chain: ChainType): Promise<Array<ProducerStatus>> => {
+const getLatestResult = async (chain: ChainType): Promise<Array<ProducerStatus>> => {
   const queryParams = chain ? `?chain=${chain}` : '';
-  return apiClient.get(`/latest-results${queryParams}`).then((response) => response);
+  const response = await apiClient.get(`/latest-results${queryParams}`);
+  return response as unknown as Array<ProducerStatus>;
 };
 
 export default getLatestResult;

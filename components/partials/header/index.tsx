@@ -57,7 +57,7 @@ const Header = ({ className = 'custom-class' }: Props) => {
       <div
         className={`app-header md:px-6 px-[15px]  dark:bg-slate-800 shadow-base dark:shadow-base3 bg-slate-800
         ${borderSwicthClass()}
-             ${menuType === 'horizontal' && width > breakpoints.xl ? 'py-1' : 'md:py-6 py-3'}
+             ${menuType === 'horizontal' && width > Number(breakpoints.xl) ? 'py-1' : 'md:py-6 py-3'}
         `}
       >
         <div className="flex justify-between items-center h-full">
@@ -65,14 +65,14 @@ const Header = ({ className = 'custom-class' }: Props) => {
 
           {menuType === 'vertical' && (
             <div className="flex items-center md:space-x-4 space-x-2 rtl:space-x-reverse">
-              {collapsed && width >= breakpoints.xl && (
+              {collapsed && width >= Number(breakpoints.xl) && (
                 <button className="text-xl text-slate-900 dark:text-white" onClick={() => setMenuCollapsed(!collapsed)}>
                   {isRtl ? <Icon icon="akar-icons:arrow-left" /> : <Icon icon="akar-icons:arrow-right" />}
                 </button>
               )}
-              {width < breakpoints.xl && <Logo />}
+              {width < Number(breakpoints.xl) && <Logo />}
               {/* open mobile menu handlaer*/}
-              {width < breakpoints.xl && width >= breakpoints.md && (
+              {width < Number(breakpoints.xl) && width >= Number(breakpoints.md) && (
                 <div className="cursor-pointer text-slate-900 dark:text-white text-2xl" onClick={handleOpenMobileMenu}>
                   <Icon icon="heroicons-outline:menu-alt-3" />
                 </div>
@@ -86,11 +86,11 @@ const Header = ({ className = 'custom-class' }: Props) => {
             </div>
           )}
           {/*  Horizontal  Main Menu */}
-          {menuType === 'horizontal' && width >= breakpoints.xl ? <HorizentalMenu /> : null}
+          {menuType === 'horizontal' && width >= Number(breakpoints.xl) ? <HorizentalMenu /> : null}
           {/* Nav Tools  */}
           <div className="nav-tools flex items-center lg:space-x-6 space-x-3 rtl:space-x-reverse">
             <SwitchDark />
-            {width <= breakpoints.md && (
+            {width <= Number(breakpoints.md) && (
               <div className="cursor-pointer text-white dark:text-white text-2xl" onClick={handleOpenMobileMenu}>
                 <Icon icon="heroicons-outline:menu-alt-3" />
               </div>

@@ -19,7 +19,7 @@ import useSkin from '@/hooks/useSkin';
 import Loading from '@/components/Loading';
 import useNavbarType from '@/hooks/useNavbarType';
 import { motion } from 'framer-motion';
-export default function RootLayout({ children }) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   const { width, breakpoints } = useWidth();
   const [collapsed] = useSidebar();
   const [isRtl] = useRtl();
@@ -59,17 +59,17 @@ export default function RootLayout({ children }) {
       `}
     >
       <ToastContainer />
-      <Header className={width > breakpoints.xl ? switchHeaderClass() : ''} />
-      {menuType === 'vertical' && width > breakpoints.xl && !menuHidden && <Sidebar />}
+      <Header className={width > Number(breakpoints.xl) ? switchHeaderClass() : ''} />
+      {menuType === 'vertical' && width > Number(breakpoints.xl) && !menuHidden && <Sidebar />}
       <MobileMenu
         className={`${
-          width < breakpoints.xl && mobileMenu
+          width < Number(breakpoints.xl) && mobileMenu
             ? 'left-0 visible opacity-100  z-[9999]'
             : 'left-[-300px] invisible opacity-0  z-[-999] '
         }`}
       />
       {/* mobile menu overlay*/}
-      {width < breakpoints.xl && mobileMenu && (
+      {width < Number(breakpoints.xl) && mobileMenu && (
         <div
           className="overlay bg-slate-900/50 backdrop-filter backdrop-blur-sm opacity-100 fixed inset-0 z-[999]"
           onClick={() => setMobileMenu(false)}
@@ -109,7 +109,7 @@ export default function RootLayout({ children }) {
           </div>
         </div>
       </div>
-      <Footer className={width > breakpoints.xl ? switchHeaderClass() : ''} />
+      <Footer className={width > Number(breakpoints.xl) ? switchHeaderClass() : ''} />
     </div>
   );
 }

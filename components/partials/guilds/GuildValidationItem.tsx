@@ -80,7 +80,7 @@ const RequestSection: React.FC<RequestSectionProps> = ({ requestType, url, paylo
     />
     {payload && (
       <InfoRow
-        badge={<StyledBadge label="Payload" bgColor="bg-gray-100" className="text-inherit" />}
+        badge={<StyledBadge label="Payload" bgColor="bg-gray-100" className="text-inherit " />}
         content={<Code>{payload}</Code>}
       />
     )}

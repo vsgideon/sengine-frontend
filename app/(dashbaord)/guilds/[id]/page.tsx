@@ -12,16 +12,17 @@ import ValidationResult from '@/components/partials/guilds/ValidationResult';
 import validateProducer from '@/app/api/validateProducer';
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
+import { twMerge } from 'tailwind-merge';
 
 export const metadata = {
   title: 'ValidationPage',
   description: 'ValidationPage description',
 };
 
-function EndpointState({ icon, name, value }: { icon: string; name: string; value: string }) {
+function EndpointState({ icon, name, value, bgColor }: { icon: string; name: string; value: string, bgColor?: string; }) {
   return (
-    <SimpleCard className="flex flex-col items-center p-2">
-      <Icon icon={icon} width={56} className="w-8 lg:w-14 mb-2 text-gray-500" />
+    <SimpleCard className={twMerge("flex flex-col items-center p-2 border border-success-200 bg-success-50", bgColor)}>
+      <Icon icon={icon} width={56} className="w-8 lg:w-14 mb-2 text-success-600" />
       <div className="text-sm lg:text-base font-medium">{name}</div>
       <div className="text-xs lg:text-sm">{value}</div>
     </SimpleCard>
@@ -42,7 +43,6 @@ const ValidationPage = async ({ params: { id } }: SubPageProps) => {
     endDate: CURRENT_DATE.toDate().toISOString(),
   });
 
-  console.log(missingBlocks);
   return (
     <div className="flex flex-col gap-12">
       <section className="mt-8">

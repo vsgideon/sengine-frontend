@@ -13,10 +13,9 @@ interface Params {
   chain?: string;
 }
 
-const getProducerStats = ({ id, startDate, endDate, chain = 'mainnet' }: Params): Promise<ProducerStats> => {
-  return apiClient
-    .get(`/producer-stats/${id}?start_date=${startDate}&end_date=${endDate}&chain=${chain}`)
-    .then((response) => response);
-};
+const getProducerStats = async ({ id, startDate, endDate, chain = 'mainnet' }: Params): Promise<ProducerStats> => {
+  const response = await apiClient.get(`/producer-stats/${id}?start_date=${startDate}&end_date=${endDate}&chain=${chain}`);
+  return response as unknown as ProducerStats;
+};;
 
 export default getProducerStats;

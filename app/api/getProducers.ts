@@ -6,8 +6,9 @@ const apiClient = getClient({
   extractResponseData: true,
 });
 
-const getProducers = (): Promise<Array<Producer>> => {
-  return apiClient.get('/producers').then((response) => response);
-};
+const getProducers = async (): Promise<Array<Producer>> => {
+  const response = await apiClient.get<Array<Producer>>('/producers');
+  return response as unknown as Array<Producer>;
+};;
 
 export default getProducers;
