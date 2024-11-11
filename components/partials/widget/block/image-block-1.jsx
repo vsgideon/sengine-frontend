@@ -1,4 +1,4 @@
-"use client"
+'use client';
 const ImageBlock1 = () => {
   return (
     <div
@@ -8,9 +8,7 @@ const ImageBlock1 = () => {
       }}
     >
       <div className="max-w-[169px]">
-        <div className="text-xl font-medium text-slate-900 mb-2">
-          Upgrade your Dashcode
-        </div>
+        <div className="text-xl font-medium text-slate-900 mb-2">Upgrade your Dashcode</div>
         <p className="text-sm text-slate-800">Pro plan for better results</p>
       </div>
       <div className="absolute top-1/2 -translate-y-1/2 ltr:right-6 rtl:left-6 mt-2 h-12 w-12 bg-white text-slate-900 rounded-full text-xs font-medium flex flex-col items-center justify-center">

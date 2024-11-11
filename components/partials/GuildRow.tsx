@@ -3,11 +3,11 @@
 import Badge from '@/components/ui/Badge';
 import Link from 'next/link';
 import ServiceState from '@/components/partials/ServiceState';
-import Icon from '@/components/ui/Icon';
 import { Guild } from '@/types/guild';
 import Image from 'next/image';
 import Skeleton from '@/components/ui/Skeleton';
 import { SimpleCard } from '@/components/ui/SimpleCard';
+import { Icon } from '@iconify/react';
 
 interface Props {
   guild: Guild;

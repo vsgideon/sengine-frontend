@@ -19,6 +19,7 @@ const validateProducer = ({
   endDate,
   chain = 'mainnet',
 }: ValidateProducerParams): Promise<ProducerStatus> => {
+  console.log(`/validate-producer/${id}?start_date=${startDate}&end_date=${endDate}&chain=${chain}`);
   return apiClient
     .get(`/validate-producer/${id}?start_date=${startDate}&end_date=${endDate}&chain=${chain}`)
     .then((response) => response);

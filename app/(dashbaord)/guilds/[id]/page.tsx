@@ -36,19 +36,16 @@ const ValidationPage = async ({ params: { id } }: SubPageProps) => {
     startDate: DATE_LAST_30_DAYS.toDate().toISOString(),
     endDate: CURRENT_DATE.toDate().toISOString(),
   });
-
+  console.log(producer);
   const producerValidationResult = await validateProducer({
     id: producer.id,
     startDate: DATE_LAST_30_DAYS.toDate().toISOString(),
     endDate: CURRENT_DATE.toDate().toISOString(),
   });
 
-  // eslint-disable-next-line no-console
-  console.log('producerValidationResult :', producerValidationResult);
-
   return (
-    <div className="flex flex-col gap-8">
-      <section>
+    <div className="flex flex-col gap-12">
+      <section className="mt-8">
         <div className="flex justify-between mb-4 gap-2">
           <div className="flex items-center gap-2">
             <h3 className="text-2xl ">{producer.name}</h3>
@@ -62,7 +59,7 @@ const ValidationPage = async ({ params: { id } }: SubPageProps) => {
           </div>
           <div>
             <Link href={`/stats/guild/${producer.name}`}>
-              <Button>Show Statistics</Button>
+              <Button size='small'>Show Statistics</Button>
             </Link>
           </div>
         </div>
@@ -78,9 +75,11 @@ const ValidationPage = async ({ params: { id } }: SubPageProps) => {
           <EndpointState icon="lucide:blocks" name="Missed blocks" value="100%" />
         </div>
       </section>
-      <section className="grid grid-cols-2">
-        <div></div>
-        <MissingBlocksChart data={buildMissedBlockData(missingBlocks.data)} />
+      <section className="grid grid-cols-2 gap-8">
+        <SimpleCard></SimpleCard>
+        <SimpleCard>
+          <MissingBlocksChart data={buildMissedBlockData(missingBlocks.data)} />
+        </SimpleCard>
       </section>
       <ValidationResult validationResult={serviceValidationResponse} />
     </div>

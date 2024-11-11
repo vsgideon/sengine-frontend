@@ -36,10 +36,8 @@ const MissingBlocksChart = ({ data }: { data: Array<{}> }) => {
   const [isDark] = useDarkMode();
 
   return (
-    <div className="small-chart">
-      <div className="small-chart">
         <ResponsiveContainer width="100%" height={350}>
-          <BarChart height={300} data={data} barSize={36}>
+          <BarChart height={350} data={data} barSize={36}>
             <CartesianGrid strokeDasharray="1 1" stroke={isDark ? '#334155' : '#e2e8f0'} />
             <XAxis
               dataKey="date"
@@ -62,8 +60,6 @@ const MissingBlocksChart = ({ data }: { data: Array<{}> }) => {
             />
           </BarChart>
         </ResponsiveContainer>
-      </div>
-    </div>
   );
 };
 

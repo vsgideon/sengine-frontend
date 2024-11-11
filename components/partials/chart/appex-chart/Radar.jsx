@@ -1,16 +1,16 @@
-import dynamic from "next/dynamic";
-const Chart = dynamic(() => import("react-apexcharts"), { ssr: false });
-import useDarkMode from "@/hooks/useDarkMode";
+import dynamic from 'next/dynamic';
+const Chart = dynamic(() => import('react-apexcharts'), { ssr: false });
+import useDarkMode from '@/hooks/useDarkMode';
 
 const Radar = () => {
   const [isDark] = useDarkMode();
   const series = [
     {
-      name: "Option A",
+      name: 'Option A',
       data: [41, 64, 81, 60, 42, 42, 33, 23],
     },
     {
-      name: "Option B",
+      name: 'Option B',
       data: [65, 46, 42, 25, 58, 63, 76, 43],
     },
   ];
@@ -29,10 +29,10 @@ const Radar = () => {
     },
     legend: {
       show: true,
-      fontSize: "14px",
-      fontFamily: "Inter",
+      fontSize: '14px',
+      fontFamily: 'Inter',
       labels: {
-        colors: isDark ? "#CBD5E1" : "#475569",
+        colors: isDark ? '#CBD5E1' : '#475569',
       },
     },
     yaxis: {
@@ -40,16 +40,7 @@ const Radar = () => {
     },
     //colors: [chartColors.donut.series1, chartColors.donut.series3],
     xaxis: {
-      categories: [
-        "Battery",
-        "Brand",
-        "Camera",
-        "Memory",
-        "Storage",
-        "Display",
-        "OS",
-        "Price",
-      ],
+      categories: ['Battery', 'Brand', 'Camera', 'Memory', 'Storage', 'Display', 'OS', 'Price'],
     },
     fill: {
       opacity: [1, 0.8],

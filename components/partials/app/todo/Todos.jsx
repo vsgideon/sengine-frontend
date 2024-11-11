@@ -1,9 +1,9 @@
-import React from "react";
-import Icon from "@/components/ui/Icon";
-import Tooltip from "@/components/ui/Tooltip";
-import Checkbox from "@/components/ui/Checkbox";
-import { useDispatch, useSelector } from "react-redux";
-import { deleteTodo, editTodo, isCheck, isFaveCheck } from "./store";
+import React from 'react';
+import Icon from '@/components/ui/Icon';
+import Tooltip from '@/components/ui/Tooltip';
+import Checkbox from '@/components/ui/Checkbox';
+import { useDispatch, useSelector } from 'react-redux';
+import { deleteTodo, editTodo, isCheck, isFaveCheck } from './store';
 
 const Tasks = ({ todo }) => {
   const { id, title, image, isDone, category, isfav } = todo;
@@ -33,28 +33,17 @@ const Tasks = ({ todo }) => {
         </div>
 
         <label>
-          <input
-            type="checkbox"
-            className="hidden"
-            checked={fav}
-            onChange={handleFav(id)}
-          />
+          <input type="checkbox" className="hidden" checked={fav} onChange={handleFav(id)} />
           {isfav ? (
-            <Icon
-              icon="heroicons:star-20-solid"
-              className="text-xl leading-[1] cursor-pointer text-[#FFCE30]"
-            />
+            <Icon icon="heroicons:star-20-solid" className="text-xl leading-[1] cursor-pointer text-[#FFCE30]" />
           ) : (
-            <Icon
-              icon="heroicons:star"
-              className="text-xl leading-[1] cursor-pointer opacity-40 dark:text-white"
-            />
+            <Icon icon="heroicons:star" className="text-xl leading-[1] cursor-pointer opacity-40 dark:text-white" />
           )}
         </label>
 
         <span
           className={` ${
-            isDone ? "line-through dark:text-slate-300" : ""
+            isDone ? 'line-through dark:text-slate-300' : ''
           } flex-1 text-sm text-slate-600 dark:text-slate-300 truncate`}
         >
           {title}
@@ -67,15 +56,11 @@ const Tasks = ({ todo }) => {
                 <div
                   key={i}
                   className={` ${
-                    isDone ? " opacity-40" : " opacity-100"
+                    isDone ? ' opacity-40' : ' opacity-100'
                   } h-6 w-6 rounded-full ring-1 ring-secondary-500`}
                 >
                   <Tooltip placement="top" arrow content={img.label}>
-                    <img
-                      src={img.image}
-                      alt={img.label}
-                      className="w-full h-full rounded-full"
-                    />
+                    <img src={img.image} alt={img.label} className="w-full h-full rounded-full" />
                   </Tooltip>
                 </div>
               ))}
@@ -85,21 +70,11 @@ const Tasks = ({ todo }) => {
                 <span
                   className={` bg-opacity-20 capitalize font-normal text-xs leading-4 px-[10px] py-[2px] rounded-full inline-block
             
-             ${cta.value === "team" ? "bg-danger-500 text-danger-500" : ""}
-                  ${
-                    cta.value === "low" ? "bg-success-500 text-success-500" : ""
-                  }
-                  ${
-                    cta.value === "medium"
-                      ? "bg-warning-500 text-warning-500"
-                      : ""
-                  }
-                  ${
-                    cta.value === "high"
-                      ? "bg-primary-500 text-primary-500"
-                      : ""
-                  }
-                  ${cta.value === "update" ? "bg-info-500 text-info-500" : ""}
+             ${cta.value === 'team' ? 'bg-danger-500 text-danger-500' : ''}
+                  ${cta.value === 'low' ? 'bg-success-500 text-success-500' : ''}
+                  ${cta.value === 'medium' ? 'bg-warning-500 text-warning-500' : ''}
+                  ${cta.value === 'high' ? 'bg-primary-500 text-primary-500' : ''}
+                  ${cta.value === 'update' ? 'bg-info-500 text-info-500' : ''}
             `}
                 >
                   {cta.label}
@@ -107,11 +82,7 @@ const Tasks = ({ todo }) => {
               </div>
             ))}
 
-            <button
-              type="button"
-              className="text-slate-400"
-              onClick={() => dispatch(editTodo(todo))}
-            >
+            <button type="button" className="text-slate-400" onClick={() => dispatch(editTodo(todo))}>
               <Icon icon="heroicons-outline:pencil-alt" />
             </button>
             <button

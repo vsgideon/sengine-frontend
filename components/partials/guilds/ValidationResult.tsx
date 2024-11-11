@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ValidateServiceResponse } from '@/types/TestResult';
 import { SimpleCard, SimpleCardHeadline } from '@/components/ui/SimpleCard';
 import ValidationItem from '@/components/partials/guilds/GuildValidationItem';
@@ -52,20 +52,46 @@ const ValidationSection = ({
 
 const ValidationResult = ({ validationResult }: Props) => {
   const [activeSection, setActiveSection] = useState<string | null>('guild');
+  const [isSticky, setIsSticky] = useState(false);
+  const stickyRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // Observer for sections
     const sections = document.querySelectorAll('section[id]');
-    const observer = new IntersectionObserver(
+    const sectionObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) setActiveSection(entry.target.id);
         });
       },
-      { threshold: 0.1 },
+      { threshold: 0.1 }
     );
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    sections.forEach((section) => sectionObserver.observe(section));
+
+    // Scroll handler for sticky detection
+    const handleScroll = () => {
+      if (containerRef.current && stickyRef.current) {
+        const containerRect = containerRef.current.getBoundingClientRect();
+        const stickyRect = stickyRef.current.getBoundingClientRect();
+        const offset = 24; // Offset for mt-24
+
+        if (containerRect.top <= offset) {
+          setIsSticky(true);
+        } else {
+          setIsSticky(false);
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll(); // Initial check
+
+    return () => {
+      sectionObserver.disconnect();
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   if (!validationResult) return null;
@@ -91,15 +117,18 @@ const ValidationResult = ({ validationResult }: Props) => {
   ];
 
   const NavigationLink = ({ id, label }: { id: string; label: string }) => (
-    <a href={`#${id}`} className={`p-4 rounded-md ${activeSection === id ? 'bg-gray-100 dark:bg-slate-700' : ''}`}>
+    <a
+      href={`#${id}`}
+      className={`p-4 rounded-md ${activeSection === id ? 'bg-gray-100 dark:bg-slate-700' : ''}`}
+    >
       {label}
     </a>
   );
 
   return (
-    <section className="grid grid-cols-5 gap-6">
+    <section className="grid grid-cols-5 gap-4">
       <div className="col-span-4">
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-4">
           {sections.map(({ id, title, results, nodeType }) => (
             <section id={id} key={id}>
               <ValidationSection title={title} results={results} sectionId={id} nodeType={nodeType} />
@@ -107,8 +136,13 @@ const ValidationResult = ({ validationResult }: Props) => {
           ))}
         </div>
       </div>
-      <div className="col-span-1">
-        <div className="sticky top-0">
+      <div ref={containerRef} className="col-span-1">
+        <div
+          ref={stickyRef}
+          className={`transition-all duration-300 ${
+            isSticky ? 'sticky top-24' : ''
+          }`}
+        >
           <SimpleCard className="flex flex-col gap-2 p-2">
             {sections.map(({ id, title }) => (
               <NavigationLink key={id} id={id} label={title} />

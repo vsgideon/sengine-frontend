@@ -1,22 +1,22 @@
-"use client"
-import dynamic from "next/dynamic";
-const Chart = dynamic(() => import("react-apexcharts"), { ssr: false });
-import useDarkMode from "@/hooks/useDarkMode";
-import { colors } from "@/constant/data";
+'use client';
+import dynamic from 'next/dynamic';
+const Chart = dynamic(() => import('react-apexcharts'), { ssr: false });
+import useDarkMode from '@/hooks/useDarkMode';
+import { colors } from '@/constant/data';
 
 const StackBarChart = ({ height = 410 }) => {
   const [isDark] = useDarkMode();
   const series = [
     {
-      name: "Sales qualified",
+      name: 'Sales qualified',
       data: [44, 55, 57, 56, 61, 58, 63, 60, 66],
     },
     {
-      name: "Meeting",
+      name: 'Meeting',
       data: [76, 85, 101, 98, 87, 105, 91, 114, 94],
     },
     {
-      name: "In negotiation",
+      name: 'In negotiation',
       data: [35, 41, 36, 26, 45, 48, 52, 53, 41],
     },
   ];
@@ -30,16 +30,16 @@ const StackBarChart = ({ height = 410 }) => {
     plotOptions: {
       bar: {
         horizontal: false,
-        endingShape: "rounded",
-        columnWidth: "55%",
+        endingShape: 'rounded',
+        columnWidth: '55%',
       },
     },
     legend: {
       show: true,
-      position: "bottom",
-      horizontalAlign: "center",
-      fontSize: "12px",
-      fontFamily: "Inter",
+      position: 'bottom',
+      horizontalAlign: 'center',
+      fontSize: '12px',
+      fontFamily: 'Inter',
       offsetY: 0,
       markers: {
         width: 6,
@@ -53,7 +53,7 @@ const StackBarChart = ({ height = 410 }) => {
         vertical: 0,
       },
       labels: {
-        colors: isDark ? "#CBD5E1" : "#475569",
+        colors: isDark ? '#CBD5E1' : '#475569',
       },
     },
 
@@ -63,35 +63,25 @@ const StackBarChart = ({ height = 410 }) => {
     stroke: {
       show: true,
       width: 2,
-      colors: ["transparent"],
+      colors: ['transparent'],
     },
 
     yaxis: {
       labels: {
         style: {
-          colors: isDark ? "#CBD5E1" : "#475569",
-          fontFamily: "Inter",
+          colors: isDark ? '#CBD5E1' : '#475569',
+          fontFamily: 'Inter',
         },
       },
     },
 
     xaxis: {
-      categories: [
-        "Feb",
-        "Mar",
-        "Apr",
-        "May",
-        "Jun",
-        "Jul",
-        "Aug",
-        "Sep",
-        "Oct",
-      ],
+      categories: ['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
       labels: {
         offsetY: -3,
         style: {
-          colors: isDark ? "#CBD5E1" : "#475569",
-          fontFamily: "Inter",
+          colors: isDark ? '#CBD5E1' : '#475569',
+          fontFamily: 'Inter',
         },
       },
       axisBorder: {
@@ -108,16 +98,16 @@ const StackBarChart = ({ height = 410 }) => {
     tooltip: {
       y: {
         formatter: function (val) {
-          return "$ " + val + " thousands";
+          return '$ ' + val + ' thousands';
         },
       },
     },
     colors: [colors.primary, colors.info, colors.warning],
     grid: {
       show: true,
-      borderColor: isDark ? "#334155" : "#E2E8F0",
+      borderColor: isDark ? '#334155' : '#E2E8F0',
       strokeDashArray: 10,
-      position: "back",
+      position: 'back',
     },
   };
   return (

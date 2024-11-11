@@ -1,40 +1,24 @@
-import { SubPageProps } from '@/types/subPageProps';
 import getProducerByName from '@/app/api/getProducerByName';
-import { SimpleCard, SimpleCardHeadline } from '@/components/ui/SimpleCard';
-import { CURRENT_DATE, DATE_LAST_30_DAYS } from '@/constant/dates';
 import getProducerStats from '@/app/api/getProducerStats';
-import BarChart from '@/components/partials/chart/BarChartComponent';
+import { AvailabilityCard } from '@/components/partials/guilds/AvailabilityCard';
+import { CARD_TYPES } from '@/configs/cardConfig';
+import { CURRENT_DATE, DATE_LAST_30_DAYS } from '@/constant/dates';
+import { CardData } from '@/types/availability';
+import { SubPageProps } from '@/types/subPageProps';
 
 export const metadata = {
   title: 'StatePage',
   description: 'StatePage description',
 };
 
-type AvailabilityCardProps = {
-  title: string;
-  data: { value: number }[];
-};
-
-const AvailabilityCard = ({ title, data }: AvailabilityCardProps) => {
-  const calculateAvailability = (data: { value: number }[]) => {
-    const totalValue = data.reduce((sum, entry) => sum + entry.value, 0);
-    const maxPossibleValue = 100 * data.length;
-    return ((totalValue / maxPossibleValue) * 100).toFixed(2);
-  };
-
-  return (
-    <SimpleCard className="p-0">
-      <SimpleCardHeadline className="mb-0 text-xl font-semibold bg-gray-50 dark:bg-slate-700">
-        {title}
-      </SimpleCardHeadline>
-      <div className="flex gap-8 p-6 justify-between w-full">
-        <div className="font-semibold">Availability</div>
-        <div>{calculateAvailability(data)}%</div>
-      </div>
-      <BarChart data={data} />
-    </SimpleCard>
-  );
-};
+const createCardData = (producerStats: any): CardData[] => [
+  { title: CARD_TYPES.SEED, data: producerStats.p2p },
+  { title: CARD_TYPES.API, data: producerStats.api },
+  { title: CARD_TYPES.HISTORY, data: producerStats.history },
+  { title: CARD_TYPES.HYPERION, data: producerStats.hyperion },
+  { title: CARD_TYPES.ATOMIC, data: producerStats.atomicassets },
+  { title: CARD_TYPES.PRICEFEED, data: producerStats.pricefeed },
+];
 
 const StatePage = async ({ params: { id } }: SubPageProps) => {
   const producer = await getProducerByName(id);
@@ -45,19 +29,12 @@ const StatePage = async ({ params: { id } }: SubPageProps) => {
     endDate: CURRENT_DATE.toDate().toISOString(),
   });
 
-  const cardData = [
-    { title: 'Seed', data: producerStatsResult.p2p },
-    { title: 'Api', data: producerStatsResult.api },
-    { title: 'History', data: producerStatsResult.history },
-    { title: 'Hyperion', data: producerStatsResult.hyperion },
-    { title: 'Atomic', data: producerStatsResult.atomicassets },
-    { title: 'Pricefeed', data: producerStatsResult.pricefeed },
-  ];
+  const cardData = createCardData(producerStatsResult);
 
   return (
     <section className="grid grid-cols-3 gap-6">
       {cardData.map((card) => (
-        <AvailabilityCard key={card.title} title={card.title} data={card.data} />
+        <AvailabilityCard key={card.title} {...card} />
       ))}
     </section>
   );
