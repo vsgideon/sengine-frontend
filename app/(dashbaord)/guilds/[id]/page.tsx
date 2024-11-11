@@ -36,13 +36,13 @@ const ValidationPage = async ({ params: { id } }: SubPageProps) => {
     startDate: DATE_LAST_30_DAYS.toDate().toISOString(),
     endDate: CURRENT_DATE.toDate().toISOString(),
   });
-  console.log(producer);
   const producerValidationResult = await validateProducer({
     id: producer.id,
     startDate: DATE_LAST_30_DAYS.toDate().toISOString(),
     endDate: CURRENT_DATE.toDate().toISOString(),
   });
 
+  console.log(missingBlocks);
   return (
     <div className="flex flex-col gap-12">
       <section className="mt-8">
@@ -59,20 +59,26 @@ const ValidationPage = async ({ params: { id } }: SubPageProps) => {
           </div>
           <div>
             <Link href={`/stats/guild/${producer.name}`}>
-              <Button size='small'>Show Statistics</Button>
+              <Button size="small">Show Statistics</Button>
             </Link>
           </div>
         </div>
-        <div className="grid grid-cols-3 lg:grid-cols-9 gap-4">
-          <EndpointState icon="token:guild" name="Guild" value="100%" />
-          <EndpointState icon="dashicons:rest-api" name="Seed" value="100%" />
+        <div className="grid grid-cols-3 lg:grid-cols-7 gap-6">
+          <EndpointState icon="token:guild" name="Guild" value={`${producerValidationResult.guildOk}%`} />
+          <EndpointState icon="dashicons:rest-api" name="Seed" value={`${producerValidationResult.p2pOk}%`} />
           <EndpointState icon="tabler:api" name="API" value="100%" />
-          <EndpointState icon="arcticons:hyperion" name="Hyperion" value="100%" />
-          <EndpointState icon="ic:baseline-history" name="History" value="100%" />
-          <EndpointState icon="hugeicons:atomic-power" name="Atomic" value="100%" />
-          <EndpointState icon="material-symbols:rss-feed-rounded" name="Pricefeed" value="100%" />
-          <EndpointState icon="iconoir:cpu" name="CPU" value="28ms" />
-          <EndpointState icon="lucide:blocks" name="Missed blocks" value="100%" />
+          <EndpointState icon="arcticons:hyperion" name="Hyperion" value={`${producerValidationResult.hyperionOk}%`} />
+          <EndpointState icon="ic:baseline-history" name="History" value={`${producerValidationResult.historyOk}%`} />
+          <EndpointState
+            icon="hugeicons:atomic-power"
+            name="Atomic"
+            value={`${producerValidationResult.atomicassetsOk}%`}
+          />
+          <EndpointState
+            icon="material-symbols:rss-feed-rounded"
+            name="Pricefeed"
+            value={`${producerValidationResult.pricefeedOk}%`}
+          />
         </div>
       </section>
       <section className="grid grid-cols-2 gap-8">

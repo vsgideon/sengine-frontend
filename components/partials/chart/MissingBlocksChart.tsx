@@ -36,30 +36,30 @@ const MissingBlocksChart = ({ data }: { data: Array<{}> }) => {
   const [isDark] = useDarkMode();
 
   return (
-        <ResponsiveContainer width="100%" height={350}>
-          <BarChart height={350} data={data} barSize={36}>
-            <CartesianGrid strokeDasharray="1 1" stroke={isDark ? '#334155' : '#e2e8f0'} />
-            <XAxis
-              dataKey="date"
-              tick={{ fill: isDark ? '#cbd5e1' : '#64748b' }}
-              tickLine={{ stroke: isDark ? '#cbd5e1' : '#64748b' }}
-              stroke={isDark ? '#334155' : '#e2e8f0'}
-            />
-            <YAxis
-              tick={{ fill: isDark ? '#cbd5e1' : '#64748b' }}
-              tickLine={{ stroke: isDark ? '#cbd5e1' : '#64748b' }}
-              stroke={isDark ? '#334155' : '#e2e8f0'}
-            />
-            <Tooltip content={CustomTooltip} />
-            <Bar
-              radius={[4, 4, 0, 0]}
-              stackId="a"
-              fill={colors.primary}
-              dataKey="Missed block count"
-              name="Missed Block Count"
-            />
-          </BarChart>
-        </ResponsiveContainer>
+    <ResponsiveContainer width="100%" height={350}>
+      <BarChart height={350} data={data} barSize={36}>
+        <CartesianGrid strokeDasharray="1 1" stroke={isDark ? '#334155' : '#e2e8f0'} />
+        <XAxis
+          dataKey="date"
+          tick={{ fill: isDark ? '#cbd5e1' : '#64748b' }}
+          tickLine={{ stroke: isDark ? '#cbd5e1' : '#64748b' }}
+          stroke={isDark ? '#334155' : '#e2e8f0'}
+        />
+        <YAxis
+          tick={{ fill: isDark ? '#cbd5e1' : '#64748b' }}
+          tickLine={{ stroke: isDark ? '#cbd5e1' : '#64748b' }}
+          stroke={isDark ? '#334155' : '#e2e8f0'}
+        />
+        <Tooltip content={CustomTooltip} />
+        <Bar
+          radius={[4, 4, 0, 0]}
+          stackId="a"
+          fill={colors.primary}
+          dataKey="Missed block count"
+          name="Missed Block Count"
+        />
+      </BarChart>
+    </ResponsiveContainer>
   );
 };
 

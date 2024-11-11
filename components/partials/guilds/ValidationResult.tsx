@@ -65,7 +65,7 @@ const ValidationResult = ({ validationResult }: Props) => {
           if (entry.isIntersecting) setActiveSection(entry.target.id);
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.1 },
     );
 
     sections.forEach((section) => sectionObserver.observe(section));
@@ -117,10 +117,7 @@ const ValidationResult = ({ validationResult }: Props) => {
   ];
 
   const NavigationLink = ({ id, label }: { id: string; label: string }) => (
-    <a
-      href={`#${id}`}
-      className={`p-4 rounded-md ${activeSection === id ? 'bg-gray-100 dark:bg-slate-700' : ''}`}
-    >
+    <a href={`#${id}`} className={`p-4 rounded-md ${activeSection === id ? 'bg-gray-100 dark:bg-slate-700' : ''}`}>
       {label}
     </a>
   );
@@ -137,12 +134,7 @@ const ValidationResult = ({ validationResult }: Props) => {
         </div>
       </div>
       <div ref={containerRef} className="col-span-1">
-        <div
-          ref={stickyRef}
-          className={`transition-all duration-300 ${
-            isSticky ? 'sticky top-24' : ''
-          }`}
-        >
+        <div ref={stickyRef} className={`transition-all duration-300 ${isSticky ? 'sticky top-24' : ''}`}>
           <SimpleCard className="flex flex-col gap-2 p-2">
             {sections.map(({ id, title }) => (
               <NavigationLink key={id} id={id} label={title} />

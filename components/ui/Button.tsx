@@ -1,6 +1,7 @@
 import React from 'react';
 import Icon from '@/components/ui/Icon';
 import Link from 'next/link';
+import { twMerge } from 'tailwind-merge';
 
 type ButtonSize = 'small' | 'medium' | 'big';
 
@@ -35,18 +36,18 @@ const sizeMappings: SizeMappings = {
   small: {
     button: 'px-3 py-1 text-sm',
     icon: 'text-[16px]',
-    loading: 'h-4 w-4'
+    loading: 'h-4 w-4',
   },
   medium: {
     button: 'px-4 py-2 text-base',
     icon: 'text-[20px]',
-    loading: 'h-5 w-5'
+    loading: 'h-5 w-5',
   },
   big: {
     button: 'px-6 py-3 text-lg',
     icon: 'text-[24px]',
-    loading: 'h-6 w-6'
-  }
+    loading: 'h-6 w-6',
+  },
 };
 
 const Button: React.FC<ButtonProps> = ({
@@ -103,14 +104,7 @@ const Button: React.FC<ButtonProps> = ({
             fill="none"
             viewBox="0 0 24 24"
           >
-            <circle
-              className="opacity-25"
-              cx="12"
-              cy="12"
-              r="10"
-              stroke="currentColor"
-              strokeWidth="4"
-            />
+            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
             <path
               className="opacity-75"
               fill="currentColor"
@@ -123,37 +117,28 @@ const Button: React.FC<ButtonProps> = ({
     </>
   );
 
-  const commonClasses = `btn inline-flex justify-center ${sizeConfig.button} ${
-    isLoading ? 'pointer-events-none' : ''
-  } ${disabled ? 'opacity-40 cursor-not-allowed' : ''} ${className}`;
+  const commonClasses = twMerge(
+    'btn inline-flex justify-center',
+    sizeConfig.button,
+    isLoading && 'pointer-events-none',
+    disabled && 'opacity-40 cursor-not-allowed',
+    className,
+  );
 
   return (
     <>
       {!link && !div && (
-        <button
-          type={type}
-          onClick={onClick}
-          disabled={disabled}
-          className={commonClasses}
-        >
+        <button type={type} onClick={onClick} disabled={disabled} className={commonClasses}>
           <ButtonContent />
         </button>
       )}
       {!link && div && (
-        <div
-          onClick={onClick}
-          className={commonClasses}
-          role="button"
-          tabIndex={0}
-        >
+        <div onClick={onClick} className={commonClasses} role="button" tabIndex={0}>
           <ButtonContent />
         </div>
       )}
       {link && !div && (
-        <Link
-          href={link}
-          className={commonClasses}
-        >
+        <Link href={link} className={commonClasses}>
           <ButtonContent />
         </Link>
       )}
