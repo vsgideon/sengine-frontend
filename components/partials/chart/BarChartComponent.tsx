@@ -1,6 +1,6 @@
 'use client';
 
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
 import { colors } from '@/configs/colors';
 
 const BarChartComponent = ({ data }) => (
@@ -10,7 +10,8 @@ const BarChartComponent = ({ data }) => (
       <XAxis dataKey="date" />
       <YAxis />
       <Tooltip />
-      <Bar dataKey="value" fill={colors.primary} />
+      <Legend />
+      <Bar dataKey="value" fill={colors.primary} name="Value" />
     </BarChart>
   </ResponsiveContainer>
 );

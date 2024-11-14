@@ -45,12 +45,13 @@ const MissingBlocksChart = ({ data }: { data: Array<{}> }) => {
           tickLine={{ stroke: isDark ? '#cbd5e1' : '#64748b' }}
           stroke={isDark ? '#334155' : '#e2e8f0'}
         />
-        <YAxis
-          tick={{ fill: isDark ? '#cbd5e1' : '#64748b' }}
-          tickLine={{ stroke: isDark ? '#cbd5e1' : '#64748b' }}
-          stroke={isDark ? '#334155' : '#e2e8f0'}
-        />
+        <YAxis />
         <Tooltip content={CustomTooltip} />
+        <Legend
+          wrapperStyle={{
+            paddingTop: "10px"
+          }}
+        />
         <Bar
           radius={[4, 4, 0, 0]}
           stackId="a"

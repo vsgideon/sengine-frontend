@@ -13,6 +13,8 @@ import validateProducer from '@/app/api/validateProducer';
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import { twMerge } from 'tailwind-merge';
+import CpuChart from '@/components/partials/chart/CpuChart';
+import getCpuForProducer from '@/app/api/getCpuForProducer';
 
 export const metadata = {
   title: 'ValidationPage',
@@ -50,13 +52,17 @@ const ValidationPage = async ({ params: { name }, searchParams }: PageProps) => 
   };
 
   const producer = await getProducerByName(name);
-  const [serviceValidationResponse, missingBlocks, producerValidationResult] = await Promise.all([
+  const [serviceValidationResponse, missingBlocks, producerValidationResult, cpuData] = await Promise.all([
     validateService(Number(testId)),
     getMissingBlocks({
       ownerName: producer.name,
       ...dateRange,
     }),
     validateProducer({
+      id: Number(producerId),
+      ...dateRange,
+    }),
+    getCpuForProducer({
       id: Number(producerId),
       ...dateRange,
     }),
@@ -103,7 +109,9 @@ const ValidationPage = async ({ params: { name }, searchParams }: PageProps) => 
         </SimpleCard>
       </section>
       <section className="grid grid-cols-2 gap-8">
-        <SimpleCard></SimpleCard>
+        <SimpleCard>
+          <CpuChart data={cpuData} />
+        </SimpleCard>
         <SimpleCard>
           <MissingBlocksChart data={buildMissedBlockData(missingBlocks.data)} />
         </SimpleCard>
