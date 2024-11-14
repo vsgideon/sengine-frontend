@@ -20,8 +20,8 @@ const createCardData = (producerStats: any): CardData[] => [
   { title: CARD_TYPES.PRICEFEED, data: producerStats.pricefeed },
 ];
 
-const StatePage = async ({ params: { id } }: SubPageProps) => {
-  const producer = await getProducerByName(id);
+const StatePage = async ({ params: { name } }: SubPageProps) => {
+  const producer = await getProducerByName(name);
 
   const producerStatsResult = await getProducerStats({
     id: producer.id,

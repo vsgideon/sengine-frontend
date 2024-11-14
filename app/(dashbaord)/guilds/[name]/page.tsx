@@ -19,29 +19,58 @@ export const metadata = {
   description: 'ValidationPage description',
 };
 
-function EndpointState({ icon, name, value, bgColor }: { icon: string; name: string; value: string, bgColor?: string; }) {
+interface EndpointStateProps {
+  icon: string;
+  name: string;
+  value: string;
+  bgColor?: string;
+}
+
+function EndpointState({ icon, name, value, bgColor }: EndpointStateProps) {
   return (
-    <div className={twMerge("flex flex-col items-center p-2 border border-success-200 bg-success-50", bgColor)}>
-      <Icon icon={icon} width={56} className="w-8 lg:w-14 mb-2 text-success-600" />
+    <div className={twMerge("flex flex-col items-center p-2 border bg-gray-50", bgColor)}>
+      <Icon icon={icon} width={56} className="w-8 lg:w-14 mb-2" />
       <div className="text-sm lg:text-base font-medium">{name}</div>
       <div className="text-xs lg:text-sm">{value}</div>
     </div>
   );
 }
 
-const ValidationPage = async ({ params: { id } }: SubPageProps) => {
-  const producer = await getProducerByName(id);
-  const serviceValidationResponse = await validateService(producer.id);
-  const missingBlocks = await getMissingBlocks({
-    ownerName: producer.name,
+interface PageProps extends SubPageProps {
+  searchParams: { [key: string]: string | string[] | undefined };
+}
+
+const ValidationPage = async ({ params: { name }, searchParams }: PageProps) => {
+  const testId = searchParams.id;
+  const producerId = searchParams.producer_id;
+
+  const dateRange = {
     startDate: DATE_LAST_30_DAYS.toDate().toISOString(),
     endDate: CURRENT_DATE.toDate().toISOString(),
-  });
-  const producerValidationResult = await validateProducer({
-    id: producer.id,
-    startDate: DATE_LAST_30_DAYS.toDate().toISOString(),
-    endDate: CURRENT_DATE.toDate().toISOString(),
-  });
+  };
+
+  const producer = await getProducerByName(name);
+  const [serviceValidationResponse, missingBlocks, producerValidationResult] = await Promise.all([
+    validateService(Number(testId)),
+    getMissingBlocks({
+      ownerName: producer.name,
+      ...dateRange,
+    }),
+    validateProducer({
+      id: Number(producerId),
+      ...dateRange,
+    }),
+  ]);
+
+  const endpointStates = [
+    { icon: "token:guild", name: "Guild", value: producerValidationResult.guildOk },
+    { icon: "dashicons:rest-api", name: "Seed", value: producerValidationResult.p2pOk },
+    { icon: "tabler:api", name: "API", value: 100 },
+    { icon: "arcticons:hyperion", name: "Hyperion", value: producerValidationResult.hyperionOk },
+    { icon: "ic:baseline-history", name: "History", value: producerValidationResult.historyOk },
+    { icon: "hugeicons:atomic-power", name: "Atomic", value: producerValidationResult.atomicassetsOk },
+    { icon: "material-symbols:rss-feed-rounded", name: "Pricefeed", value: producerValidationResult.pricefeedOk },
+  ];
 
   return (
     <div className="flex flex-col gap-12">
@@ -64,21 +93,13 @@ const ValidationPage = async ({ params: { id } }: SubPageProps) => {
           </div>
         </div>
         <SimpleCard className="grid grid-cols-3 lg:grid-cols-7 gap-6">
-            <EndpointState icon="token:guild" name="Guild" value={`${producerValidationResult.guildOk}%`} />
-            <EndpointState icon="dashicons:rest-api" name="Seed" value={`${producerValidationResult.p2pOk}%`} />
-            <EndpointState icon="tabler:api" name="API" value="100%" />
-            <EndpointState icon="arcticons:hyperion" name="Hyperion" value={`${producerValidationResult.hyperionOk}%`} />
-            <EndpointState icon="ic:baseline-history" name="History" value={`${producerValidationResult.historyOk}%`} />
+          {endpointStates.map((state) => (
             <EndpointState
-              icon="hugeicons:atomic-power"
-              name="Atomic"
-              value={`${producerValidationResult.atomicassetsOk}%`}
+              key={state.name}
+              {...state}
+              value={`${state.value}%`}
             />
-            <EndpointState
-              icon="material-symbols:rss-feed-rounded"
-              name="Pricefeed"
-              value={`${producerValidationResult.pricefeedOk}%`}
-            />
+          ))}
         </SimpleCard>
       </section>
       <section className="grid grid-cols-2 gap-8">

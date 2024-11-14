@@ -16,7 +16,7 @@ interface Props {
 const guildRow = ({ guild }: Props) => {
   const cpu = guild.cpu ? (guild.cpu / 1_000).toFixed(2) : null;
   return (
-    <Link href={`/guilds/${guild.producerName}`}>
+    <Link href={`/guilds/${guild.producerName}?id=${guild.id}&producer_id=${guild.producerId}`}>
       <SimpleCard className="transform transition duration-300 hover:scale-102">
         <div className="flex flex-col lg:flex-row gap-4">
           <div className="flex gap-10 lg:gap-4 w-72 ">

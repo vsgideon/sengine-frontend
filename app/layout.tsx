@@ -10,8 +10,9 @@ export const metadata = {
   description: 'WAX - Scanner.',
 };
 
+
 import ThemeProvider from './theme-provider';
-export default function RootLayout({ children }) {
+export default function RootLayout({ children }) { 
   return (
     <>
       <html lang="en" className="scroll-smooth">

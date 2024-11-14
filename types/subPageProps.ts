@@ -1,3 +1,3 @@
 export interface SubPageProps {
-  params: { id: string };
+  params: { name: string };
 }
