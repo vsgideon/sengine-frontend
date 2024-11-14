@@ -10,7 +10,6 @@ const BarChartComponent = ({ data }) => (
       <XAxis dataKey="date" />
       <YAxis />
       <Tooltip />
-      <Legend />
       <Bar dataKey="value" fill={colors.primary} name="Value" />
     </BarChart>
   </ResponsiveContainer>

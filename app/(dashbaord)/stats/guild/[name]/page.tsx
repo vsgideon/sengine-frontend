@@ -20,11 +20,16 @@ const createCardData = (producerStats: any): CardData[] => [
   { title: CARD_TYPES.PRICEFEED, data: producerStats.pricefeed },
 ];
 
-const StatePage = async ({ params: { name } }: SubPageProps) => {
-  const producer = await getProducerByName(name);
+
+interface PageProps extends SubPageProps {
+  searchParams: { [key: string]: string | string[] | undefined };
+}
+
+const StatePage = async ({ searchParams }: PageProps) => {
+  const producerId = searchParams.id;
 
   const producerStatsResult = await getProducerStats({
-    id: producer.id,
+    id: Number(producerId),
     startDate: DATE_LAST_30_DAYS.toDate().toISOString(),
     endDate: CURRENT_DATE.toDate().toISOString(),
   });

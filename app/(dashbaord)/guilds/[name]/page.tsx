@@ -93,7 +93,7 @@ const ValidationPage = async ({ params: { name }, searchParams }: PageProps) => 
             )}
           </div>
           <div>
-            <Link href={`/stats/guild/${producer.name}`}>
+            <Link href={`/stats/guild/${producer.name}?id=${producerId}`}>
               <Button size="small">Show Statistics</Button>
             </Link>
           </div>
