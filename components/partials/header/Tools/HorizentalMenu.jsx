@@ -5,9 +5,11 @@ import Icon from '@/components/ui/Icon';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { topNavbar } from '@/configs/topMenu';
+import { twMerge } from 'tailwind-merge';
 
 const HorizentalMenu = () => {
   const location = usePathname();
+
   return (
     <div className="main-menu">
       <ul>
@@ -23,9 +25,11 @@ const HorizentalMenu = () => {
               <Link href={`${item.link}`}>
                 <div className="flex flex-1 items-center space-x-[6px] rtl:space-x-reverse">
                   <span className="icon-box">
-                    <Icon icon={item.icon} />
+                    <Icon icon={item.icon} width={24} height={24} className={twMerge(location === item.link ? 'text-primary-500' : '')} />
                   </span>
-                  <div className="text-box">{item.title}</div>
+                  <div className={twMerge('text-box text-lg', location === item.link ? 'text-primary-500' : '')}>
+                    {item.title}
+                  </div>
                 </div>
               </Link>
             )}
@@ -74,16 +78,14 @@ const HorizentalMenu = () => {
                         <Link href={`${ms_item.m_childlink}`} key={ms_i}>
                           <div className="flex items-center space-x-2 text-[15px] leading-6 rtl:space-x-reverse">
                             <span
-                              className={`h-[6px] w-[6px] rounded-full border border-slate-600 dark:border-white inline-block flex-none ${
-                                location === ms_item.m_childlink ? ' bg-slate-900 dark:bg-white' : ''
-                              }`}
+                              className={`h-[6px] w-[6px] rounded-full border border-slate-600 dark:border-white inline-block flex-none ${location === ms_item.m_childlink ? ' bg-slate-900 dark:bg-white' : ''
+                                }`}
                             ></span>
                             <span
-                              className={`capitalize ${
-                                location === ms_item.m_childlink
-                                  ? ' text-slate-900 dark:text-white font-medium'
-                                  : 'text-slate-600 dark:text-slate-300'
-                              }`}
+                              className={`capitalize ${location === ms_item.m_childlink
+                                ? ' text-slate-900 dark:text-white font-medium'
+                                : 'text-slate-600 dark:text-slate-300'
+                                }`}
                             >
                               {ms_item.m_childtitle}
                             </span>

@@ -10,6 +10,7 @@ import useSkin from '@/hooks/useSkin';
 import Logo from './Tools/Logo';
 import useRtl from '@/hooks/useRtl';
 import useMobileMenu from '@/hooks/useMobileMenu';
+import { twMerge } from 'tailwind-merge';
 
 interface Props {
   className?: string;
@@ -53,7 +54,7 @@ const Header = ({ className = 'custom-class' }: Props) => {
   };
 
   return (
-    <header className={className + ' ' + navbarTypeClass()}>
+    <header className={twMerge(className, navbarTypeClass())}>
       <div
         className={`app-header md:px-6 px-[15px]  dark:bg-slate-800 shadow-base dark:shadow-base3 bg-slate-800
         ${borderSwicthClass()}

@@ -12,7 +12,7 @@ interface ValidateProducerParams {
   chain?: string;
 }
 
-const validateProducer = async ({
+const validateProducers = async ({
   startDate,
   endDate,
   chain = 'mainnet',
@@ -21,4 +21,4 @@ const validateProducer = async ({
   return response as unknown as ProducerStatus[];
 };
 
-export default validateProducer;
+export default validateProducers;

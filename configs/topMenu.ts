@@ -7,6 +7,6 @@ export const topNavbar = [
   {
     title: 'Guild Statistics',
     icon: 'hugeicons:chart-evaluation',
-    link: '/guild-statistics',
+    link: '/statistics',
   },
 ];
