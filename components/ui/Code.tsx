@@ -1,3 +1,5 @@
+'use client';
+
 import Icon from '@/components/ui/Icon';
 import copyToClipboard from '@/utils/copyToClipboard';
 import { useState } from 'react';

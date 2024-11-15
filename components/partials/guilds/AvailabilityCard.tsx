@@ -8,11 +8,11 @@ import { FC } from 'react';
 interface AvailabilityCardProps extends CardData { }
 
 export const AvailabilityCard: FC<AvailabilityCardProps> = ({ title, data, serviceName }) => {
-  const ids = data.ids[0].value.join(',');
+  const ids = data.ids ? data.ids[0].value.join(',') : null;
   return (
     <SimpleCard className="p-0">
       <SimpleCardHeadline className="mb-0 text-xl font-semibold bg-gray-50 dark:bg-slate-700">
-        <Link href={`/services-stats/${serviceName}?ids=${ids}`}>{title}</Link>
+        {ids ? <Link href={`/services-stats/${serviceName}?ids=${ids}`}>{title}</Link> : title}
       </SimpleCardHeadline>
       <div className="flex gap-8 p-6 justify-between w-full">
         <div className="font-semibold">Availability</div>

@@ -27,8 +27,12 @@ export type Section<T extends string> = {
   };
 };
 
+export type AdditionalServiceSections = {
+  [sectionName: string]: Section<string>;
+};
+
+
 export type ValidateServiceResponse = {
   guild: Section<'null'>;
   pricefeed: Section<'null'>;
-  [sectionName: string]: Section<string>;
-};
+} & AdditionalServiceSections;

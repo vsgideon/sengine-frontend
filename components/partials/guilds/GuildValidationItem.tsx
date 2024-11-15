@@ -5,7 +5,6 @@ import Code from '@/components/ui/Code';
 import { ValidationResultType } from '@/types/validation';
 import CopyButton from '../CopyButton';
 import { twMerge } from 'tailwind-merge';
-import { Span } from 'next/dist/trace';
 
 const HTTP_STATUS = {
   SUCCESS: 200,
@@ -75,15 +74,38 @@ const InfoRow: React.FC<InfoRowProps> = ({ badge, content }) => (
 );
 
 const RequestSection: React.FC<RequestSectionProps> = ({ requestType, url, payload }) => (
-  <SectionWrapper title="Request">
+  <SectionWrapper title="Request" className="hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg p-3 transition-colors">
     <InfoRow
-      badge={<StyledBadge label={requestType} bgColor="bg-blue-400" />}
-      content={url}
+      badge={
+        <StyledBadge
+          label={requestType}
+          bgColor="bg-primary-100 dark:bg-primary-900"
+          className="text-primary-700 dark:text-primary-300"
+        />
+      }
+      content={
+        <div className="font-mono text-sm break-all text-gray-700 dark:text-gray-300">
+          {url}
+        </div>
+      }
     />
     {payload && (
       <InfoRow
-        badge={<StyledBadge label="Payload" bgColor="bg-gray-100" className="text-inherit " />}
-        content={<Code>{payload}</Code>}
+        badge={
+          <StyledBadge
+            label="Payload"
+            bgColor="bg-gray-100 dark:bg-slate-700"
+            className="text-gray-700 dark:text-gray-300"
+          />
+        }
+        content={
+          <div className="relative group">
+            <Code className="max-h-32 overflow-y-auto">{payload}</Code>
+            <div className="absolute right-2 top-2 opacity-0 group-hover:opacity-100 transition-opacity">
+              <CopyButton text={payload} />
+            </div>
+          </div>
+        }
       />
     )}
   </SectionWrapper>
@@ -95,30 +117,50 @@ const ResponseSection: React.FC<ResponseSectionProps> = ({
   response_time,
   errorMessage
 }) => {
-
   const isSuccess = status_code === HTTP_STATUS.SUCCESS;
-  const statusBgColor = isSuccess ? 'bg-success-500' : 'bg-danger-500';
+  const statusBgColor = isSuccess
+    ? 'bg-success-100 dark:bg-success-900 text-success-700 dark:text-success-300'
+    : 'bg-danger-100 dark:bg-danger-900 text-danger-700 dark:text-danger-300';
 
   return (
-    <SectionWrapper title="Response">
-      <InfoRow
-        badge={<StyledBadge label={String(status_code)} bgColor={statusBgColor} />}
-        content={httpStatusTitle}
-      />
-      {errorMessage && <InfoRow
-        badge={<span className='text-sm'>Error:</span>}
-        content={<span className='text-danger-500 text-sm'>{errorMessage}</span>}
-      />}
-      <InfoRow
-        badge={
-          <StyledBadge
-            label="Duration"
-            bgColor="bg-gray-100"
-            className="text-inherit bg-gray-100 dark:bg-slate-500"
-          />
-        }
-        content={`${response_time}ms`}
-      />
+    <SectionWrapper title="Response" className="hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg p-3 transition-colors">
+      <div className="flex flex-col gap-2 transition-opacity duration-200 ease-in-out">
+        <InfoRow
+          badge={<StyledBadge label={String(status_code)} bgColor={statusBgColor} />}
+          content={
+            <span className={`font-medium ${isSuccess ? 'text-success-600' : 'text-danger-600'}`}>
+              {httpStatusTitle}
+            </span>
+          }
+        />
+        {errorMessage && (
+          <div className="transition-all duration-200 ease-in-out">
+            <InfoRow
+              badge={<span className='text-sm font-medium text-danger-600'>Error:</span>}
+              content={
+                <div className='text-danger-600 text-sm bg-danger-50 dark:bg-danger-900/50 p-2 rounded-md'>
+                  {errorMessage}
+                </div>
+              }
+            />
+          </div>
+        )}
+        <InfoRow
+          badge={
+            <StyledBadge
+              label="Duration"
+              bgColor="bg-gray-100 dark:bg-slate-700"
+              className="text-gray-600 dark:text-gray-300"
+            />
+          }
+          content={
+            <div className="flex items-center gap-2">
+              <Icon icon="heroicons:clock" className="w-4 h-4 text-gray-500" />
+              <span className="text-gray-700 dark:text-gray-300">{response_time}ms</span>
+            </div>
+          }
+        />
+      </div>
     </SectionWrapper>
   );
 };
@@ -136,13 +178,27 @@ const GuildValidationItem: React.FC<{ validation: ValidationResultType }> = ({ v
     error_message
   } = validation;
 
-  const StatusIcon = is_successful
-    ? () => <Icon icon="heroicons:check-circle-16-solid" width={32} className="text-success-500" />
-    : () => <Icon icon="mdi:cross-circle" width={32} className="text-danger-500" />;
-
   return (
     <div className="flex gap-10 border-b border-gray-200 last:border-b-0 dark:border-slate-600 p-4">
-      <div><StatusIcon /></div>
+      <div className="shrink-0">
+        {is_successful ? (
+          <div className="transform transition-transform duration-200 ease-in-out scale-100">
+            <Icon
+              icon="heroicons:check-circle-16-solid"
+              width={32}
+              className="text-success-500"
+            />
+          </div>
+        ) : (
+          <div className="transform transition-transform duration-200 ease-in-out scale-100">
+            <Icon
+              icon="mdi:cross-circle"
+              width={32}
+              className="text-danger-500"
+            />
+          </div>
+        )}
+      </div>
       <div className="flex gap-4 flex-1">
         <div className="flex flex-col gap-3 flex-1">
           <div className="text-lg font-semibold">{test_type}</div>

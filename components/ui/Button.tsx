@@ -118,7 +118,7 @@ const Button: React.FC<ButtonProps> = ({
   );
 
   const commonClasses = twMerge(
-    'btn inline-flex justify-center',
+    'btn inline-flex justify-center items-center',
     sizeConfig.button,
     isLoading && 'pointer-events-none',
     disabled && 'opacity-40 cursor-not-allowed',

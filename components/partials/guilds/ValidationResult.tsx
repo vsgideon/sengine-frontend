@@ -2,53 +2,14 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ValidateServiceResponse } from '@/types/TestResult';
-import { SimpleCard, SimpleCardHeadline } from '@/components/ui/SimpleCard';
-import ValidationItem from '@/components/partials/guilds/GuildValidationItem';
+import { SimpleCard } from '@/components/ui/SimpleCard';
+import ValidationSection from '../ValidationSection';
 
 interface Props {
   validationResult: ValidateServiceResponse;
 }
 
-const ValidationSection = ({
-  title,
-  results,
-  nodeType,
-  sectionId,
-}: {
-  title: string;
-  results: any;
-  nodeType?: string;
-  sectionId: string;
-}) => {
-  if (!results || results.length === 0) return null;
 
-  return (
-    <SimpleCard className="p-0" id={sectionId}>
-      <SimpleCardHeadline className="mb-4 text-2xl p-6 bg-gray-50 dark:bg-slate-700 rounded-t-sm">
-        {title}
-      </SimpleCardHeadline>
-      {Array.isArray(results) ? (
-        <div className="flex flex-col gap-2">
-          {results.map((validation, index) => (
-            <ValidationItem key={index} validation={validation} />
-          ))}
-        </div>
-      ) : (
-        Object.keys(results).map((url) => (
-          <div key={url} className="m-4 bg-gray-50 dark:bg-slate-900">
-            <div className="flex gap-6 items-center p-6 mb-4">
-              <h3 className="text-2xl">{nodeType} Node</h3>
-              <div className="text-gray-400">{url}</div>
-            </div>
-            {results[url].map((validation, index) => (
-              <ValidationItem key={index} validation={validation} />
-            ))}
-          </div>
-        ))
-      )}
-    </SimpleCard>
-  );
-};
 
 const ValidationResult = ({ validationResult }: Props) => {
   const [activeSection, setActiveSection] = useState<string | null>('guild');
