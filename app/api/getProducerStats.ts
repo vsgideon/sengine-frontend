@@ -14,7 +14,6 @@ interface Params {
 }
 
 const getProducerStats = async ({ id, startDate, endDate, chain = 'mainnet' }: Params): Promise<ProducerStats> => {
-  console.log(`/producer-stats/${id}?start_date=${startDate}&end_date=${endDate}&chain=${chain}`);
   const response = await apiClient.get(`/producer-stats/${id}?start_date=${startDate}&end_date=${endDate}&chain=${chain}`);
   return response as unknown as ProducerStats;
 };;

@@ -41,6 +41,13 @@ type State = {
   value: number | number[];
 };
 
+interface DateValue {
+  date: string;
+  value: number[];
+}
+
+
+
 export type ProducerStats = {
   guild: State[];
   api: State[];
@@ -50,4 +57,5 @@ export type ProducerStats = {
   atomicassets: State[];
   pricefeed: State[];
   total_tests: State[];
+  ids: DateValue[];
 };

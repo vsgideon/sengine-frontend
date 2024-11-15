@@ -2,7 +2,8 @@ export interface AvailabilityData {
   value: number;
 }
 
-export interface CardData {
+export type CardData = {
   title: string;
-  data: AvailabilityData[];
-}
+  serviceName: string;
+  data: any;
+};
