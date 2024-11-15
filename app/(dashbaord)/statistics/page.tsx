@@ -1,28 +1,49 @@
-import getLatestResult from '@/app/api/getLatestResult';
-import GuildRow from '@/components/partials/GuildRow';
+import { Suspense } from 'react';
+import { CURRENT_DATE, DATE_LAST_30_DAYS } from '@/constant/dates';
+import { SimpleCard } from '@/components/ui/SimpleCard';
+import Skeleton from '@/components/ui/Skeleton';
 import getProducers from '@/app/api/getProducers';
-import mapToGuilds from '@/utils/mappers/mapToGuilds';
-import { Guild } from '@/types/guild';
 import validateProducers from '@/app/api/validateProducers';
-import { CURRENT_DATE } from '@/constant/dates';
-import { DATE_LAST_30_DAYS } from '@/constant/dates';
+import mapToGuilds from '@/utils/mappers/mapToGuilds';
+import StatisticsContent from '@/app/(dashbaord)/statistics/StatisticsContent';
 
-const HomePage = async () => {
-  const validationResults = await validateProducers({
-    startDate: DATE_LAST_30_DAYS.toDate().toISOString(),
-    endDate: CURRENT_DATE.toDate().toISOString(),
-    chain: 'mainnet',
-  });
-  const producers = await getProducers();
+async function HomePage({ searchParams }) {
+  const startDate = searchParams.startDate || DATE_LAST_30_DAYS.toDate().toISOString();
+  const endDate = searchParams.endDate || CURRENT_DATE.toDate().toISOString();
 
-  const guilds: Array<Guild> = mapToGuilds(validationResults, producers);
+  const [validationResults, producers] = await Promise.all([
+    validateProducers({
+      startDate,
+      endDate,
+      chain: 'mainnet',
+    }),
+    getProducers()
+  ]);
+
+  const initialGuilds = mapToGuilds(validationResults, producers);
+
   return (
-    <div className="flex flex-col gap-2">
-      {guilds.map((guild, index) => {
-        return <GuildRow key={index} guild={guild} isStatistics />;
-      })}
-    </div>
+    <Suspense fallback={<LoadingSkeleton />}>
+      <StatisticsContent
+        initialGuilds={initialGuilds}
+        initialStartDate={startDate}
+        initialEndDate={endDate}
+      />
+    </Suspense>
   );
-};
+}
+
+const LoadingSkeleton = () => (
+  <div className="flex flex-col gap-4">
+    <SimpleCard>
+      <div className="h-16 w-full rounded-lg bg-gray-200 animate-pulse" />
+    </SimpleCard>
+    {Array.from({ length: 5 }).map((_, index) => (
+      <SimpleCard key={index}>
+        <Skeleton className="h-24 w-full rounded-lg" />
+      </SimpleCard>
+    ))}
+  </div>
+);
 
 export default HomePage;
