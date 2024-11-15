@@ -15,6 +15,8 @@ import Button from '@/components/ui/Button';
 import { twMerge } from 'tailwind-merge';
 import CpuChart from '@/components/partials/chart/CpuChart';
 import getCpuForProducer from '@/app/api/getCpuForProducer';
+import DateRangePickerWrapper from '@/app/(dashbaord)/guilds/[name]/DateRangePickerWrapper';
+import { useSearchParams } from 'next/navigation';
 
 export const metadata = {
   title: 'ValidationPage',
@@ -47,9 +49,11 @@ const ValidationPage = async ({ params: { name }, searchParams }: PageProps) => 
   const producerId = searchParams.producer_id;
 
   const dateRange = {
-    startDate: DATE_LAST_30_DAYS.toDate().toISOString(),
-    endDate: CURRENT_DATE.toDate().toISOString(),
+    startDate: Array.isArray(searchParams.startDate) ? searchParams.startDate[0] : searchParams.startDate || DATE_LAST_30_DAYS.toDate().toISOString(),
+    endDate: Array.isArray(searchParams.endDate) ? searchParams.endDate[0] : searchParams.endDate || CURRENT_DATE.toDate().toISOString(),
   };
+
+  console.log(dateRange.startDate, dateRange.endDate);
 
   const producer = await getProducerByName(name);
   const [serviceValidationResponse, missingBlocks, producerValidationResult, cpuData] = await Promise.all([
@@ -80,6 +84,12 @@ const ValidationPage = async ({ params: { name }, searchParams }: PageProps) => 
 
   return (
     <div className="flex flex-col gap-12">
+      <section className="mt-4">
+        <DateRangePickerWrapper
+          startDate={dateRange.startDate}
+          endDate={dateRange.endDate}
+        />
+      </section>
       <section className="mt-8">
         <div className="flex justify-between mb-4 gap-2">
           <div className="flex items-center gap-2">

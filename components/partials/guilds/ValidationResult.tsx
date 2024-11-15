@@ -57,7 +57,6 @@ const ValidationResult = ({ validationResult }: Props) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Observer for sections
     const sections = document.querySelectorAll('section[id]');
     const sectionObserver = new IntersectionObserver(
       (entries) => {
@@ -70,12 +69,10 @@ const ValidationResult = ({ validationResult }: Props) => {
 
     sections.forEach((section) => sectionObserver.observe(section));
 
-    // Scroll handler for sticky detection
     const handleScroll = () => {
       if (containerRef.current && stickyRef.current) {
         const containerRect = containerRef.current.getBoundingClientRect();
-        const stickyRect = stickyRef.current.getBoundingClientRect();
-        const offset = 24; // Offset for mt-24
+        const offset = 24;
 
         if (containerRect.top <= offset) {
           setIsSticky(true);
@@ -86,7 +83,7 @@ const ValidationResult = ({ validationResult }: Props) => {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); // Initial check
+    handleScroll();
 
     return () => {
       sectionObserver.disconnect();

@@ -4,6 +4,8 @@ import Badge from '@/components/ui/Badge';
 import Code from '@/components/ui/Code';
 import { ValidationResultType } from '@/types/validation';
 import CopyButton from '../CopyButton';
+import { twMerge } from 'tailwind-merge';
+import { Span } from 'next/dist/trace';
 
 const HTTP_STATUS = {
   SUCCESS: 200,
@@ -17,8 +19,7 @@ interface RequestSectionProps {
 
 interface ResponseSectionProps extends Pick<ValidationResultType, 'status_code' | 'response_time'> {
   httpStatusTitle: string;
-  curlCommand: string | null;
-  payload?: string;
+  errorMessage: string | null;
 }
 
 interface BadgeProps {
@@ -30,6 +31,7 @@ interface BadgeProps {
 interface SectionWrapperProps {
   title: string;
   children: React.ReactNode;
+  className?: string;
 }
 
 interface InfoRowProps {
@@ -58,10 +60,10 @@ const StyledBadge: React.FC<BadgeProps> = ({ label, bgColor, className = '' }) =
   </Badge>
 );
 
-const SectionWrapper: React.FC<SectionWrapperProps> = ({ title, children }) => (
-  <div>
-    <div className="text-gray-500 mb-1">{title}</div>
-    <div className="flex flex-col gap-1">{children}</div>
+const SectionWrapper: React.FC<SectionWrapperProps> = ({ title, children, className }) => (
+  <div className={twMerge(className)}>
+    <div className="mb-1">{title}:</div>
+    <div className="flex flex-col gap-2">{children}</div>
   </div>
 );
 
@@ -91,9 +93,9 @@ const ResponseSection: React.FC<ResponseSectionProps> = ({
   status_code,
   httpStatusTitle,
   response_time,
-  curlCommand,
-  payload
+  errorMessage
 }) => {
+
   const isSuccess = status_code === HTTP_STATUS.SUCCESS;
   const statusBgColor = isSuccess ? 'bg-success-500' : 'bg-danger-500';
 
@@ -103,6 +105,10 @@ const ResponseSection: React.FC<ResponseSectionProps> = ({
         badge={<StyledBadge label={String(status_code)} bgColor={statusBgColor} />}
         content={httpStatusTitle}
       />
+      {errorMessage && <InfoRow
+        badge={<span className='text-sm'>Error:</span>}
+        content={<span className='text-danger-500 text-sm'>{errorMessage}</span>}
+      />}
       <InfoRow
         badge={
           <StyledBadge
@@ -113,11 +119,6 @@ const ResponseSection: React.FC<ResponseSectionProps> = ({
         }
         content={`${response_time}ms`}
       />
-      {curlCommand && (
-        <div className="mt-2">
-          <CopyButton text={formatCurlCommand(curlCommand, payload)} />
-        </div>
-      )}
     </SectionWrapper>
   );
 };
@@ -131,7 +132,8 @@ const GuildValidationItem: React.FC<{ validation: ValidationResultType }> = ({ v
     status_code,
     response_time,
     payload,
-    curl_command
+    curl_command,
+    error_message
   } = validation;
 
   const StatusIcon = is_successful
@@ -141,22 +143,28 @@ const GuildValidationItem: React.FC<{ validation: ValidationResultType }> = ({ v
   return (
     <div className="flex gap-10 border-b border-gray-200 last:border-b-0 dark:border-slate-600 p-4">
       <div><StatusIcon /></div>
-      <div>
-        <div className="text-lg font-semibold">{test_type}</div>
-        <div className="flex flex-col gap-3">
-          <RequestSection
-            requestType={request_type}
-            url={url_called}
-            payload={payload}
-          />
-          <ResponseSection
-            status_code={status_code}
-            httpStatusTitle={getHttpStatusTitle(status_code)}
-            response_time={response_time}
-            curlCommand={curl_command}
-            payload={payload}
-          />
+      <div className="flex gap-4 flex-1">
+        <div className="flex flex-col gap-3 flex-1">
+          <div className="text-lg font-semibold">{test_type}</div>
+          <div className="flex flex-col gap-4">
+            <RequestSection
+              requestType={request_type}
+              url={url_called}
+              payload={payload}
+            />
+            <ResponseSection
+              status_code={status_code}
+              httpStatusTitle={getHttpStatusTitle(status_code)}
+              response_time={response_time}
+              errorMessage={error_message}
+            />
+          </div>
         </div>
+        {curl_command && (
+          <div className="mt-2 ml-auto">
+            <CopyButton text={formatCurlCommand(curl_command, payload)} />
+          </div>
+        )}
       </div>
     </div>
   );
