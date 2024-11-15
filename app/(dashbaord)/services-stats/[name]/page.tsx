@@ -43,7 +43,7 @@ const ErrorDisplay = ({ error, name }: { error: Error; name: string }) => (
       </p>
       <div className="flex justify-center gap-3">
         <Link href="/">
-          <Button variant="outline" className="hover:bg-gray-50 dark:hover:bg-slate-800">
+          <Button className="hover:bg-gray-50 dark:hover:bg-slate-800">
             <Icon icon="heroicons:arrow-left" className="w-4 h-4 mr-2" />
             Back to Dashboard
           </Button>
@@ -71,7 +71,6 @@ const EmptyState = ({ name }: { name: string }) => (
       </p>
       <Link href="/">
         <Button
-          variant="outline"
           className="hover:bg-gray-50 dark:hover:bg-slate-800"
         >
           <Icon icon="heroicons:arrow-left" className="w-4 h-4 mr-2" />
