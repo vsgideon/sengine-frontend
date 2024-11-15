@@ -17,21 +17,12 @@ interface EndpointState {
     icon: string;
     name: string;
     value: number;
-    status: 'success' | 'warning' | 'error';
 }
 
-const EndpointCard = ({ icon, name, value, status }: EndpointState) => {
-    const statusColors = {
-        success: 'bg-success-50 border-success-200',
-        warning: 'bg-warning-50 border-warning-200',
-        error: 'bg-error-50 border-error-200'
-    };
+const EndpointCard = ({ icon, name, value }: EndpointState) => {
 
     return (
-        <div className={twMerge(
-            "flex flex-col items-center p-4 rounded-lg border-2 transition-all hover:scale-105",
-            statusColors[status]
-        )}>
+        <div className="flex flex-col items-center p-4 rounded-lg border-2 transition-all hover:scale-105">
             <Icon icon={icon} className="w-10 h-10 mb-3" />
             <div className="font-medium mb-1">{name}</div>
             <div className="text-sm font-semibold">{value}%</div>
@@ -44,20 +35,14 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
     const [data, setData] = useState(initialData);
     const [dateRange, setDateRange] = useState(initialDateRange);
 
-    const getEndpointStatus = (value: number) => {
-        if (value >= 90) return 'success';
-        if (value >= 70) return 'warning';
-        return 'error';
-    };
-
     const endpointStates: EndpointState[] = [
-        { icon: "token:guild", name: "Guild", value: data.producerValidationResult.guildOk, status: getEndpointStatus(data.producerValidationResult.guildOk) },
-        { icon: "dashicons:rest-api", name: "Seed", value: data.producerValidationResult.p2pOk, status: getEndpointStatus(data.producerValidationResult.p2pOk) },
-        { icon: "tabler:api", name: "API", value: 100, status: 'success' },
-        { icon: "arcticons:hyperion", name: "Hyperion", value: data.producerValidationResult.hyperionOk, status: getEndpointStatus(data.producerValidationResult.hyperionOk) },
-        { icon: "ic:baseline-history", name: "History", value: data.producerValidationResult.historyOk, status: getEndpointStatus(data.producerValidationResult.historyOk) },
-        { icon: "hugeicons:atomic-power", name: "Atomic", value: data.producerValidationResult.atomicassetsOk, status: getEndpointStatus(data.producerValidationResult.atomicassetsOk) },
-        { icon: "material-symbols:rss-feed-rounded", name: "Pricefeed", value: data.producerValidationResult.pricefeedOk, status: getEndpointStatus(data.producerValidationResult.pricefeedOk) },
+        { icon: "token:guild", name: "Guild", value: data.producerValidationResult.guildOk },
+        { icon: "dashicons:rest-api", name: "Seed", value: data.producerValidationResult.p2pOk },
+        { icon: "tabler:api", name: "API", value: 100 },
+        { icon: "arcticons:hyperion", name: "Hyperion", value: data.producerValidationResult.hyperionOk },
+        { icon: "ic:baseline-history", name: "History", value: data.producerValidationResult.historyOk },
+        { icon: "hugeicons:atomic-power", name: "Atomic", value: data.producerValidationResult.atomicassetsOk },
+        { icon: "material-symbols:rss-feed-rounded", name: "Pricefeed", value: data.producerValidationResult.pricefeedOk },
     ];
 
     const handleDateChange = async (startDate: string, endDate: string) => {
