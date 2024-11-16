@@ -1,24 +1,51 @@
 import BarChart from '@/components/partials/chart/BarChartComponent';
+import Icon from '@/components/ui/Icon';
 import { SimpleCard, SimpleCardHeadline } from '@/components/ui/SimpleCard';
 import { CardData } from '@/types/availability';
 import { calculateAvailability } from '@/utils/calculations';
 import Link from 'next/link';
 import { FC } from 'react';
+import { twMerge } from 'tailwind-merge';
 
-interface AvailabilityCardProps extends CardData { }
+interface AvailabilityCardProps extends CardData {
+  icon?: string;
+}
 
-export const AvailabilityCard: FC<AvailabilityCardProps> = ({ title, data, serviceName }) => {
+export const AvailabilityCard: FC<AvailabilityCardProps> = ({ title, data, serviceName, icon }) => {
   const ids = data.ids ? data.ids[0].value.join(',') : null;
+  const availability = calculateAvailability(data[serviceName]);
+  const availabilityNum = Number(availability);
+
   return (
-    <SimpleCard className="p-0">
-      <SimpleCardHeadline className="mb-0 text-xl font-semibold bg-gray-50 dark:bg-slate-700">
-        {ids ? <Link href={`/services-stats/${serviceName}?ids=${ids}`}>{title}</Link> : title}
+    <SimpleCard className="p-0 hover:shadow-lg transition-shadow duration-300">
+      <SimpleCardHeadline className="mb-0 text-xl font-semibold bg-gray-50 dark:bg-slate-700 p-4 flex items-center gap-3">
+        {icon && <Icon icon={icon} className="w-6 h-6 text-primary-500" />}
+        {ids ? (
+          <Link
+            href={`/services-stats/${serviceName}?ids=${ids}`}
+            className="hover:text-primary-500 transition-colors duration-200"
+          >
+            {title}
+          </Link>
+        ) : title}
       </SimpleCardHeadline>
-      <div className="flex gap-8 p-6 justify-between w-full">
-        <div className="font-semibold">Availability</div>
-        <div>{calculateAvailability(data[serviceName])}%</div>
+
+      <div className="flex gap-8 p-6 justify-between w-full items-center">
+        <div className="font-semibold text-gray-700 dark:text-gray-300">
+          Availability
+        </div>
+        <div className={twMerge(
+          "text-2xl font-bold",
+          availabilityNum >= 99 ? "text-green-500" :
+            availabilityNum >= 95 ? "text-yellow-500" : "text-red-500"
+        )}>
+          {availability}%
+        </div>
       </div>
-      <BarChart data={data[serviceName]} />
+
+      <div className="p-4">
+        <BarChart data={data[serviceName]} />
+      </div>
     </SimpleCard>
   )
 };

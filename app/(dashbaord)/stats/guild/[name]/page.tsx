@@ -13,12 +13,12 @@ export const metadata = {
 };
 
 const createCardData = (producerStats: any): CardData[] => [
-  { title: CARD_TYPES.SEED, serviceName: 'p2p', data: producerStats },
-  { title: CARD_TYPES.API, serviceName: 'api', data: producerStats },
-  { title: CARD_TYPES.HISTORY, serviceName: 'history', data: producerStats },
-  { title: CARD_TYPES.HYPERION, serviceName: 'hyperion', data: producerStats },
-  { title: CARD_TYPES.ATOMIC, serviceName: 'atomicassets', data: producerStats },
-  { title: CARD_TYPES.PRICEFEED, serviceName: 'pricefeed', data: producerStats },
+  { title: CARD_TYPES.SEED, serviceName: 'p2p', data: producerStats, icon: 'mdi:seed' },
+  { title: CARD_TYPES.API, serviceName: 'api', data: producerStats, icon: 'mdi:api' },
+  { title: CARD_TYPES.HISTORY, serviceName: 'history', data: producerStats, icon: 'mdi:history' },
+  { title: CARD_TYPES.HYPERION, serviceName: 'hyperion', data: producerStats, icon: 'mdi:database' },
+  { title: CARD_TYPES.ATOMIC, serviceName: 'atomicassets', data: producerStats, icon: 'mdi:atom' },
+  { title: CARD_TYPES.PRICEFEED, serviceName: 'pricefeed', data: producerStats, icon: 'mdi:currency-usd' },
 ];
 
 

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ValidateServiceResponse } from '@/types/TestResult';
 import { SimpleCard } from '@/components/ui/SimpleCard';
 import ValidationSection from '../ValidationSection';
+import Icon from '@/components/ui/Icon';
 
 interface Props {
   validationResult: ValidateServiceResponse;
@@ -65,28 +66,42 @@ const ValidationResult = ({ validationResult }: Props) => {
   } = validationResult;
 
   const sections = [
-    { id: 'guild', title: 'Guild', results: guildResults },
-    { id: 'api', title: 'API', results: chainApiResult, nodeType: 'API' },
-    { id: 'seed', title: 'Seed', results: seedResult, nodeType: 'Seed' },
-    { id: 'history', title: 'History', results: historyResult, nodeType: 'History' },
-    { id: 'hyperion', title: 'Hyperion', results: hyperionResult, nodeType: 'Hyperion' },
-    { id: 'atomic', title: 'Atomic', results: atomicResult, nodeType: 'Atomic' },
-    { id: 'pricefeed', title: 'Pricefeed', results: pricefeedResults },
+    { id: 'guild', title: 'Guild', results: guildResults, icon: 'mdi:shield-check' },
+    { id: 'api', title: 'API', results: chainApiResult, nodeType: 'API', icon: 'mdi:api' },
+    { id: 'seed', title: 'Seed', results: seedResult, nodeType: 'Seed', icon: 'mdi:seed' },
+    { id: 'history', title: 'History', results: historyResult, nodeType: 'History', icon: 'mdi:history' },
+    { id: 'hyperion', title: 'Hyperion', results: hyperionResult, nodeType: 'Hyperion', icon: 'mdi:database' },
+    { id: 'atomic', title: 'Atomic', results: atomicResult, nodeType: 'Atomic', icon: 'mdi:atom' },
+    { id: 'pricefeed', title: 'Pricefeed', results: pricefeedResults, icon: 'mdi:currency-usd' },
   ];
 
-  const NavigationLink = ({ id, label }: { id: string; label: string }) => (
-    <a href={`#${id}`} className={`p-4 rounded-md ${activeSection === id ? 'bg-gray-100 dark:bg-slate-700' : ''}`}>
-      {label}
-    </a>
-  );
+  const NavigationLink = ({ id, label }: { id: string; label: string }) => {
+    const icon = sections.find(section => section.id === id)?.icon;
+    return (
+      <a
+        href={`#${id}`}
+        className={`p-4 rounded-md flex items-center gap-2 ${activeSection === id ? 'bg-gray-100 dark:bg-slate-700' : ''
+          }`}
+      >
+        {icon && <Icon icon={icon} className="w-5 h-5" />}
+        {label}
+      </a>
+    );
+  };
 
   return (
     <section className="grid grid-cols-5 gap-4">
       <div className="col-span-4">
         <div className="flex flex-col gap-4">
-          {sections.map(({ id, title, results, nodeType }) => (
+          {sections.map(({ id, title, results, nodeType, icon }) => (
             <section id={id} key={id}>
-              <ValidationSection title={title} results={results} sectionId={id} nodeType={nodeType} />
+              <ValidationSection
+                title={title}
+                results={results}
+                sectionId={id}
+                nodeType={nodeType}
+                icon={icon}
+              />
             </section>
           ))}
         </div>

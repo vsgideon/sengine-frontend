@@ -3,10 +3,10 @@
 import Button from "./Button";
 import Icon from "./Icon";
 
-const ReloadButton = () => (
+const ReloadButton = ({ className, text }: { className?: string, text?: string }) => (
     <Button onClick={() => window.location.reload()}>
         <Icon icon="heroicons:arrow-path" className="w-4 h-4 mr-2" />
-        Try Again
+        {text || 'Try Again'}
     </Button>
 );
 

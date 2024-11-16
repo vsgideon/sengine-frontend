@@ -1,19 +1,22 @@
 import { SimpleCard, SimpleCardHeadline } from "../ui/SimpleCard";
 import GuildValidationItem from "./guilds/GuildValidationItem";
-import { motion } from "framer-motion";
 import Icon from "@/components/ui/Icon";
 
+
+interface ValidationSectionProps {
+    title: string;
+    results: any;
+    sectionId: string;
+    nodeType?: string;
+    icon?: string;
+}
 const ValidationSection = ({
     title,
     results,
     nodeType,
     sectionId,
-}: {
-    title: string;
-    results: any;
-    nodeType?: string;
-    sectionId?: string;
-}) => {
+    icon = "mdi:clipboard-check"
+}: ValidationSectionProps) => {
     if (!results || results.length === 0) return null;
 
     return (
@@ -21,7 +24,7 @@ const ValidationSection = ({
         <SimpleCard className="p-0 shadow-lg" id={sectionId}>
             <SimpleCardHeadline className="mb-0 text-2xl p-6 bg-gradient-to-r from-gray-50 to-gray-100 dark:from-slate-700 dark:to-slate-800 rounded-t-sm border-b border-gray-200 dark:border-gray-700">
                 <div className="flex items-center gap-3">
-                    <Icon icon="heroicons:clipboard-document-check" className="w-6 h-6 text-primary-500" />
+                    <Icon icon={icon} className="w-6 h-6 text-primary-500" />
                     {title}
                 </div>
             </SimpleCardHeadline>

@@ -6,4 +6,5 @@ export type CardData = {
   title: string;
   serviceName: string;
   data: any;
+  icon?: string;
 };

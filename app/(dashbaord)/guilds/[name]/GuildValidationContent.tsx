@@ -12,37 +12,23 @@ import { twMerge } from 'tailwind-merge';
 import CpuChart from '@/components/partials/chart/CpuChart';
 import DateRangePicker from '@/components/ui/DateRangePicker';
 import { fetchValidationData } from '@/app/api/validation';
+import PercentageCard, { PercentageCardProps } from '@/components/partials/PercentageCard';
 
-interface EndpointState {
-    icon: string;
-    name: string;
-    value: number;
-}
 
-const EndpointCard = ({ icon, name, value }: EndpointState) => {
-
-    return (
-        <div className="flex flex-col items-center p-4 rounded-lg border-2 transition-all hover:scale-105">
-            <Icon icon={icon} className="w-10 h-10 mb-3" />
-            <div className="font-medium mb-1">{name}</div>
-            <div className="text-sm font-semibold">{value}%</div>
-        </div>
-    );
-};
 
 const GuildValidationContent = ({ initialData, initialDateRange, testId, producerId }) => {
     const [loading, setLoading] = useState(false);
     const [data, setData] = useState(initialData);
     const [dateRange, setDateRange] = useState(initialDateRange);
 
-    const endpointStates: EndpointState[] = [
-        { icon: "token:guild", name: "Guild", value: data.producerValidationResult.guildOk },
-        { icon: "dashicons:rest-api", name: "Seed", value: data.producerValidationResult.p2pOk },
-        { icon: "tabler:api", name: "API", value: 100 },
-        { icon: "arcticons:hyperion", name: "Hyperion", value: data.producerValidationResult.hyperionOk },
-        { icon: "ic:baseline-history", name: "History", value: data.producerValidationResult.historyOk },
-        { icon: "hugeicons:atomic-power", name: "Atomic", value: data.producerValidationResult.atomicassetsOk },
-        { icon: "material-symbols:rss-feed-rounded", name: "Pricefeed", value: data.producerValidationResult.pricefeedOk },
+    const endpointStates: PercentageCardProps[] = [
+        { icon: "mdi:shield-check", name: "Guild", value: data.producerValidationResult.guildOk },
+        { icon: "mdi:seed", name: "Seed", value: data.producerValidationResult.p2pOk },
+        { icon: "mdi:api", name: "API", value: 100 },
+        { icon: "mdi:database", name: "Hyperion", value: data.producerValidationResult.hyperionOk },
+        { icon: "mdi:history", name: "History", value: data.producerValidationResult.historyOk },
+        { icon: "mdi:atom", name: "Atomic", value: data.producerValidationResult.atomicassetsOk },
+        { icon: "mdi:currency-usd", name: "Pricefeed", value: data.producerValidationResult.pricefeedOk },
     ];
 
     const handleDateChange = async (startDate: string, endDate: string) => {
@@ -88,7 +74,7 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
 
                 <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
                     {endpointStates.map((state) => (
-                        <EndpointCard key={state.name} {...state} />
+                        <PercentageCard key={state.name} {...state} />
                     ))}
                 </div>
             </SimpleCard>

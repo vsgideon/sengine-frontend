@@ -15,12 +15,12 @@ interface GuildRowProps {
 }
 
 const SERVICE_ICONS = {
-  guild: "hugeicons:security-validation",
-  seed: "dashicons:rest-api",
-  api: "tabler:api",
-  hyperion: "arcticons:hyperion",
-  history: "ic:baseline-history",
-  pricefeed: "material-symbols:rss-feed-rounded"
+  guild: "mdi:shield-check",
+  seed: "mdi:seed",
+  api: "mdi:api",
+  hyperion: "mdi:database",
+  history: "mdi:history",
+  pricefeed: "mdi:currency-usd"
 } as const;
 
 const GuildRow = ({ guild, isStatistics }: GuildRowProps) => {

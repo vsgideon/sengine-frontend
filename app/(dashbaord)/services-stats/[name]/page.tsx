@@ -81,24 +81,6 @@ const EmptyState = ({ name }: { name: string }) => (
   </SimpleCard>
 );
 
-const LoadingSkeleton = () => (
-  <div className="space-y-6 animate-pulse">
-    <SimpleCard>
-      <div className="h-20 flex items-center justify-between px-6">
-        <div className="space-y-2">
-          <div className="h-6 w-48 bg-gray-200 dark:bg-slate-700 rounded" />
-          <div className="h-4 w-64 bg-gray-200 dark:bg-slate-700 rounded" />
-        </div>
-        <div className="h-8 w-32 bg-gray-200 dark:bg-slate-700 rounded-full" />
-      </div>
-    </SimpleCard>
-    {[1, 2].map((i) => (
-      <SimpleCard key={i}>
-        <div className="h-40 bg-gray-100 dark:bg-slate-800 rounded" />
-      </SimpleCard>
-    ))}
-  </div>
-);
 
 const ServiceHeader = ({ name, endpointCount }: { name: string; endpointCount: number }) => (
   <SimpleCard className="border border-gray-100 dark:border-slate-800">
@@ -135,14 +117,14 @@ const StatePage = async ({ params: { name }, searchParams }: PageProps) => {
     }
 
     const nodes = servicesStatsResult[name].endpoints;
-
+    const dailyUptime = servicesStatsResult[name].daily_uptime;
+    console.log(dailyUptime);
     if (!nodes || Object.keys(nodes).length === 0) {
       return <EmptyState name={name} />;
     }
 
     return (
       <div className="space-y-6">
-
         <ServiceHeader name={name} endpointCount={Object.keys(nodes).length} />
         <div className="space-y-4">
           {Object.entries(nodes).map(([endpoint, results]) => (
