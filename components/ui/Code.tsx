@@ -5,28 +5,66 @@ import copyToClipboard from '@/utils/copyToClipboard';
 import { useState } from 'react';
 import { twMerge } from 'tailwind-merge';
 
-const Code = ({ children, className, hideCopyButton }: { children: string, className?: string, hideCopyButton?: boolean }) => {
+interface CodeProps {
+  children: string;
+  className?: string;
+  hideCopyButton?: boolean;
+  maxHeight?: string;
+}
+
+const Code = ({
+  children,
+  className,
+  hideCopyButton,
+  maxHeight = 'max-h-[400px]'
+}: CodeProps) => {
   const [isCopied, setIsCopied] = useState(false);
 
   const handleCopy = async () => {
     await copyToClipboard(children);
     setIsCopied(true);
-    setTimeout(() => setIsCopied(false), 2000); // Reset after 2 seconds
+    setTimeout(() => setIsCopied(false), 2000);
   };
 
   return (
-    <code className={twMerge('text-xs inline-flex text-left items-center space-x-4 bg-gray-200 dark:bg-slate-950 rounded-lg p-2', className)}>
-      <span className="flex gap-4">
-        <span className="flex-1">{children}</span>
-      </span>
-      {!hideCopyButton && <button
-        onClick={handleCopy}
-        className="whitespace-nowrap text-sm font-medium hover:ring-2 hover:ring-offset-2 ring-offset-background focus-visible:ring-offset-2 disabled:opacity-50 hover:ring-default dark:disabled:bg-default-500 p-0 md:px-0 flex justify-center items-center [&_svg]-h-3.5 border-default-500 [&_svg]-h-3 h-6 w-6 rounded-[6px] shadow-none"
-      >
-        <Icon icon={isCopied ? 'lucide:check' : 'lucide:clipboard'} width={18} />
-      </button>
-      }
-    </code>
+    <div className={twMerge(
+      'relative group bg-gray-200 dark:bg-slate-950 rounded-lg',
+      className
+    )}>
+      <div className={twMerge(
+        'overflow-auto scrollbar-thin scrollbar-thumb-gray-400 dark:scrollbar-thumb-gray-700 scrollbar-track-transparent',
+        maxHeight
+      )}>
+        <code className="block text-xs sm:text-sm p-2 sm:p-3 whitespace-pre-wrap break-all">
+          {children}
+        </code>
+      </div>
+
+      {!hideCopyButton && (
+        <button
+          onClick={handleCopy}
+          className={twMerge(
+            'absolute right-2 top-2',
+            'flex items-center justify-center',
+            'h-6 w-6 sm:h-7 sm:w-7',
+            'rounded-md',
+            'bg-white/90 dark:bg-slate-800/90',
+            'shadow-sm hover:shadow',
+            'transition-all duration-200',
+            'border border-gray-200 dark:border-gray-700',
+            'hover:bg-gray-50 dark:hover:bg-slate-700',
+            'focus:outline-none focus:ring-2 focus:ring-primary-500 dark:focus:ring-primary-400',
+            children.length > 100 ? 'opacity-0 group-hover:opacity-100' : 'opacity-100'
+          )}
+          title={isCopied ? 'Copied!' : 'Copy to clipboard'}
+        >
+          <Icon
+            icon={isCopied ? 'lucide:check' : 'lucide:clipboard'}
+            className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-600 dark:text-gray-300"
+          />
+        </button>
+      )}
+    </div>
   );
 };
 

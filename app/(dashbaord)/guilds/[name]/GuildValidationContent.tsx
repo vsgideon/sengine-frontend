@@ -55,9 +55,9 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
                         <div className="flex flex-col sm:flex-row sm:items-center gap-2">
                             <h2 className="text-xl sm:text-2xl font-bold">{data.producer.name}</h2>
                             {data.producer.top21 && (
-                                <Badge bgColor="bg-success-500" className="w-fit">
+                                <Badge bgColor="bg-success-500" className="w-fit flex items-center">
                                     <Icon icon="material-symbols:star" className="w-4 h-4 mr-1" />
-                                    Top 21
+                                    <span>Top 21</span>
                                 </Badge>
                             )}
                         </div>

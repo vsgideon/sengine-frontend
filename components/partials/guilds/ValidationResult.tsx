@@ -10,11 +10,10 @@ interface Props {
   validationResult: ValidateServiceResponse;
 }
 
-
-
 const ValidationResult = ({ validationResult }: Props) => {
   const [activeSection, setActiveSection] = useState<string | null>('guild');
   const [isSticky, setIsSticky] = useState(false);
+  const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const stickyRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -34,7 +33,7 @@ const ValidationResult = ({ validationResult }: Props) => {
     const handleScroll = () => {
       if (containerRef.current && stickyRef.current) {
         const containerRect = containerRef.current.getBoundingClientRect();
-        const offset = 24;
+        const offset = window.innerWidth >= 768 ? 24 : 16;
 
         if (containerRect.top <= offset) {
           setIsSticky(true);
@@ -80,42 +79,78 @@ const ValidationResult = ({ validationResult }: Props) => {
     return (
       <a
         href={`#${id}`}
-        className={`p-4 rounded-md flex items-center gap-2 ${activeSection === id ? 'bg-gray-100 dark:bg-slate-700' : ''
+        onClick={() => setIsMobileNavOpen(false)}
+        className={`p-3 md:p-4 rounded-md flex items-center gap-2 transition-colors
+          ${activeSection === id
+            ? 'bg-gray-100 dark:bg-slate-700 text-primary-600 dark:text-primary-400'
+            : 'hover:bg-gray-50 dark:hover:bg-slate-800'
           }`}
       >
-        {icon && <Icon icon={icon} className="w-5 h-5" />}
-        {label}
+        {icon && <Icon icon={icon} className="w-4 h-4 md:w-5 md:h-5" />}
+        <span className="text-sm md:text-base">{label}</span>
       </a>
     );
   };
 
   return (
-    <section className="grid grid-cols-5 gap-4">
-      <div className="col-span-4">
-        <div className="flex flex-col gap-4">
-          {sections.map(({ id, title, results, nodeType, icon }) => (
-            <section id={id} key={id}>
-              <ValidationSection
-                title={title}
-                results={results}
-                sectionId={id}
-                nodeType={nodeType}
-                icon={icon}
-              />
-            </section>
-          ))}
-        </div>
+    <div className="relative">
+      {/* Mobile Navigation Toggle */}
+      <div className="sticky top-0 z-20 md:hidden bg-white dark:bg-slate-900 p-4 border-b border-gray-200 dark:border-gray-700">
+        <button
+          onClick={() => setIsMobileNavOpen(!isMobileNavOpen)}
+          className="flex items-center justify-between w-full p-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-slate-800"
+        >
+          <div className="flex items-center gap-2">
+            <Icon icon={sections.find(s => s.id === activeSection)?.icon || 'mdi:menu'} className="w-5 h-5" />
+            <span>{sections.find(s => s.id === activeSection)?.title || 'Navigation'}</span>
+          </div>
+          <Icon
+            icon={isMobileNavOpen ? 'mdi:chevron-up' : 'mdi:chevron-down'}
+            className="w-5 h-5"
+          />
+        </button>
       </div>
-      <div ref={containerRef} className="col-span-1">
-        <div ref={stickyRef} className={`transition-all duration-300 ${isSticky ? 'sticky top-24' : ''}`}>
-          <SimpleCard className="flex flex-col gap-2 p-2">
-            {sections.map(({ id, title }) => (
-              <NavigationLink key={id} id={id} label={title} />
+
+      <section className="grid grid-cols-1 md:grid-cols-5 gap-4">
+        <div className="md:col-span-4">
+          <div className="flex flex-col gap-4">
+            {sections.map(({ id, title, results, nodeType, icon }) => (
+              <section id={id} key={id}>
+                <ValidationSection
+                  title={title}
+                  results={results}
+                  sectionId={id}
+                  nodeType={nodeType}
+                  icon={icon}
+                />
+              </section>
             ))}
-          </SimpleCard>
+          </div>
         </div>
-      </div>
-    </section>
+
+        {/* Navigation Sidebar */}
+        <div ref={containerRef} className={`
+          fixed md:relative inset-x-0 z-10 md:col-span-1
+          transition-all duration-300
+          md:opacity-100 md:translate-y-0 md:pointer-events-auto
+        `}>
+          <div
+            ref={stickyRef}
+            className={`
+              transition-all duration-300 
+              ${isSticky ? 'md:sticky md:top-24' : ''}
+              bg-white dark:bg-slate-900
+            `}
+          >
+            <SimpleCard className="flex flex-col gap-1 md:gap-2 p-2 mx-4 md:mx-0 shadow-lg md:shadow-none border border-gray-200 dark:border-gray-700">
+              {sections.map(({ id, title }) => (
+                <NavigationLink key={id} id={id} label={title} />
+              ))}
+            </SimpleCard>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 };
 
