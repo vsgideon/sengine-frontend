@@ -28,7 +28,7 @@ interface BadgeProps {
 }
 
 interface SectionWrapperProps {
-  title: string;
+  title: React.ReactNode;
   children: React.ReactNode;
   className?: string;
 }
@@ -61,7 +61,7 @@ const StyledBadge: React.FC<BadgeProps> = ({ label, bgColor, className = '' }) =
 
 const SectionWrapper: React.FC<SectionWrapperProps> = ({ title, children, className }) => (
   <div className={twMerge(className)}>
-    <div className="mb-1">{title}:</div>
+    <div className="mb-1">{title}</div>
     <div className="flex flex-col gap-2">{children}</div>
   </div>
 );
@@ -74,40 +74,57 @@ const InfoRow: React.FC<InfoRowProps> = ({ badge, content }) => (
 );
 
 const RequestSection: React.FC<RequestSectionProps> = ({ requestType, url, payload }) => (
-  <SectionWrapper title="Request" className="hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg p-3 transition-colors">
-    <InfoRow
-      badge={
-        <StyledBadge
-          label={requestType}
-          bgColor="bg-primary-100 dark:bg-primary-900"
-          className="text-primary-700 dark:text-primary-300"
-        />
-      }
-      content={
-        <div className="font-mono text-sm break-all text-gray-700 dark:text-gray-300">
-          {url}
-        </div>
-      }
-    />
-    {payload && (
+  <SectionWrapper
+    title={
+      <div className="flex items-center gap-2">
+        <span className="text-gray-700 dark:text-gray-300">Request</span>
+      </div>
+    }
+    className="hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg p-4 transition-all duration-300 border border-transparent hover:border-gray-200 dark:hover:border-gray-700"
+  >
+    <div className="flex flex-col gap-3">
       <InfoRow
         badge={
           <StyledBadge
-            label="Payload"
-            bgColor="bg-gray-100 dark:bg-slate-700"
-            className="text-gray-700 dark:text-gray-300"
+            label={requestType}
+            bgColor="bg-primary-100 dark:bg-primary-900/50"
+            className="text-primary-700 dark:text-primary-300 min-w-[60px] text-center"
           />
         }
         content={
-          <div className="relative group">
-            <Code className="max-h-32 overflow-y-auto">{payload}</Code>
-            <div className="absolute right-2 top-2 opacity-0 group-hover:opacity-100 transition-opacity">
-              <CopyButton text={payload} />
+          <div className="flex items-center gap-2 group">
+            <div className="font-mono text-sm break-all text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-slate-800 p-2 rounded-md flex-1">
+              {url}
             </div>
           </div>
         }
       />
-    )}
+
+      {payload && (
+        <InfoRow
+          badge={
+            <StyledBadge
+              label="Payload"
+              bgColor="bg-gray-100 dark:bg-slate-700"
+              className="text-gray-700 dark:text-gray-300 min-w-[60px] text-center"
+            />
+          }
+          content={
+            <div className="relative group">
+              <Code className="max-h-32 overflow-y-auto rounded-lg border border-gray-200 dark:border-gray-700">
+                {payload}
+              </Code>
+              <div className="absolute right-3 top-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                <CopyButton
+                  text={payload}
+                  className="bg-white dark:bg-slate-800 shadow-md hover:shadow-lg transition-shadow"
+                />
+              </div>
+            </div>
+          }
+        />
+      )}
+    </div>
   </SectionWrapper>
 );
 
@@ -119,44 +136,72 @@ const ResponseSection: React.FC<ResponseSectionProps> = ({
 }) => {
   const isSuccess = status_code === HTTP_STATUS.SUCCESS;
   const statusBgColor = isSuccess
-    ? 'bg-success-100 dark:bg-success-900 text-success-700 dark:text-success-300'
-    : 'bg-danger-100 dark:bg-danger-900 text-danger-700 dark:text-danger-300';
+    ? 'bg-success-100 dark:bg-success-900/50 text-success-700 dark:text-success-300'
+    : 'bg-danger-100 dark:bg-danger-900/50 text-danger-700 dark:text-danger-300';
 
   return (
-    <SectionWrapper title="Response" className="hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg p-3 transition-colors">
-      <div className="flex flex-col gap-2 transition-opacity duration-200 ease-in-out">
+    <SectionWrapper
+      title={
+        <div className="flex items-center gap-2 text-gray-700 dark:text-gray-300">
+          <span>Response</span>
+        </div>
+      }
+      className="hover:bg-gray-50 dark:hover:bg-slate-800 rounded-lg p-4 transition-all duration-300 border border-transparent hover:border-gray-200 dark:hover:border-gray-700"
+    >
+      <div className="flex flex-col gap-3 transition-all duration-300">
         <InfoRow
-          badge={<StyledBadge label={String(status_code)} bgColor={statusBgColor} />}
+          badge={
+            <StyledBadge
+              label={String(status_code)}
+              bgColor={statusBgColor}
+              className="min-w-[60px] text-center"
+            />
+          }
           content={
-            <span className={`font-medium ${isSuccess ? 'text-success-600' : 'text-danger-600'}`}>
-              {httpStatusTitle}
-            </span>
+            <div className="flex items-center gap-2">
+              <Icon
+                icon={isSuccess ? "mdi:check-circle" : "mdi:alert-circle"}
+                className={`w-4 h-4 ${isSuccess ? 'text-success-500' : 'text-danger-500'}`}
+              />
+              <span className={`font-medium ${isSuccess ? 'text-success-600 dark:text-success-400' : 'text-danger-600 dark:text-danger-400'}`}>
+                {httpStatusTitle}
+              </span>
+            </div>
           }
         />
+
         {errorMessage && (
-          <div className="transition-all duration-200 ease-in-out">
+          <div className="animate-fadeIn">
             <InfoRow
-              badge={<span className='text-sm font-medium text-danger-600'>Error:</span>}
+              badge={
+                <div className="flex items-center gap-1 text-sm font-medium text-danger-600">
+                  <Icon icon="mdi:alert" className="w-4 h-4" />
+                  Error
+                </div>
+              }
               content={
-                <div className='text-danger-600 text-sm bg-danger-50 dark:bg-danger-900/50 p-2 rounded-md'>
+                <div className="text-danger-600 text-sm bg-danger-50 dark:bg-danger-900/30 p-3 rounded-lg border border-danger-200 dark:border-danger-800">
                   {errorMessage}
                 </div>
               }
             />
           </div>
         )}
+
         <InfoRow
           badge={
             <StyledBadge
               label="Duration"
               bgColor="bg-gray-100 dark:bg-slate-700"
-              className="text-gray-600 dark:text-gray-300"
+              className="text-gray-600 dark:text-gray-300 min-w-[60px] text-center"
             />
           }
           content={
             <div className="flex items-center gap-2">
-              <Icon icon="heroicons:clock" className="w-4 h-4 text-gray-500" />
-              <span className="text-gray-700 dark:text-gray-300">{response_time}ms</span>
+              <Icon icon="mdi:timer-outline" className="w-4 h-4 text-gray-500" />
+              <span className="text-gray-700 dark:text-gray-300 font-mono">
+                {response_time.toLocaleString()}ms
+              </span>
             </div>
           }
         />

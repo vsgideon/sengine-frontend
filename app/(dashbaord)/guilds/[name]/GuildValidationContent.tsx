@@ -8,13 +8,10 @@ import { buildMissedBlockData } from '@/utils/helpers';
 import MissingBlocksChart from '@/components/partials/chart/MissingBlocksChart';
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
-import { twMerge } from 'tailwind-merge';
 import CpuChart from '@/components/partials/chart/CpuChart';
 import DateRangePicker from '@/components/ui/DateRangePicker';
 import { fetchValidationData } from '@/app/api/validation';
 import PercentageCard, { PercentageCardProps } from '@/components/partials/PercentageCard';
-
-
 
 const GuildValidationContent = ({ initialData, initialDateRange, testId, producerId }) => {
     const [loading, setLoading] = useState(false);
@@ -51,42 +48,61 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
     };
 
     return (
-        <div className="space-y-8">
-            <SimpleCard className="bg-white border border-slate-200 dark:border-slate-700 shadow-sm">
-                <div className="flex justify-between items-center mb-6">
+        <div className="space-y-6 md:space-y-8">
+            <SimpleCard className="bg-white border border-slate-200 dark:border-slate-700 shadow-sm p-4 sm:p-6">
+                <div className="flex flex-col sm:flex-row justify-between gap-4 mb-6">
                     <div className="flex items-center gap-3">
-                        <h2 className="text-2xl font-bold">{data.producer.name}</h2>
-                        {data.producer.top21 && (
-                            <Badge bgColor="bg-success-500">Top 21</Badge>
-                        )}
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                            <h2 className="text-xl sm:text-2xl font-bold">{data.producer.name}</h2>
+                            {data.producer.top21 && (
+                                <Badge bgColor="bg-success-500" className="w-fit">
+                                    <Icon icon="material-symbols:star" className="w-4 h-4 mr-1" />
+                                    Top 21
+                                </Badge>
+                            )}
+                        </div>
                     </div>
-                    <div className="flex gap-4">
+                    <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                         <DateRangePicker
                             startDate={dateRange.startDate}
                             endDate={dateRange.endDate}
                             onChange={handleDateChange}
                         />
-                        <Link href={`/stats/guild/${data.producer.name}?id=${producerId}`}>
-                            <Button>Statistics</Button>
+                        <Link href={`/stats/guild/${data.producer.name}?id=${producerId}`} className="sm:w-auto">
+                            <Button className="w-full sm:w-auto justify-center">
+                                <Icon icon="mdi:chart-box" className="w-5 h-5 mr-2" />
+                                Statistics
+                            </Button>
                         </Link>
                     </div>
                 </div>
 
-                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-4">
                     {endpointStates.map((state) => (
                         <PercentageCard key={state.name} {...state} />
                     ))}
                 </div>
             </SimpleCard>
 
-            <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <SimpleCard className="p-4">
-                    <h3 className="text-lg font-semibold mb-4">CPU Usage</h3>
-                    <CpuChart data={data.cpuData} />
+            <section className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+                <SimpleCard className="p-4 sm:p-6">
+                    <div className="flex items-center gap-2 mb-4">
+                        <Icon icon="mdi:cpu-64-bit" className="w-5 h-5 text-primary-500" />
+                        <h3 className="text-lg font-semibold">CPU Usage</h3>
+                    </div>
+                    <div >
+                        <CpuChart data={data.cpuData} />
+                    </div>
                 </SimpleCard>
-                <SimpleCard className="p-4">
-                    <h3 className="text-lg font-semibold mb-4">Missing Blocks</h3>
-                    <MissingBlocksChart data={buildMissedBlockData(data.missingBlocks.data)} />
+
+                <SimpleCard className="p-4 sm:p-6">
+                    <div className="flex items-center gap-2 mb-4">
+                        <Icon icon="mdi:chart-box-outline" className="w-5 h-5 text-primary-500" />
+                        <h3 className="text-lg font-semibold">Missing Blocks</h3>
+                    </div>
+                    <div >
+                        <MissingBlocksChart data={buildMissedBlockData(data.missingBlocks.data)} />
+                    </div>
                 </SimpleCard>
             </section>
         </div>
