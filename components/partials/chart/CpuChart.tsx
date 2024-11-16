@@ -92,7 +92,7 @@ const CpuChart = ({ data }) => {
         <div className="space-y-4 sm:space-y-6">
             {/* Stats Cards */}
             <div className="grid grid-cols-3 gap-2 sm:gap-4">
-                <div className="bg-white dark:bg-slate-800 rounded-lg p-2 sm:p-4 shadow-sm">
+                <div className="bg-white dark:bg-slate-800 rounded-lg p-2 sm:p-4">
                     <div className="flex items-center gap-1.5 sm:gap-2 text-gray-500 dark:text-gray-400 mb-1">
                         <Icon icon="heroicons:chart-bar" className="w-3 h-3 sm:w-4 sm:h-4" />
                         <span className="text-xs sm:text-sm truncate">Average CPU</span>
@@ -101,7 +101,7 @@ const CpuChart = ({ data }) => {
                         {average} ms
                     </div>
                 </div>
-                <div className="bg-white dark:bg-slate-800 rounded-lg p-2 sm:p-4 shadow-sm">
+                <div className="bg-white dark:bg-slate-800 rounded-lg p-2 sm:p-4">
                     <div className="flex items-center gap-1.5 sm:gap-2 text-gray-500 dark:text-gray-400 mb-1">
                         <Icon icon="heroicons:arrow-trending-up" className="w-3 h-3 sm:w-4 sm:h-4" />
                         <span className="text-xs sm:text-sm truncate">Peak Usage</span>
@@ -110,7 +110,7 @@ const CpuChart = ({ data }) => {
                         {max} ms
                     </div>
                 </div>
-                <div className="bg-white dark:bg-slate-800 rounded-lg p-2 sm:p-4 shadow-sm">
+                <div className="bg-white dark:bg-slate-800 rounded-lg p-2 sm:p-4 ">
                     <div className="flex items-center gap-1.5 sm:gap-2 text-gray-500 dark:text-gray-400 mb-1">
                         <Icon icon="heroicons:arrow-trending-down" className="w-3 h-3 sm:w-4 sm:h-4" />
                         <span className="text-xs sm:text-sm truncate">Min Usage</span>
@@ -122,7 +122,7 @@ const CpuChart = ({ data }) => {
             </div>
 
             {/* Chart */}
-            <div className="bg-white dark:bg-slate-800 rounded-lg p-3 sm:p-6 shadow-sm">
+            <div className="bg-white dark:bg-slate-800 rounded-lg p-3 sm:p-6">
                 <div className="h-[250px] sm:h-[350px]">
                     <ResponsiveContainer width="100%" height="100%">
                         <ComposedChart
