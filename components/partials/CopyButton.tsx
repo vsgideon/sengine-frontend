@@ -18,7 +18,7 @@ const CopyButton: React.FC<{ text: string, className?: string, hideText?: boolea
   };
 
   return (
-    <Button onClick={handleCopy} size="small" className={twMerge('text-white', isCopied ? 'bg-success-500' : 'bg-primary-500', className)}>
+    <Button onClick={handleCopy} size='sm' className={twMerge('text-white', isCopied ? 'bg-success-500' : 'bg-primary-500', className)}>
       <span className="flex items-center gap-2">
         <Icon icon={isCopied ? 'heroicons:check-16-solid' : 'heroicons:clipboard-16-solid'} />
         {!hideText && <span>{isCopied ? 'Copied!' : 'cURL'}</span>}

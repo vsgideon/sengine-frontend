@@ -69,7 +69,7 @@ const SectionWrapper: React.FC<SectionWrapperProps> = ({ title, children, classN
 const InfoRow: React.FC<InfoRowProps> = ({ badge, content }) => (
   <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
     <div className="sm:w-20">{badge}</div>
-    <div className="flex-1">{content}</div>
+    <div>{content}</div>
   </div>
 );
 
@@ -93,7 +93,7 @@ const RequestSection: React.FC<RequestSectionProps> = ({ requestType, url, paylo
         }
         content={
           <div className="flex items-center gap-2 group">
-            <div className="font-mono text-xs sm:text-sm break-all text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-slate-800 p-1.5 sm:p-2 rounded-md flex-1">
+            <div className="font-mono text-xs sm:text-sm break-all text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-slate-800 p-1.5 sm:p-2 rounded-md">
               {url}
             </div>
           </div>
