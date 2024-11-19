@@ -88,7 +88,7 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
                 <SimpleCard className="p-4 sm:p-6">
                     <div className="flex items-center gap-2 mb-4">
                         <Icon icon="mdi:cpu-64-bit" className="w-5 h-5 text-primary-500" />
-                        <h3 className="text-lg font-semibold">CPU Usage</h3>
+                        <h3 className="text-lg font-semibold">CPU</h3>
                     </div>
                     <div >
                         <CpuChart data={data.cpuData} />

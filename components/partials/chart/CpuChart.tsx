@@ -104,7 +104,7 @@ const CpuChart = ({ data }) => {
                 <div className="bg-white dark:bg-slate-800 rounded-lg p-2 sm:p-4">
                     <div className="flex items-center gap-1.5 sm:gap-2 text-gray-500 dark:text-gray-400 mb-1">
                         <Icon icon="heroicons:arrow-trending-up" className="w-3 h-3 sm:w-4 sm:h-4" />
-                        <span className="text-xs sm:text-sm truncate">Peak Usage</span>
+                        <span className="text-xs sm:text-sm truncate">Peak</span>
                     </div>
                     <div className="text-base sm:text-2xl font-bold text-gray-900 dark:text-white">
                         {max} ms
@@ -113,7 +113,7 @@ const CpuChart = ({ data }) => {
                 <div className="bg-white dark:bg-slate-800 rounded-lg p-2 sm:p-4 ">
                     <div className="flex items-center gap-1.5 sm:gap-2 text-gray-500 dark:text-gray-400 mb-1">
                         <Icon icon="heroicons:arrow-trending-down" className="w-3 h-3 sm:w-4 sm:h-4" />
-                        <span className="text-xs sm:text-sm truncate">Min Usage</span>
+                        <span className="text-xs sm:text-sm truncate">Min</span>
                     </div>
                     <div className="text-base sm:text-2xl font-bold text-gray-900 dark:text-white">
                         {min} ms
