@@ -19,6 +19,7 @@
     "@headlessui/react": "^1.7.13",
     "@hookform/resolvers": "^2.9.11",
     "@iconify/react": "^4.1.0",
+    "@radix-ui/react-select": "^2.1.2",
     "@radix-ui/react-slot": "^1.1.0",
     "@reduxjs/toolkit": "^1.9.3",
     "@south-paw/react-vector-maps": "^3.2.0",
@@ -65,6 +66,7 @@
     "sort-by": "^1.2.0",
     "swiper": "^9.1.0",
     "tailwind-merge": "^2.5.4",
+    "tailwindcss-animate": "^1.0.7",
     "uuidv4": "^6.2.13",
     "yarn": "^1.22.22",
     "yup": "^1.0.2"

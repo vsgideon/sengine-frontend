@@ -10,11 +10,12 @@ interface MissingBlocksParams {
   ownerName: string;
   startDate: string;
   endDate: string;
+  chain: string;
 }
 
-const getMissingBlocks = async ({ ownerName, startDate, endDate }: MissingBlocksParams): Promise<MissingBlocksResponse> => {
+const getMissingBlocks = async ({ ownerName, startDate, endDate, chain = "mainnet" }: MissingBlocksParams): Promise<MissingBlocksResponse> => {
   const response = await apiClient
-    .get(`/missing-blocks?ownerName=${ownerName}&startDate=${startDate}&endDate=${endDate}&chain=mainnet`);
+    .get(`/missing-blocks?ownerName=${ownerName}&startDate=${startDate}&endDate=${endDate}&chain=${chain}`);
   return response as unknown as MissingBlocksResponse;
 };
 

@@ -11,6 +11,7 @@ import Logo from './Tools/Logo';
 import useRtl from '@/hooks/useRtl';
 import useMobileMenu from '@/hooks/useMobileMenu';
 import { twMerge } from 'tailwind-merge';
+import SelectChain from './SelectChain';
 
 interface Props {
   className?: string;
@@ -67,7 +68,8 @@ const Header = ({ className = 'custom-class' }: Props) => {
           'shadow-lg dark:shadow-slate-700/10',
           'transition-all duration-200',
           borderSwitchClass(),
-          menuType === 'horizontal' && width > Number(breakpoints.xl) ? 'py-2' : 'py-3 md:py-4'
+          menuType === 'horizontal' && width > Number(breakpoints.xl) ? 'py-2' : 'py-3 md:py-4',
+          'relative z-1'
         )}
       >
         <div className="flex justify-between items-center h-full max-w-[1920px] mx-auto">
@@ -110,6 +112,9 @@ const Header = ({ className = 'custom-class' }: Props) => {
           {/* Right Section */}
           <div className="w-[200px] flex justify-end">
             <div className="flex items-center gap-3 md:gap-4">
+              <div>
+                <SelectChain />
+              </div>
               <div className="relative group">
                 <SwitchDark />
                 <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-slate-900 text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">

@@ -20,79 +20,111 @@ const SERVICE_ICONS = {
   api: "mdi:api",
   hyperion: "mdi:database",
   history: "mdi:history",
-  pricefeed: "mdi:currency-usd"
+  pricefeed: "mdi:currency-usd",
+  cpu: "hugeicons:cpu"
 } as const;
 
-const GuildRow = ({ guild, isStatistics }: GuildRowProps) => {
+const GuildLogo = ({ logoSvg, producerName }: { logoSvg: string | null; producerName: string }) => (
+  <div className="relative min-w-12">
+    {logoSvg ? (
+      <img
+        className="w-12 h-12 rounded-lg object-cover transition-transform hover:scale-110 dark:bg-slate-700"
+        src={logoSvg}
+        alt={`${producerName} logo`}
+      />
+    ) : (
+      <Skeleton className="h-12 w-12 rounded-lg dark:bg-slate-700" />
+    )}
+  </div>
+);
+
+const GuildInfo = ({ guild }: { guild: Guild }) => (
+  <div className="flex flex-col gap-1">
+    <h3 className="text-xl font-semibold truncate dark:text-slate-100">{guild.producerName}</h3>
+    <div className="flex gap-2 items-center flex-wrap">
+      {guild.top21 && (
+        <Badge
+          bgColor="bg-success-500/90 hover:bg-success-500 dark:bg-success-600/90 dark:hover:bg-success-600"
+          className="transition-colors flex items-center"
+        >
+          <Icon icon="material-symbols:star" className="w-4 h-4 mr-1" />
+          Top 21
+        </Badge>
+      )}
+      <CountryFlag countryCode={guild.countryCode} />
+    </div>
+  </div>
+);
+
+const CountryFlag = ({ countryCode }: { countryCode: string }) => (
+  <div className="relative group">
+    <Image
+      className="h-5 w-7 rounded-md transition-transform group-hover:scale-110 dark:border dark:border-slate-600"
+      width={30}
+      height={20}
+      src={`/assets/images/flags/${countryCode.toLowerCase()}.svg`}
+      alt={`${countryCode} flag`}
+      priority
+    />
+    <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs opacity-0 group-hover:opacity-100 transition-opacity dark:text-slate-300">
+      {countryCode}
+    </span>
+  </div>
+);
+
+const ServiceGrid = ({ guild }: { guild: Guild }) => {
   const cpu = guild.cpu ? (guild.cpu / 1_000).toFixed(2) : null;
+
+  const services = [
+    { icon: SERVICE_ICONS.guild, name: "Guild", status: guild.guildOk },
+    { icon: SERVICE_ICONS.seed, name: "Seed", status: guild.p2pOk },
+    { icon: SERVICE_ICONS.api, name: "API", status: guild.apiOk },
+    { icon: SERVICE_ICONS.hyperion, name: "Hyperion", status: guild.hyperionOk },
+    { icon: SERVICE_ICONS.history, name: "History", status: guild.historyOk },
+    { icon: SERVICE_ICONS.pricefeed, name: "Price feed", status: guild.pricefeedOk },
+    { icon: SERVICE_ICONS.cpu, name: "CPU", value: cpu ? Number(cpu) * 1000 : null, unit: "ms" },
+  ];
+
+  return (
+    <div className="grid grid-cols-3 lg:grid-cols-7 w-full gap-3 lg:gap-4">
+      {services.map((service, index) => (
+        <ServiceState
+          key={service.name}
+          icon={
+            <Icon
+              icon={service.icon}
+              width={24}
+              height={24}
+              className="transition-transform group-hover:scale-110 dark:text-slate-100"
+            />
+          }
+          name={service.name}
+          status={service.status}
+          value={service.value?.toString()}
+          unit={service.unit}
+          className={`group transition-all hover:bg-gray-50 dark:hover:bg-slate-700/50 
+            dark:text-slate-100 rounded-lg p-2
+            ${index === 6 ? 'col-span-3 lg:col-span-1' : ''}`}
+        />
+      ))}
+    </div>
+  );
+};
+
+const GuildRow = ({ guild, isStatistics }: GuildRowProps) => {
   const href = isStatistics
     ? `/stats/guild/${guild.producerName}?id=${guild.producerId}`
     : `/guilds/${guild.producerName}?id=${guild.id}&producer_id=${guild.producerId}`;
 
   return (
     <Link href={href} aria-label={`View details for ${guild.producerName}`}>
-      <SimpleCard className="transform transition-all duration-300 hover:scale-[1.02] hover:shadow-lg">
+      <SimpleCard className="transform transition-all duration-300 hover:scale-[1.02] hover:shadow-lg dark:bg-slate-800/50 dark:hover:bg-slate-800/80 dark:border-slate-700">
         <div className="flex flex-col lg:flex-row gap-6">
           <div className="flex gap-4 w-full lg:w-72">
-            <div className="relative min-w-12">
-              {guild.logoSvg ? (
-                <img
-                  className="w-12 h-12 rounded-lg object-cover transition-transform hover:scale-110"
-                  src={guild.logoSvg}
-                  alt={`${guild.producerName} logo`}
-                />
-              ) : (
-                <Skeleton className="h-12 w-12 rounded-lg" />
-              )}
-            </div>
-            <div className="flex flex-col gap-1">
-              <h3 className="text-xl font-semibold truncate">{guild.producerName}</h3>
-              <div className="flex gap-2 items-center flex-wrap">
-                {guild.top21 && (
-                  <Badge bgColor="bg-success-500/90 hover:bg-success-500" className="transition-colors flex items-center">
-                    <Icon icon="material-symbols:star" className="w-4 h-4 mr-1" />
-                    Top 21
-                  </Badge>
-                )}
-                <div className="relative group">
-                  <Image
-                    className="h-5 w-7 rounded-md transition-transform group-hover:scale-110"
-                    width={30}
-                    height={20}
-                    src={`/assets/images/flags/${guild.countryCode.toLowerCase()}.svg`}
-                    alt={`${guild.countryCode} flag`}
-                    priority
-                  />
-                  <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs opacity-0 group-hover:opacity-100 transition-opacity">
-                    {guild.countryCode}
-                  </span>
-                </div>
-              </div>
-            </div>
+            <GuildLogo logoSvg={guild.logoSvg} producerName={guild.producerName} />
+            <GuildInfo guild={guild} />
           </div>
-
-          <div className="grid grid-cols-3 lg:grid-cols-7 w-full gap-3 lg:gap-4">
-            {[
-              { icon: SERVICE_ICONS.guild, name: "Guild", status: guild.guildOk },
-              { icon: SERVICE_ICONS.seed, name: "Seed", status: guild.p2pOk },
-              { icon: SERVICE_ICONS.api, name: "API", status: guild.apiOk },
-              { icon: SERVICE_ICONS.hyperion, name: "Hyperion", status: guild.hyperionOk },
-              { icon: SERVICE_ICONS.history, name: "History", status: guild.historyOk },
-              { icon: SERVICE_ICONS.pricefeed, name: "Price feed", status: guild.pricefeedOk },
-              { icon: "hugeicons:cpu", name: "CPU", value: cpu },
-            ].map((service, index) => (
-              <ServiceState
-                key={service.name}
-                icon={<Icon icon={service.icon} width={24} height={24} className="transition-transform group-hover:scale-110" />}
-                name={service.name}
-                status={service.status}
-                value={service.value}
-                isStatistics={isStatistics}
-                className={`group transition-all hover:bg-gray-50 dark:hover:bg-gray-800/50 rounded-lg p-2
-                  ${index === 6 ? 'col-span-3 lg:col-span-1' : ''}`}
-              />
-            ))}
-          </div>
+          <ServiceGrid guild={guild} />
         </div>
       </SimpleCard>
     </Link>

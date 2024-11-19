@@ -9,6 +9,7 @@ interface ValidationParams {
     ownerName: string;
     startDate: string;
     endDate: string;
+    chain?: string;
 }
 
 export async function fetchValidationData({
@@ -16,7 +17,8 @@ export async function fetchValidationData({
     producerId,
     ownerName,
     startDate,
-    endDate
+    endDate,
+    chain = 'mainnet'
 }: ValidationParams) {
     const [
         serviceValidationResponse,
@@ -25,9 +27,9 @@ export async function fetchValidationData({
         cpuData
     ] = await Promise.all([
         validateService(testId),
-        getMissingBlocks({ ownerName, startDate, endDate }),
-        validateProducer({ id: producerId, startDate, endDate }),
-        getCpuForProducer({ id: producerId, startDate, endDate })
+        getMissingBlocks({ ownerName, startDate, endDate, chain }),
+        validateProducer({ id: producerId, startDate, endDate, chain }),
+        getCpuForProducer({ id: producerId, startDate, endDate, chain })
     ]);
 
     return {

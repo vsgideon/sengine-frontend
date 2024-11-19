@@ -1,21 +1,14 @@
 import getLatestResult from '@/app/api/getLatestResult';
-import GuildRow from '@/components/partials/GuildRow';
 import getProducers from '@/app/api/getProducers';
 import mapToGuilds from '@/utils/mappers/mapToGuilds';
-import { Guild } from '@/types/guild';
+import GuildList from '@/components/partials/GuildList';
 
 const HomePage = async () => {
-  const validationResults = await getLatestResult('mainnet');
-  const producers = await getProducers();
+  const initialValidationResults = await getLatestResult('mainnet');
+  const initialProducers = await getProducers('mainnet');
+  const initialGuilds = mapToGuilds(initialValidationResults, initialProducers);
 
-  const guilds: Array<Guild> = mapToGuilds(validationResults, producers);
-  return (
-    <div className="flex flex-col gap-2">
-      {guilds.map((guild, index) => {
-        return <GuildRow key={index} guild={guild} />;
-      })}
-    </div>
-  );
+  return <GuildList initialGuilds={initialGuilds} />;
 };
 
 export default HomePage;

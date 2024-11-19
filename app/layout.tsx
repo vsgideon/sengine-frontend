@@ -12,12 +12,16 @@ export const metadata = {
 
 
 import ThemeProvider from './theme-provider';
-export default function RootLayout({ children }) { 
+import { NetworkProvider } from '@/contexts/NetworkContext';
+
+export default function RootLayout({ children }) {
   return (
     <>
       <html lang="en" className="scroll-smooth">
         <body className="font-inter  custom-tippy wax-app">
-          <ThemeProvider>{children}</ThemeProvider>
+          <NetworkProvider>
+            <ThemeProvider>{children}</ThemeProvider>
+          </NetworkProvider>
         </body>
       </html>
     </>

@@ -6,8 +6,9 @@ const apiClient = getClient({
   extractResponseData: true,
 });
 
-const getProducers = async (): Promise<Array<Producer>> => {
-  const response = await apiClient.get<Array<Producer>>('/producers');
+const getProducers = async (chain: string): Promise<Array<Producer>> => {
+  console.log('chain:', chain);
+  const response = await apiClient.get<Array<Producer>>(`/producers?chain=${chain}`);
   return response as unknown as Array<Producer>;
 };;
 
