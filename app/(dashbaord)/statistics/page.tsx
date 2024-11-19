@@ -6,6 +6,7 @@ import getProducers from '@/app/api/getProducers';
 import validateProducers from '@/app/api/validateProducers';
 import mapToGuilds from '@/utils/mappers/mapToGuilds';
 import StatisticsContent from '@/app/(dashbaord)/statistics/StatisticsContent';
+import { NetworkType } from '@/types/netWorkType';
 
 interface HomePageProps {
   searchParams: {
@@ -18,7 +19,7 @@ interface HomePageProps {
 async function HomePage({ searchParams }: HomePageProps) {
   const startDate = searchParams.startDate || DATE_LAST_30_DAYS.toDate().toISOString();
   const endDate = searchParams.endDate || CURRENT_DATE.toDate().toISOString();
-  const network = searchParams.network || 'mainnet';
+  const network = (searchParams.network || 'mainnet') as NetworkType;
 
   const [validationResults, producers] = await Promise.all([
     validateProducers({

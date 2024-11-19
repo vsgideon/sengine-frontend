@@ -12,7 +12,6 @@ export const metadata = {
 
 
 import ThemeProvider from './theme-provider';
-import { NetworkProvider } from '@/contexts/NetworkContext';
 
 export default function RootLayout({ children }) {
   return (

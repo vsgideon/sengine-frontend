@@ -29,7 +29,7 @@ async function ValidationPage({ params: { name }, searchParams }: SubPageProps) 
   };
 
   try {
-    const producer = await getProducerByName(name);
+    const producer = await getProducerByName(name, network);
     const [serviceValidationResponse, missingBlocks, producerValidationResult, cpuData] = await Promise.all([
       validateService(Number(testId)),
       getMissingBlocks({
