@@ -2,13 +2,20 @@
 
 import React from 'react';
 import Icon from '@/components/ui/Icon';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { topNavbar } from '@/configs/topMenu';
 import { twMerge } from 'tailwind-merge';
 
 const HorizentalMenu = () => {
   const location = usePathname();
+  const searchParams = useSearchParams();
+  const network = searchParams.get('network') || 'mainnet';
+
+  const appendNetworkToLink = (link) => {
+    const hasParams = link.includes('?');
+    return `${link}${hasParams ? '&' : '?'}network=${network}`;
+  };
 
   return (
     <div className="main-menu">
@@ -22,7 +29,7 @@ const HorizentalMenu = () => {
           >
             {/* Single menu*/}
             {!item.child && !item.megamenu && (
-              <Link href={`${item.link}`}>
+              <Link href={appendNetworkToLink(item.link)}>
                 <div className="flex flex-1 items-center space-x-[6px] rtl:space-x-reverse">
                   <span className="icon-box">
                     <Icon icon={item.icon} width={24} height={24} className={twMerge(location === item.link ? 'text-primary-500' : '')} />
@@ -52,7 +59,7 @@ const HorizentalMenu = () => {
               <ul className="sub-menu">
                 {item.child.map((childitem, index) => (
                   <li key={index}>
-                    <Link href={`${childitem.link}`}>
+                    <Link href={appendNetworkToLink(childitem.link)}>
                       <div className="flex space-x-2 items-start rtl:space-x-reverse">
                         <Icon icon={childitem.childicon} className="leading-[1] text-base" />
                         <span className="leading-[1]">{childitem.childtitle}</span>
@@ -75,7 +82,7 @@ const HorizentalMenu = () => {
                       </div>
                       {/* single menu item*/}
                       {m_item.singleMegamenu.map((ms_item, ms_i) => (
-                        <Link href={`${ms_item.m_childlink}`} key={ms_i}>
+                        <Link href={appendNetworkToLink(ms_item.m_childlink)} key={ms_i}>
                           <div className="flex items-center space-x-2 text-[15px] leading-6 rtl:space-x-reverse">
                             <span
                               className={`h-[6px] w-[6px] rounded-full border border-slate-600 dark:border-white inline-block flex-none ${location === ms_item.m_childlink ? ' bg-slate-900 dark:bg-white' : ''

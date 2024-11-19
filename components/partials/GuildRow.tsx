@@ -12,6 +12,7 @@ import { Icon } from '@iconify/react';
 interface GuildRowProps {
   guild: Guild;
   isStatistics?: boolean;
+  network: string;
 }
 
 const SERVICE_ICONS = {
@@ -111,10 +112,10 @@ const ServiceGrid = ({ guild }: { guild: Guild }) => {
   );
 };
 
-const GuildRow = ({ guild, isStatistics }: GuildRowProps) => {
+const GuildRow = ({ guild, isStatistics, network }: GuildRowProps) => {
   const href = isStatistics
-    ? `/stats/guild/${guild.producerName}?id=${guild.producerId}`
-    : `/guilds/${guild.producerName}?id=${guild.id}&producer_id=${guild.producerId}`;
+    ? `/stats/guild/${guild.producerName}?id=${guild.producerId}&network=${network}`
+    : `/guilds/${guild.producerName}?id=${guild.id}&producer_id=${guild.producerId}&network=${network}`;
 
   return (
     <Link href={href} aria-label={`View details for ${guild.producerName}`}>

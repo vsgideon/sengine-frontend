@@ -12,9 +12,12 @@ import ValidationResult from '@/components/partials/guilds/ValidationResult';
 import Icon from '@/components/ui/Icon';
 import ReloadButton from '@/components/ui/ReloadButton';
 
+type NetworkType = 'mainnet' | 'testnet';
+
 async function ValidationPage({ params: { name }, searchParams }: SubPageProps) {
   const testId = searchParams.id;
   const producerId = searchParams.producer_id;
+  const network = (searchParams.network === 'testnet' ? 'testnet' : 'mainnet') as NetworkType;
 
   const dateRange = {
     startDate: Array.isArray(searchParams.startDate)
@@ -32,14 +35,17 @@ async function ValidationPage({ params: { name }, searchParams }: SubPageProps) 
       getMissingBlocks({
         ownerName: producer.name,
         ...dateRange,
+        chain: network,
       }),
       validateProducer({
         id: Number(producerId),
         ...dateRange,
+        chain: network,
       }),
       getCpuForProducer({
         id: Number(producerId),
         ...dateRange,
+        chain: network,
       }),
     ]);
 
@@ -89,6 +95,7 @@ async function ValidationPage({ params: { name }, searchParams }: SubPageProps) 
               initialDateRange={dateRange}
               testId={testId}
               producerId={producerId}
+              network={network}
             />
             <ValidationResult validationResult={serviceValidationResponse} />
           </div>
@@ -102,7 +109,6 @@ async function ValidationPage({ params: { name }, searchParams }: SubPageProps) 
 
 const LoadingSkeleton = () => (
   <div className="flex flex-col gap-6 md:gap-8 animate-fade-in px-4 sm:px-6 lg:px-8">
-    {/* Header Skeleton */}
     <div className="bg-white dark:bg-slate-800 rounded-lg shadow-sm p-4 sm:p-6 lg:p-8">
       <div className="flex flex-col sm:flex-row gap-4 mb-4">
         <div className="flex items-center gap-4">
@@ -122,7 +128,6 @@ const LoadingSkeleton = () => (
       </div>
     </div>
 
-    {/* Content Skeletons */}
     <div className="grid gap-6 md:gap-8">
       <SimpleCard className="overflow-hidden">
         <div className="p-4 sm:p-6 space-y-4">

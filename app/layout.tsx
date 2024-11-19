@@ -19,9 +19,7 @@ export default function RootLayout({ children }) {
     <>
       <html lang="en" className="scroll-smooth">
         <body className="font-inter  custom-tippy wax-app">
-          <NetworkProvider>
-            <ThemeProvider>{children}</ThemeProvider>
-          </NetworkProvider>
+          <ThemeProvider>{children}</ThemeProvider>
         </body>
       </html>
     </>

@@ -13,11 +13,10 @@ import DateRangePicker from '@/components/ui/DateRangePicker';
 import { fetchValidationData } from '@/app/api/validation';
 import PercentageCard, { PercentageCardProps } from '@/components/partials/PercentageCard';
 
-const GuildValidationContent = ({ initialData, initialDateRange, testId, producerId }) => {
+const GuildValidationContent = ({ initialData, initialDateRange, testId, producerId, network }) => {
     const [loading, setLoading] = useState(false);
     const [data, setData] = useState(initialData);
     const [dateRange, setDateRange] = useState(initialDateRange);
-
     const endpointStates: PercentageCardProps[] = [
         { icon: "mdi:shield-check", name: "Guild", value: data.producerValidationResult.guildOk },
         { icon: "mdi:seed", name: "Seed", value: data.producerValidationResult.p2pOk },
@@ -36,7 +35,8 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
                 producerId: Number(producerId),
                 ownerName: data.producer.name,
                 startDate,
-                endDate
+                endDate,
+                chain: network,
             });
             setData(prev => ({ ...prev, ...newData }));
             setDateRange({ startDate, endDate });
@@ -68,7 +68,7 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
                             endDate={dateRange.endDate}
                             onChange={handleDateChange}
                         />
-                        <Link href={`/stats/guild/${data.producer.name}?id=${producerId}`} className="sm:w-auto">
+                        <Link href={`/stats/guild/${data.producer.name}?id=${producerId}&network=${network}`} className="sm:w-auto">
                             <Button className="w-full sm:w-auto justify-center">
                                 <Icon icon="mdi:chart-box" className="w-5 h-5 mr-2" />
                                 Statistics

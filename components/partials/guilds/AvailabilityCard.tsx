@@ -9,9 +9,10 @@ import { twMerge } from 'tailwind-merge';
 
 interface AvailabilityCardProps extends CardData {
   icon?: string;
+  network?: string;
 }
 
-export const AvailabilityCard: FC<AvailabilityCardProps> = ({ title, data, serviceName, icon }) => {
+export const AvailabilityCard: FC<AvailabilityCardProps> = ({ title, data, serviceName, icon, network = 'mainnet' }) => {
   const ids = data.ids ? data.ids[0].value.join(',') : null;
   const availability = calculateAvailability(data[serviceName]);
   const availabilityNum = Number(availability);
@@ -22,7 +23,7 @@ export const AvailabilityCard: FC<AvailabilityCardProps> = ({ title, data, servi
         {icon && <Icon icon={icon} className="w-6 h-6 text-primary-500" />}
         {ids ? (
           <Link
-            href={`/services-stats/${serviceName}?ids=${ids}`}
+            href={`/services-stats/${serviceName}?ids=${ids}&network=${network}`}
             className="hover:text-primary-500 transition-colors duration-200"
           >
             {title}

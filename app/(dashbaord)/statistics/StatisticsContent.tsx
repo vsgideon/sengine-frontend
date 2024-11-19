@@ -10,17 +10,20 @@ import mapToGuilds from '@/utils/mappers/mapToGuilds';
 import { SimpleCard } from '@/components/ui/SimpleCard';
 import Skeleton from '@/components/ui/Skeleton';
 import DateRangePicker from '@/components/ui/DateRangePicker';
+import { NetworkType } from '@/types/netWorkType';
 
 interface StatisticsContentProps {
     initialGuilds: Guild[];
     initialStartDate: string;
     initialEndDate: string;
+    network: NetworkType;
 }
 
 const StatisticsContent = ({
     initialGuilds,
     initialStartDate,
-    initialEndDate
+    initialEndDate,
+    network
 }: StatisticsContentProps) => {
     const router = useRouter();
     const pathname = usePathname();
@@ -40,9 +43,9 @@ const StatisticsContent = ({
                 validateProducers({
                     startDate,
                     endDate,
-                    chain: 'mainnet',
+                    chain: network,
                 }),
-                getProducers()
+                getProducers(network)
             ]);
 
             const mappedGuilds = mapToGuilds(validationResults, producers);
@@ -58,6 +61,7 @@ const StatisticsContent = ({
         const params = new URLSearchParams(searchParams.toString());
         params.set('startDate', startDate);
         params.set('endDate', endDate);
+        params.set('network', network);
         router.replace(`${pathname}?${params.toString()}`, { scroll: false });
         setDateRange({ startDate, endDate });
     };
@@ -90,7 +94,12 @@ const StatisticsContent = ({
                     ))
                 ) : (
                     guilds.map((guild, index) => (
-                        <GuildRow key={guild.id || index} guild={guild} isStatistics />
+                        <GuildRow
+                            key={guild.id || index}
+                            guild={guild}
+                            isStatistics
+                            network={network}
+                        />
                     ))
                 )}
             </div>

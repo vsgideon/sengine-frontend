@@ -5,6 +5,7 @@ export type SubPageProps = {
   searchParams: {
     id?: string;
     producer_id?: string;
+    network?: string;
     startDate?: string | string[];
     endDate?: string | string[];
   };

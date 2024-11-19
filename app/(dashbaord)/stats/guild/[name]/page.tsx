@@ -36,6 +36,7 @@ const LoadingSkeleton = () => (
 
 const StatePage = async ({ searchParams }: PageProps) => {
   const producerId = searchParams.id;
+  const network = (searchParams.network as string) || 'mainnet';
 
   if (!producerId) {
     return (
@@ -51,6 +52,7 @@ const StatePage = async ({ searchParams }: PageProps) => {
       id: Number(producerId),
       startDate: DATE_LAST_30_DAYS.toDate().toISOString(),
       endDate: CURRENT_DATE.toDate().toISOString(),
+      chain: network,
     });
 
     const cardData = createCardData(producerStatsResult);
@@ -65,7 +67,7 @@ const StatePage = async ({ searchParams }: PageProps) => {
         <Suspense fallback={<LoadingSkeleton />}>
           <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {cardData.map((card) => (
-              <AvailabilityCard key={card.title} {...card} />
+              <AvailabilityCard key={card.title} {...card} network={network} />
             ))}
           </section>
         </Suspense>

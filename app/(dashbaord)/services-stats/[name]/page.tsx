@@ -24,7 +24,7 @@ const StatusBadge = ({ count }: { count: number }) => (
   </div>
 );
 
-const ErrorDisplay = ({ error, name }: { error: Error; name: string }) => (
+const ErrorDisplay = ({ error, name, network }: { error: Error; name: string; network: string }) => (
   <SimpleCard className="border border-danger-100 dark:border-danger-800 mx-4 sm:mx-0">
     <div className="p-6 sm:p-8 text-center">
       <div className="flex justify-center mb-4 sm:mb-6">
@@ -42,7 +42,7 @@ const ErrorDisplay = ({ error, name }: { error: Error; name: string }) => (
         {error.message || `Unable to load validation results for ${name} service`}
       </p>
       <div className="flex flex-col sm:flex-row justify-center gap-2 sm:gap-3">
-        <Link href="/" className="w-full sm:w-auto">
+        <Link href={`/?network=${network}`} className="w-full sm:w-auto">
           <Button className="w-full sm:w-auto hover:bg-gray-50 dark:hover:bg-slate-800">
             <Icon icon="heroicons:arrow-left" className="w-4 h-4 mr-2" />
             Back to Dashboard
@@ -54,7 +54,7 @@ const ErrorDisplay = ({ error, name }: { error: Error; name: string }) => (
   </SimpleCard>
 );
 
-const EmptyState = ({ name }: { name: string }) => (
+const EmptyState = ({ name, network }: { name: string; network: string }) => (
   <SimpleCard className="border border-gray-100 dark:border-slate-800 mx-4 sm:mx-0">
     <div className="p-6 sm:p-8 text-center">
       <div className="flex justify-center mb-4 sm:mb-6">
@@ -69,7 +69,7 @@ const EmptyState = ({ name }: { name: string }) => (
       <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 mb-4 sm:mb-6">
         No endpoint data found for {name} service
       </p>
-      <Link href="/" className="w-full sm:w-auto inline-block">
+      <Link href={`/?network=${network}`} className="w-full sm:w-auto inline-block">
         <Button className="w-full sm:w-auto hover:bg-gray-50 dark:hover:bg-slate-800">
           <Icon icon="heroicons:arrow-left" className="w-4 h-4 mr-2" />
           Back to Dashboard
@@ -104,6 +104,8 @@ const ServiceHeader = ({ name, endpointCount }: { name: string; endpointCount: n
 
 
 const StatePage = async ({ params: { name }, searchParams }: PageProps) => {
+  const network = (searchParams.network as string) || 'mainnet';
+
   try {
     const ids = Array.isArray(searchParams.ids)
       ? searchParams.ids[0]
@@ -112,6 +114,7 @@ const StatePage = async ({ params: { name }, searchParams }: PageProps) => {
     const servicesStatsResult: ServicesStatsResponse = await getServicesStats({
       ids,
       serviceName: name,
+      chain: network,
     });
 
     if (!servicesStatsResult[name]) {
@@ -120,9 +123,8 @@ const StatePage = async ({ params: { name }, searchParams }: PageProps) => {
 
     const nodes = servicesStatsResult[name].endpoints;
     const dailyUptime = servicesStatsResult[name].daily_uptime;
-    console.log(dailyUptime);
     if (!nodes || Object.keys(nodes).length === 0) {
-      return <EmptyState name={name} />;
+      return <EmptyState name={name} network={network} />;
     }
 
     return (
@@ -147,7 +149,7 @@ const StatePage = async ({ params: { name }, searchParams }: PageProps) => {
       </div>
     );
   } catch (error) {
-    return <ErrorDisplay error={error as Error} name={name} />;
+    return <ErrorDisplay error={error as Error} name={name} network={network} />;
   }
 };
 

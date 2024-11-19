@@ -1,17 +1,20 @@
 'use client';
 
-import React, { Fragment } from 'react';
+import React from 'react';
 import useDarkMode from '@/hooks/useDarkMode';
 import Link from 'next/link';
 import useWidth from '@/hooks/useWidth';
+import { useSearchParams } from 'next/navigation';
 
 const Logo = () => {
   const [isDark] = useDarkMode();
   const { width, breakpoints } = useWidth();
+  const searchParams = useSearchParams();
+  const network = searchParams.get('network') || 'mainnet';
 
   return (
     <div>
-      <Link href="/">
+      <Link href={`/?network=${network}`}>
         <React.Fragment>
           {width >= breakpoints.xl ? (
             <img
