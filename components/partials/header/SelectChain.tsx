@@ -31,10 +31,6 @@ const SelectChain = () => {
             >
                 <SelectTrigger className="w-[180px] bg-slate-700/50 border-slate-600 text-slate-100 hover:bg-slate-600/50 focus:ring-slate-500">
                     <div className="flex items-center gap-2">
-                        <Icon
-                            icon="cryptocurrency:eth"
-                            className="w-4 h-4 text-slate-100"
-                        />
                         <SelectValue placeholder="Select Network" />
                     </div>
                 </SelectTrigger>
