@@ -14,17 +14,12 @@ type NetworkType = 'mainnet' | 'testnet';
 
 const SelectChain = () => {
     const router = useRouter();
-    const pathname = usePathname();
     const searchParams = useSearchParams();
 
     const currentNetwork = (searchParams.get('network') as NetworkType) || 'mainnet';
 
     const handleNetworkChange = (newNetwork: NetworkType) => {
-        const params = new URLSearchParams(searchParams);
-        params.set('network', newNetwork);
-
-        const newUrl = `${pathname}?${params.toString()}`;
-
+        const newUrl = `/?network=${newNetwork}`;
         router.push(newUrl);
     };
 
