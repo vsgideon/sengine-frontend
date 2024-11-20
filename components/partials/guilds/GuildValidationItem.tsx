@@ -54,15 +54,18 @@ const formatCurlCommand = (curlCmd: string, payloadData?: string): string => {
 };
 
 const StyledBadge: React.FC<BadgeProps> = ({ label, bgColor, className = '' }) => (
-  <Badge bgColor={bgColor} className={`px-1.5 sm:px-2 py-0.5 sm:py-1 rounded text-[10px] sm:text-xs ${className}`}>
+  <Badge
+    bgColor={bgColor}
+    className={`px-2 py-1 rounded-md text-xs font-medium shadow-sm ${className}`}
+  >
     {label}
   </Badge>
 );
 
 const SectionWrapper: React.FC<SectionWrapperProps> = ({ title, children, className }) => (
-  <div className={twMerge("rounded-lg transition-all duration-300", className)}>
-    <div className="mb-1 text-sm sm:text-base">{title}</div>
-    <div className="flex flex-col gap-2">{children}</div>
+  <div className={twMerge("rounded-xl transition-all duration-300 bg-gray-50/50 dark:bg-slate-800/50", className)}>
+    <div className="mb-2 text-sm font-medium text-gray-700 dark:text-gray-200">{title}</div>
+    <div className="flex flex-col gap-3">{children}</div>
   </div>
 );
 
@@ -77,10 +80,11 @@ const RequestSection: React.FC<RequestSectionProps> = ({ requestType, url, paylo
   <SectionWrapper
     title={
       <div className="flex items-center gap-2">
-        <span className="text-gray-700 dark:text-gray-300">Request</span>
+        <Icon icon="mdi:arrow-up-circle" className="w-4 h-4 text-gray-500" />
+        <span>Request</span>
       </div>
     }
-    className="p-3 sm:p-4 border border-transparent hover:border-gray-200 dark:hover:border-gray-700"
+    className="p-4 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
   >
     <div className="flex flex-col gap-2 sm:gap-3">
       <InfoRow
@@ -114,11 +118,6 @@ const RequestSection: React.FC<RequestSectionProps> = ({ requestType, url, paylo
               <Code className="text-xs sm:text-sm max-h-24 sm:max-h-32 overflow-y-auto rounded-lg border border-gray-200 dark:border-gray-700">
                 {payload}
               </Code>
-              <CopyButton
-                text={payload}
-                hideText={true}
-                className="bg-white dark:bg-slate-800 "
-              />
             </div>
           }
         />
@@ -135,17 +134,18 @@ const ResponseSection: React.FC<ResponseSectionProps> = ({
 }) => {
   const isSuccess = status_code === HTTP_STATUS.SUCCESS;
   const statusBgColor = isSuccess
-    ? 'bg-success-100 dark:bg-success-900/50 text-success-700 dark:text-success-300'
-    : 'bg-danger-100 dark:bg-danger-900/50 text-danger-700 dark:text-danger-300';
+    ? 'bg-success-100 dark:bg-success-900/50 text-success-700 dark:text-success-300 ring-1 ring-success-200 dark:ring-success-800'
+    : 'bg-danger-100 dark:bg-danger-900/50 text-danger-700 dark:text-danger-300 ring-1 ring-danger-200 dark:ring-danger-800';
 
   return (
     <SectionWrapper
       title={
-        <div className="flex items-center gap-2 text-gray-700 dark:text-gray-300">
+        <div className="flex items-center gap-2">
+          <Icon icon="mdi:arrow-down-circle" className="w-4 h-4 text-gray-500" />
           <span>Response</span>
         </div>
       }
-      className="p-3 sm:p-4 border border-transparent hover:border-gray-200 dark:hover:border-gray-700"
+      className="p-4 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
     >
       <div className="flex flex-col gap-2 sm:gap-3">
         <InfoRow
@@ -223,22 +223,22 @@ const GuildValidationItem: React.FC<{ validation: ValidationResultType }> = ({ v
   } = validation;
 
   return (
-    <div className="flex gap-3 sm:gap-6 border-b border-gray-200 last:border-b-0 dark:border-slate-600 p-3 sm:p-4">
+    <div className="flex gap-4 border border-gray-200 dark:border-gray-700 rounded-2xl p-4 hover:shadow-md transition-shadow">
       <div className="shrink-0">
         {is_successful ? (
-          <div className="transform transition-transform duration-200 ease-in-out scale-100">
+          <div className="transform hover:scale-110 transition-transform">
             <Icon
               icon="heroicons:check-circle-16-solid"
-              width={24}
-              className="text-success-500 sm:w-8"
+              width={28}
+              className="text-success-500"
             />
           </div>
         ) : (
-          <div className="transform transition-transform duration-200 ease-in-out scale-100">
+          <div className="transform hover:scale-110 transition-transform">
             <Icon
               icon="mdi:cross-circle"
-              width={24}
-              className="text-danger-500 sm:w-8"
+              width={28}
+              className="text-danger-500"
             />
           </div>
         )}

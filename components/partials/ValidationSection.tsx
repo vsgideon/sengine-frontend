@@ -21,7 +21,7 @@ const ValidationSection = ({
 
     return (
         <SimpleCard
-            className="p-0 shadow-md sm:shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700/50"
+            className="p-0"
             id={sectionId}
         >
             <SimpleCardHeadline className="mb-0 text-xl sm:text-2xl p-4 sm:p-6 lg:p-8 bg-gradient-to-r from-gray-50 to-gray-100 dark:from-slate-800 dark:to-slate-700/50 rounded-t-lg border-b border-gray-200 dark:border-gray-700">

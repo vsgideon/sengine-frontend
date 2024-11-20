@@ -65,9 +65,6 @@ async function ValidationPage({ params: { name }, searchParams }: SubPageProps) 
                   <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
                     {producer.name}
                   </h1>
-                  <h2 className="text-sm sm:text-base text-primary-600 dark:text-primary-400 font-medium">
-                    Validation Dashboard
-                  </h2>
                 </div>
               </div>
               <div className="sm:ml-auto">
@@ -132,11 +129,10 @@ const LoadingSkeleton = () => (
       <SimpleCard className="overflow-hidden">
         <div className="p-4 sm:p-6 space-y-4">
           <div className="h-8 w-full sm:w-1/3 bg-gray-200 dark:bg-slate-700 rounded animate-pulse" />
-          <div className="space-y-3">
-            {[...Array(3)].map((_, i) => (
-              <div key={i} className="flex flex-col sm:flex-row gap-2 sm:gap-4">
-                <div className="w-full sm:w-24 h-6 bg-gray-200 dark:bg-slate-700 rounded animate-pulse" />
-                <div className="flex-1 h-6 bg-gray-200 dark:bg-slate-700 rounded animate-pulse" />
+          <div className="flex gap-4">
+            {[...Array(7)].map((_, i) => (
+              <div key={i} className="p-4">
+                <div className="w-28 h-28  bg-gray-200 dark:bg-slate-700 rounded-md animate-pulse" />
               </div>
             ))}
           </div>
@@ -151,6 +147,11 @@ const LoadingSkeleton = () => (
           <div className="h-48 sm:h-64 w-full bg-gray-200 dark:bg-slate-700 rounded animate-pulse" />
         </SimpleCard>
       </div>
+    </div>
+
+    <div className="flex items-center gap-4 mt-4">
+      <div className="w-8 h-8 bg-gray-200 dark:bg-slate-700 rounded-full animate-pulse" />
+      <div className="h-4 w-24 bg-gray-200 dark:bg-slate-700 rounded animate-pulse" />
     </div>
   </div>
 );
