@@ -13,6 +13,7 @@ interface GuildRowProps {
   guild: Guild;
   isStatistics?: boolean;
   network: string;
+  ranking: number;
 }
 
 const SERVICE_ICONS = {
@@ -39,10 +40,16 @@ const GuildLogo = ({ logoSvg, producerName }: { logoSvg: string | null; producer
   </div>
 );
 
-const GuildInfo = ({ guild }: { guild: Guild }) => (
+const GuildInfo = ({ guild, ranking }: { guild: Guild, ranking: number }) => (
   <div className="flex flex-col gap-1">
     <h3 className="text-xl font-semibold truncate dark:text-slate-100">{guild.producerName}</h3>
     <div className="flex gap-2 items-center flex-wrap">
+      <Badge
+        bgColor="bg-gray-500/90 hover:bg-gray-500 dark:bg-gray-600/90 dark:hover:bg-gray-600"
+        className="transition-colors flex items-center py-0.5 px-1 text-xs"
+      >
+        #{ranking}
+      </Badge>
       {guild.top21 && (
         <Badge
           bgColor="bg-success-500/90 hover:bg-success-500 dark:bg-success-600/90 dark:hover:bg-success-600"
@@ -112,7 +119,7 @@ const ServiceGrid = ({ guild }: { guild: Guild }) => {
   );
 };
 
-const GuildRow = ({ guild, isStatistics, network }: GuildRowProps) => {
+const GuildRow = ({ guild, isStatistics, network, ranking }: GuildRowProps) => {
   const href = isStatistics
     ? `/stats/guild/${guild.producerName}?id=${guild.producerId}&network=${network}`
     : `/guilds/${guild.producerName}?id=${guild.id}&producer_id=${guild.producerId}&network=${network}`;
@@ -123,7 +130,7 @@ const GuildRow = ({ guild, isStatistics, network }: GuildRowProps) => {
         <div className="flex flex-col lg:flex-row gap-6">
           <div className="flex gap-4 w-full lg:w-72">
             <GuildLogo logoSvg={guild.logoSvg} producerName={guild.producerName} />
-            <GuildInfo guild={guild} />
+            <GuildInfo guild={guild} ranking={ranking} />
           </div>
           <ServiceGrid guild={guild} />
         </div>

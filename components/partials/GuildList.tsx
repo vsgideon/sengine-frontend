@@ -7,7 +7,7 @@ const GuildList = ({ guilds, network }: { guilds: Guild[], network: NetworkType 
     return (
         <div className="flex flex-col gap-2">
             {guilds.map((guild, index) => (
-                <GuildRow key={`${guild.producerName}-${index}`} guild={guild} network={network} />
+                <GuildRow key={`${guild.producerName}-${index}`} guild={guild} network={network} ranking={index + 1} />
             ))}
         </div>
     );
