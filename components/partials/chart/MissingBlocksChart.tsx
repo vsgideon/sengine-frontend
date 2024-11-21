@@ -63,7 +63,6 @@ const MissingBlocksChart = ({ data }: { data: Array<Record<string, any>> }) => {
   const [isDark] = useDarkMode();
   const [hoveredBar, setHoveredBar] = useState<number | null>(null);
 
-  // Calculate statistics
   const totalMissedBlocks = data.reduce((sum, item) => sum + (item['Missed block count'] || 0), 0);
   const avgMissedBlocks = totalMissedBlocks / data.length;
 
@@ -131,12 +130,6 @@ const MissingBlocksChart = ({ data }: { data: Array<Record<string, any>> }) => {
                 }}
                 tickLine={{ stroke: chartColors.text }}
                 stroke={chartColors.grid}
-                tickFormatter={(value) => {
-                  const date = new Date(value);
-                  return window?.innerWidth < 640
-                    ? date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
-                    : date.toLocaleDateString();
-                }}
                 interval="preserveStartEnd"
               />
               <YAxis

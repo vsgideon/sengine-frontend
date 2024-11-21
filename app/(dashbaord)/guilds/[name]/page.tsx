@@ -12,6 +12,7 @@ import GuildValidationContent from './GuildValidationContent';
 import ValidationResult from '@/components/partials/guilds/ValidationResult';
 import Icon from '@/components/ui/Icon';
 import ReloadButton from '@/components/ui/ReloadButton';
+import getLatestResult from '@/app/api/getLatestResult';
 
 type NetworkType = 'mainnet' | 'testnet';
 
@@ -19,7 +20,9 @@ async function ValidationPage({ params: { name }, searchParams }: SubPageProps) 
   const testId = searchParams.id;
   const producerId = searchParams.producer_id;
   const network = (searchParams.network === 'testnet' ? 'testnet' : 'mainnet') as NetworkType;
-
+  const latestResults = await getLatestResult(network);
+  const latestResult = latestResults.find(result => result.id === Number(testId));
+  console.log('latestResult', latestResult);
   const dateRange = {
     startDate: Array.isArray(searchParams.startDate)
       ? searchParams.startDate[0]
@@ -89,7 +92,7 @@ async function ValidationPage({ params: { name }, searchParams }: SubPageProps) 
               producerId={producerId}
               network={network}
             />
-            <ValidationResult validationResult={serviceValidationResponse} />
+            <ValidationResult validationResult={serviceValidationResponse} latestResult={latestResult} />
           </div>
         </div>
       </Suspense>

@@ -11,10 +11,11 @@ interface IconsProps {
   rotate?: number;
   hFlip?: boolean;
   vFlip?: boolean;
+  onClick?: () => void;
 }
 
-const Icons: FC<IconsProps> = ({ icon, className, width, rotate, hFlip, vFlip }) => {
-  return <Icon width={width} rotate={rotate} hFlip={hFlip} icon={icon} className={className} vFlip={vFlip} />;
+const Icons: FC<IconsProps> = ({ icon, className, width, rotate, hFlip, vFlip, onClick }) => {
+  return <Icon width={width} rotate={rotate} hFlip={hFlip} icon={icon} className={className} vFlip={vFlip} onClick={onClick} />;
 };
 
 export default Icons;

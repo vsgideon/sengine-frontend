@@ -5,12 +5,14 @@ import { ValidateServiceResponse } from '@/types/TestResult';
 import { SimpleCard } from '@/components/ui/SimpleCard';
 import ValidationSection from '../ValidationSection';
 import Icon from '@/components/ui/Icon';
+import { ProducerStatus } from '@/types/producer';
 
 interface Props {
   validationResult: ValidateServiceResponse;
+  latestResult: ProducerStatus;
 }
 
-const ValidationResult = ({ validationResult }: Props) => {
+const ValidationResult = ({ validationResult, latestResult }: Props) => {
   const [activeSection, setActiveSection] = useState<string | null>('guild');
   const [isSticky, setIsSticky] = useState(false);
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
@@ -65,13 +67,13 @@ const ValidationResult = ({ validationResult }: Props) => {
   } = validationResult;
 
   const sections = [
-    { id: 'guild', title: 'Guild', results: guildResults, icon: 'mdi:shield-check' },
-    { id: 'api', title: 'API', results: chainApiResult, nodeType: 'API', icon: 'mdi:api' },
-    { id: 'seed', title: 'Seed', results: seedResult, nodeType: 'Seed', icon: 'mdi:seed' },
-    { id: 'history', title: 'History', results: historyResult, nodeType: 'History', icon: 'mdi:history' },
-    { id: 'hyperion', title: 'Hyperion', results: hyperionResult, nodeType: 'Hyperion', icon: 'mdi:database' },
-    { id: 'atomic', title: 'Atomic', results: atomicResult, nodeType: 'Atomic', icon: 'mdi:atom' },
-    { id: 'pricefeed', title: 'Pricefeed', results: pricefeedResults, icon: 'mdi:currency-usd' },
+    { id: 'guild', title: 'Guild', results: guildResults, icon: 'mdi:shield-check', isOpen: !latestResult.guildOk },
+    { id: 'api', title: 'API', results: chainApiResult, nodeType: 'API', icon: 'mdi:api', isOpen: !latestResult.apiOk },
+    { id: 'seed', title: 'Seed', results: seedResult, nodeType: 'Seed', icon: 'mdi:seed', isOpen: !latestResult.p2pOk },
+    { id: 'history', title: 'History', results: historyResult, nodeType: 'History', icon: 'mdi:history', isOpen: !latestResult.historyOk },
+    { id: 'hyperion', title: 'Hyperion', results: hyperionResult, nodeType: 'Hyperion', icon: 'mdi:database', isOpen: !latestResult.hyperionOk },
+    { id: 'atomic', title: 'Atomic', results: atomicResult, nodeType: 'Atomic', icon: 'mdi:atom', isOpen: !latestResult.atomicassetsOk },
+    { id: 'pricefeed', title: 'Pricefeed', results: pricefeedResults, icon: 'mdi:currency-usd', isOpen: !latestResult.pricefeedOk },
   ];
 
   const NavigationLink = ({ id, label }: { id: string; label: string }) => {
@@ -114,7 +116,7 @@ const ValidationResult = ({ validationResult }: Props) => {
       <section className="grid grid-cols-1 md:grid-cols-5 gap-4">
         <div className="md:col-span-4">
           <div className="flex flex-col gap-4">
-            {sections.map(({ id, title, results, nodeType, icon }) => (
+            {sections.map(({ id, title, results, nodeType, icon, isOpen }) => (
               <section id={id} key={id}>
                 <ValidationSection
                   title={title}
@@ -122,6 +124,7 @@ const ValidationResult = ({ validationResult }: Props) => {
                   sectionId={id}
                   nodeType={nodeType}
                   icon={icon}
+                  isOpen={isOpen}
                 />
               </section>
             ))}
