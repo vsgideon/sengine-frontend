@@ -8,22 +8,25 @@ import Image from 'next/image';
 import Skeleton from '@/components/ui/Skeleton';
 import { SimpleCard } from '@/components/ui/SimpleCard';
 import { Icon } from '@iconify/react';
+import { NetworkType } from '@/types/netWorkType';
+import { ServiceItem } from '@/types/ServiceItem';
 
 interface GuildRowProps {
   guild: Guild;
   isStatistics?: boolean;
-  network: string;
+  network: NetworkType;
   ranking: number;
 }
 
 const SERVICE_ICONS = {
-  guild: "mdi:shield-check",
-  seed: "mdi:seed",
-  api: "mdi:api",
-  hyperion: "mdi:database",
-  history: "mdi:history",
-  pricefeed: "mdi:currency-usd",
-  cpu: "hugeicons:cpu"
+  guild: 'mdi:shield-check',
+  seed: 'mdi:seed',
+  api: 'mdi:api',
+  hyperion: 'mdi:database',
+  history: 'mdi:history',
+  pricefeed: 'mdi:currency-usd',
+  cpu: 'hugeicons:cpu',
+  missedBlocks: 'mdi:block-helper',
 } as const;
 
 const GuildLogo = ({ logoSvg, producerName }: { logoSvg: string | null; producerName: string }) => (
@@ -40,7 +43,7 @@ const GuildLogo = ({ logoSvg, producerName }: { logoSvg: string | null; producer
   </div>
 );
 
-const GuildInfo = ({ guild, ranking }: { guild: Guild, ranking: number }) => (
+const GuildInfo = ({ guild, ranking }: { guild: Guild; ranking: number }) => (
   <div className="flex flex-col gap-1">
     <h3 className="text-xl font-semibold truncate dark:text-slate-100">{guild.producerName}</h3>
     <div className="flex gap-2 items-center flex-wrap">
@@ -80,17 +83,17 @@ const CountryFlag = ({ countryCode }: { countryCode: string }) => (
   </div>
 );
 
-const ServiceGrid = ({ guild }: { guild: Guild }) => {
+const ServiceGrid = async ({ guild, chain }: { guild: Guild; chain: NetworkType }) => {
   const cpu = guild.cpu ? (guild.cpu / 1_000).toFixed(2) : null;
 
-  const services = [
-    { icon: SERVICE_ICONS.guild, name: "Guild", status: guild.guildOk },
-    { icon: SERVICE_ICONS.seed, name: "Seed", status: guild.p2pOk },
-    { icon: SERVICE_ICONS.api, name: "API", status: guild.apiOk },
-    { icon: SERVICE_ICONS.hyperion, name: "Hyperion", status: guild.hyperionOk },
-    { icon: SERVICE_ICONS.history, name: "History", status: guild.historyOk },
-    { icon: SERVICE_ICONS.pricefeed, name: "Price feed", status: guild.pricefeedOk },
-    { icon: SERVICE_ICONS.cpu, name: "CPU", value: cpu ? Number(cpu) * 1000 : null, unit: "ms" },
+  const services: ServiceItem[] = [
+    { icon: SERVICE_ICONS.guild, name: 'Guild', availibilty: guild.guild, status: guild.guildOk },
+    { icon: SERVICE_ICONS.seed, name: 'Seed', availibilty: guild.p2P, status: guild.p2pOk },
+    { icon: SERVICE_ICONS.api, name: 'API', availibilty: guild.api, status: guild.apiOk },
+    { icon: SERVICE_ICONS.hyperion, name: 'Hyperion', availibilty: guild.hyperion, status: guild.hyperionOk },
+    { icon: SERVICE_ICONS.history, name: 'History', availibilty: guild.history, status: guild.historyOk },
+    { icon: SERVICE_ICONS.pricefeed, name: 'Price feed', availibilty: guild.pricefeed, status: guild.pricefeedOk },
+    { icon: SERVICE_ICONS.cpu, name: 'CPU', value: cpu ? Number(cpu) * 1000 : null, unit: 'ms' },
   ];
 
   return (
@@ -110,6 +113,7 @@ const ServiceGrid = ({ guild }: { guild: Guild }) => {
           status={service.status}
           value={service.value?.toString()}
           unit={service.unit}
+          availibilty={service.availibilty}
           className={`group transition-all hover:bg-gray-50 dark:hover:bg-slate-700/50 
             dark:text-slate-100 rounded-lg p-2
             ${index === 6 ? 'col-span-3 lg:col-span-1' : ''}`}
@@ -132,7 +136,7 @@ const GuildRow = ({ guild, isStatistics, network, ranking }: GuildRowProps) => {
             <GuildLogo logoSvg={guild.logoSvg} producerName={guild.producerName} />
             <GuildInfo guild={guild} ranking={ranking} />
           </div>
-          <ServiceGrid guild={guild} />
+          <ServiceGrid guild={guild} chain={network} />
         </div>
       </SimpleCard>
     </Link>

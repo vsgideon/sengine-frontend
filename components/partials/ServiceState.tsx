@@ -9,9 +9,10 @@ interface Props {
   unit?: string;
   className?: string;
   isStatistics?: boolean;
+  availibilty?: boolean;
 }
 
-const ServiceState = ({ icon, name, status, className, value, unit, isStatistics }: Props) => {
+const ServiceState = ({ icon, name, status, className, value, unit, isStatistics, availibilty }: Props) => {
   return (
     <div className={twMerge('flex flex-col items-center justify-center', !status && !value && 'opacity-50', className)}>
       {isStatistics ? (
@@ -20,14 +21,22 @@ const ServiceState = ({ icon, name, status, className, value, unit, isStatistics
         </div>
       ) : (
         <div
-          className={twMerge('relative', status === true && 'text-success-500', status === false && 'text-danger-500')}
+          className={twMerge(
+            'relative',
+            availibilty
+              ? status
+                ? 'text-success-500'
+                : 'text-danger-500'
+              : 'text-gray-500'
+          )}
         >
           {value ? value : icon}
           {value && unit && <span className="text-sm">&nbsp;{unit}</span>}
         </div>
-      )}
+      )
+      }
       <div className="text-center text-xs lg:text-sm text-gray">{name}</div>
-    </div>
+    </div >
   );
 };
 export default ServiceState;

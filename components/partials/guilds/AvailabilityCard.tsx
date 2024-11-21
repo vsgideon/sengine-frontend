@@ -12,7 +12,13 @@ interface AvailabilityCardProps extends CardData {
   network?: string;
 }
 
-export const AvailabilityCard: FC<AvailabilityCardProps> = ({ title, data, serviceName, icon, network = 'mainnet' }) => {
+export const AvailabilityCard: FC<AvailabilityCardProps> = ({
+  title,
+  data,
+  serviceName,
+  icon,
+  network = 'mainnet',
+}) => {
   const ids = data.ids ? data.ids[0].value.join(',') : null;
   const availability = calculateAvailability(data[serviceName]);
   const availabilityNum = Number(availability);
@@ -28,18 +34,19 @@ export const AvailabilityCard: FC<AvailabilityCardProps> = ({ title, data, servi
           >
             {title}
           </Link>
-        ) : title}
+        ) : (
+          title
+        )}
       </SimpleCardHeadline>
 
       <div className="flex gap-8 p-6 justify-between w-full items-center">
-        <div className="font-semibold text-gray-700 dark:text-gray-300">
-          Availability
-        </div>
-        <div className={twMerge(
-          "text-2xl font-bold",
-          availabilityNum >= 99 ? "text-green-500" :
-            availabilityNum >= 95 ? "text-yellow-500" : "text-red-500"
-        )}>
+        <div className="font-semibold text-gray-700 dark:text-gray-300">Availability</div>
+        <div
+          className={twMerge(
+            'text-2xl font-bold',
+            availabilityNum >= 90 ? 'text-green-500' : availabilityNum >= 80 ? 'text-yellow-500' : 'text-red-500',
+          )}
+        >
           {availability}%
         </div>
       </div>
@@ -48,5 +55,5 @@ export const AvailabilityCard: FC<AvailabilityCardProps> = ({ title, data, servi
         <BarChart data={data[serviceName]} />
       </div>
     </SimpleCard>
-  )
+  );
 };

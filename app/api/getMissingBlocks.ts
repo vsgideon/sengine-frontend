@@ -14,9 +14,20 @@ interface MissingBlocksParams {
 }
 
 const getMissingBlocks = async ({ ownerName, startDate, endDate, chain = "mainnet" }: MissingBlocksParams): Promise<MissingBlocksResponse> => {
-  const response = await apiClient
-    .get(`/missing-blocks?ownerName=${ownerName}&startDate=${startDate}&endDate=${endDate}&chain=${chain}`);
-  return response as unknown as MissingBlocksResponse;
+  const url = `/missing-blocks?ownerName=${ownerName}&startDate=${startDate}&endDate=${endDate}&chain=${chain}`;
+  console.log('Fetching missing blocks:', url);
+
+  try {
+    const response = await apiClient.get(url);
+    return response as unknown as MissingBlocksResponse;
+  } catch (error) {
+    console.error('Failed to fetch missing blocks:', error);
+    throw new Error(
+      error instanceof Error
+        ? error.message
+        : 'Failed to fetch missing blocks data'
+    );
+  }
 };
 
 export default getMissingBlocks;
