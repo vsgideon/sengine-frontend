@@ -52,15 +52,7 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
             <SimpleCard className="bg-white border border-slate-200 dark:border-slate-700 shadow-sm p-4 sm:p-6">
                 <div className="flex flex-col sm:flex-row justify-between gap-4 mb-6">
                     <div className="flex items-center gap-3">
-                        <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                            <h2 className="text-xl sm:text-2xl font-bold">{data.producer.name}</h2>
-                            {data.producer.top21 && (
-                                <Badge bgColor="bg-success-500" className="w-fit flex items-center">
-                                    <Icon icon="material-symbols:star" className="w-4 h-4 mr-1" />
-                                    <span>Top 21</span>
-                                </Badge>
-                            )}
-                        </div>
+
                     </div>
                     <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                         <DateRangePicker

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import validateService from '@/app/api/validateService';
 import { SubPageProps } from '@/types/subPageProps';
 import getProducerByName from '@/app/api/getProducerByName';
@@ -56,19 +57,13 @@ async function ValidationPage({ params: { name }, searchParams }: SubPageProps) 
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-4">
               <div className="flex items-center gap-4">
                 <div className="bg-primary-50 dark:bg-primary-900/30 p-2 sm:p-3 rounded-xl">
-                  <Icon
-                    icon="mdi:shield-check-outline"
-                    className="w-6 h-6 sm:w-8 sm:h-8 text-primary-600 dark:text-primary-400"
-                  />
+                  <img src={producer.logo256} alt={producer.name} width={32} height={32} />
                 </div>
                 <div>
                   <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
                     {producer.name}
                   </h1>
                 </div>
-              </div>
-              <div className="sm:ml-auto">
-                <ReloadButton />
               </div>
             </div>
 
@@ -115,9 +110,6 @@ const LoadingSkeleton = () => (
             <div className="h-5 w-32 bg-gray-200 dark:bg-slate-700 rounded animate-pulse" />
           </div>
         </div>
-        <div className="sm:ml-auto">
-          <div className="w-24 h-9 bg-gray-200 dark:bg-slate-700 rounded animate-pulse" />
-        </div>
       </div>
       <div className="flex gap-2 mt-4">
         <div className="w-4 h-4 bg-gray-200 dark:bg-slate-700 rounded animate-pulse" />
@@ -128,7 +120,6 @@ const LoadingSkeleton = () => (
     <div className="grid gap-6 md:gap-8">
       <SimpleCard className="overflow-hidden">
         <div className="p-4 sm:p-6 space-y-4">
-          <div className="h-8 w-full sm:w-1/3 bg-gray-200 dark:bg-slate-700 rounded animate-pulse" />
           <div className="flex gap-4">
             {[...Array(7)].map((_, i) => (
               <div key={i} className="p-4">

@@ -32,11 +32,13 @@ const SERVICE_ICONS = {
 const GuildLogo = ({ logoSvg, producerName }: { logoSvg: string | null; producerName: string }) => (
   <div className="relative min-w-12">
     {logoSvg ? (
-      <img
-        className="w-12 h-12 rounded-lg object-cover transition-transform hover:scale-110 dark:bg-slate-700"
-        src={logoSvg}
-        alt={`${producerName} logo`}
-      />
+      <div className="bg-primary-50 dark:bg-primary-900/30 p-2 sm:p-3 rounded-xl">
+        <img
+          className="w-12 h-12 rounded-lg object-cover transition-transform hover:scale-110 dark:bg-slate-700"
+          src={logoSvg}
+          alt={`${producerName} logo`}
+        />
+      </div>
     ) : (
       <Skeleton className="h-12 w-12 rounded-lg dark:bg-slate-700" />
     )}
