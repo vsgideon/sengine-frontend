@@ -6,6 +6,8 @@ import { CARD_TYPES } from '@/configs/cardConfig';
 import { CURRENT_DATE, DATE_LAST_30_DAYS } from '@/constant/dates';
 import { CardData } from '@/types/availability';
 import { SubPageProps } from '@/types/subPageProps';
+import Icon from '@/components/ui/Icon';
+import getProducers from '@/app/api/getProducers';
 
 export const metadata = {
   title: 'StatePage',
@@ -21,6 +23,18 @@ const createCardData = (producerStats: any): CardData[] => [
   { title: CARD_TYPES.PRICEFEED, serviceName: 'pricefeed', data: producerStats, icon: 'mdi:currency-usd' },
 ];
 
+interface Producer {
+  id: number;
+  name: string;
+  logo256: string;
+}
+
+interface ProducerStatsParams {
+  id: number;
+  startDate: string;
+  endDate: string;
+  chain: string;
+}
 
 interface PageProps extends SubPageProps {
   searchParams: { [key: string]: string | string[] | undefined };
@@ -34,36 +48,66 @@ const LoadingSkeleton = () => (
   </div>
 );
 
-const StatePage = async ({ searchParams }: PageProps) => {
-  const producerId = searchParams.id;
-  const network = (searchParams.network as string) || 'mainnet';
+const ErrorDisplay = ({ message }: { message: string }) => (
+  <div className="flex flex-col items-center justify-center h-[50vh] space-y-4">
+    <p className="text-lg text-gray-600 dark:text-gray-400">{message}</p>
+    <ReloadButton />
+  </div>
+);
 
-  if (!producerId) {
-    return (
-      <div className="flex flex-col items-center justify-center h-[50vh] space-y-4">
-        <p className="text-lg text-gray-600 dark:text-gray-400">No producer ID provided</p>
-        <ReloadButton />
+const ProducerHeader = ({ producer }: { producer: Producer }) => (
+  <header className="bg-white dark:bg-slate-800 rounded-lg shadow-sm p-4 sm:p-6 lg:p-8 border border-gray-100 dark:border-gray-700/50">
+    <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-4">
+      <div className="flex items-center gap-4">
+        <div className="bg-primary-50 dark:bg-primary-900/30 p-2 sm:p-3 rounded-xl">
+          <img src={producer.logo256} alt={producer.name} width={32} height={32} />
+        </div>
+        <div>
+          <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
+            {producer.name}
+          </h1>
+        </div>
       </div>
-    );
+    </div>
+
+    <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mt-4 sm:mt-0">
+      <Icon icon="mdi:calendar-clock" className="w-4 h-4" />
+      <span>
+        Validation results and performance metrics for the selected date range
+      </span>
+    </div>
+  </header>
+);
+
+const StatePage = async ({ searchParams }: PageProps) => {
+  const producerId = Array.isArray(searchParams.id) ? searchParams.id[0] : searchParams.id;
+  if (!producerId) {
+    return <ErrorDisplay message="No producer ID provided" />;
   }
 
+  const network = (searchParams.network as string) || 'mainnet';
+
   try {
-    const producerStatsResult = await getProducerStats({
+    const producers = await getProducers(network);
+    const producer = producers.find((p) => p.id === Number(producerId));
+
+    if (!producer) {
+      return <ErrorDisplay message="Producer not found" />;
+    }
+
+    const statsParams: ProducerStatsParams = {
       id: Number(producerId),
       startDate: DATE_LAST_30_DAYS.toDate().toISOString(),
       endDate: CURRENT_DATE.toDate().toISOString(),
       chain: network,
-    });
+    };
 
+    const producerStatsResult = await getProducerStats(statsParams);
     const cardData = createCardData(producerStatsResult);
 
     return (
       <div className="space-y-6">
-        <div className="flex justify-between items-center">
-          <h1 className="text-2xl font-bold">Service Statistics</h1>
-          <ReloadButton />
-        </div>
-
+        <ProducerHeader producer={producer} />
         <Suspense fallback={<LoadingSkeleton />}>
           <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {cardData.map((card) => (
@@ -74,12 +118,7 @@ const StatePage = async ({ searchParams }: PageProps) => {
       </div>
     );
   } catch (error) {
-    return (
-      <div className="flex flex-col items-center justify-center h-[50vh] space-y-4">
-        <p className="text-lg text-gray-600 dark:text-gray-400">Failed to load statistics</p>
-        <ReloadButton />
-      </div>
-    );
+    return <ErrorDisplay message="Failed to load statistics" />;
   }
 };
 
