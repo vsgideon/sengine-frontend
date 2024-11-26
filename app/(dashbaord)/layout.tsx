@@ -2,7 +2,6 @@
 
 import { useEffect, Suspense } from 'react';
 import { usePathname } from 'next/navigation';
-import { ToastContainer } from 'react-toastify';
 import Header from '@/components/partials/header';
 import Sidebar from '@/components/partials/sidebar';
 import useWidth from '@/hooks/useWidth';
@@ -18,7 +17,6 @@ import useDarkMode from '@/hooks/useDarkMode';
 import useSkin from '@/hooks/useSkin';
 import Loading from '@/components/Loading';
 import useNavbarType from '@/hooks/useNavbarType';
-import { motion } from 'framer-motion';
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const { width, breakpoints } = useWidth();
   const [collapsed] = useSidebar();
@@ -58,15 +56,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       ${navbarType === 'floating' ? 'has-floating' : ''}
       `}
     >
-      <ToastContainer />
       <Header className={width > Number(breakpoints.xl) ? switchHeaderClass() : ''} />
       {menuType === 'vertical' && width > Number(breakpoints.xl) && !menuHidden && <Sidebar />}
       <MobileMenu
-        className={`${
-          width < Number(breakpoints.xl) && mobileMenu
+        className={`${width < Number(breakpoints.xl) && mobileMenu
             ? 'left-0 visible opacity-100  z-[9999]'
             : 'left-[-300px] invisible opacity-0  z-[-999] '
-        }`}
+          }`}
       />
       {/* mobile menu overlay*/}
       {width < Number(breakpoints.xl) && mobileMenu && (
@@ -79,33 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* md:min-h-screen will h-full*/}
         <div className="page-content page-min-height">
           <div className={contentWidth === 'boxed' ? 'container mx-auto' : 'container-fluid'}>
-            <motion.div
-              key={location}
-              initial="pageInitial"
-              animate="pageAnimate"
-              exit="pageExit"
-              variants={{
-                pageInitial: {
-                  opacity: 0,
-                  y: 50,
-                },
-                pageAnimate: {
-                  opacity: 1,
-                  y: 0,
-                },
-                pageExit: {
-                  opacity: 0,
-                  y: -50,
-                },
-              }}
-              transition={{
-                type: 'tween',
-                ease: 'easeInOut',
-                duration: 0.5,
-              }}
-            >
-              <Suspense fallback={<Loading />}>{children}</Suspense>
-            </motion.div>
+            <Suspense fallback={<Loading />}>{children}</Suspense>
           </div>
         </div>
       </div>
