@@ -1,4 +1,3 @@
-import axios, { AxiosInstance, InternalAxiosRequestConfig, AxiosResponse } from 'axios';
 import { API_BASE_URL } from '@/configs/apiConfig';
 import camelcaseKeys from 'camelcase-keys';
 import decamelizeKeys from 'decamelize-keys';
@@ -9,74 +8,91 @@ export type CustomClientSettingsType = {
   extractResponseData?: boolean;
 };
 
-export const interceptors = {
-  request: {
-    decamelizeData(config: InternalAxiosRequestConfig): InternalAxiosRequestConfig {
-      if (config.data) {
-        return {
-          ...config,
-          data: decamelizeKeys(config.data),
-        };
-      }
-      return config;
-    },
-  },
-  response: {
-    camelizeData(response: AxiosResponse): AxiosResponse {
-      if (response.data) {
-        return {
-          ...response,
-          data: camelcaseKeys(response.data),
-        } as AxiosResponse;
-      }
-      return response;
-    },
-    extractData(response: AxiosResponse): any {
-      return response.data;
-    },
-  },
-} as const;
-
-const getClient = (config: CustomClientSettingsType = {}): AxiosInstance => {
-  const { decamelizeRequestData, camelizeResponseData, extractResponseData } = parseConfig(config);
-
-  const instance = axios.create({
-    baseURL: API_BASE_URL,
-  });
-
-  const reject = (error: unknown) => Promise.reject(error);
-
-  if (decamelizeRequestData) {
-    instance.interceptors.request.use(interceptors.request.decamelizeData, reject);
-  }
-
-  if (camelizeResponseData) {
-    instance.interceptors.response.use(interceptors.response.camelizeData, reject);
-  }
-
-  if (extractResponseData) {
-    instance.interceptors.response.use(interceptors.response.extractData, reject);
-  }
-
-  return instance;
+type FetchOptions = RequestInit & {
+  data?: any;
 };
 
-export default getClient;
+class ApiClient {
+  private baseURL: string;
+  private settings: Required<CustomClientSettingsType>;
 
-function parseConfig(config: CustomClientSettingsType) {
-  const { decamelizeRequestData = true, camelizeResponseData = true, extractResponseData = false } = config;
+  constructor(config: CustomClientSettingsType = {}) {
+    this.baseURL = API_BASE_URL;
+    this.settings = {
+      decamelizeRequestData: config.decamelizeRequestData ?? true,
+      camelizeResponseData: config.camelizeResponseData ?? true,
+      extractResponseData: config.extractResponseData ?? false,
+    };
+  }
 
-  const id =
-    toFlagBit(decamelizeRequestData, 1) + toFlagBit(camelizeResponseData, 2) + toFlagBit(extractResponseData, 4);
+  private async transformRequest(options: FetchOptions): Promise<RequestInit> {
+    const { data, ...fetchOptions } = options;
 
-  return {
-    id,
-    decamelizeRequestData,
-    camelizeResponseData,
-    extractResponseData,
-  } as const;
+    if (data) {
+      const transformedData = this.settings.decamelizeRequestData
+        ? decamelizeKeys(data)
+        : data;
 
-  function toFlagBit(value: boolean, bit: number) {
-    return value ? bit : 0;
+      return {
+        ...fetchOptions,
+        body: JSON.stringify(transformedData),
+        headers: {
+          'Content-Type': 'application/json',
+          ...fetchOptions.headers,
+        },
+      };
+    }
+
+    return fetchOptions;
+  }
+
+  private async transformResponse(response: Response): Promise<any> {
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || 'API request failed');
+    }
+
+    const transformedData = this.settings.camelizeResponseData
+      ? camelcaseKeys(data, { deep: true })
+      : data;
+
+    return this.settings.extractResponseData
+      ? transformedData
+      : { data: transformedData, status: response.status, headers: response.headers };
+  }
+
+  async request<T>(path: string, options: FetchOptions = {}): Promise<T> {
+    const url = new URL(path, this.baseURL);
+    const transformedOptions = await this.transformRequest(options);
+
+    const response = await fetch(url, {
+      ...transformedOptions,
+      next: { revalidate: 60 }, // Cache for 60 seconds by default
+    });
+
+    return this.transformResponse(response);
+  }
+
+  async get<T>(path: string, options: Omit<FetchOptions, 'method'> = {}) {
+    return this.request<T>(path, { ...options, method: 'GET' });
+  }
+
+  async post<T>(path: string, data: any, options: Omit<FetchOptions, 'method' | 'data'> = {}) {
+    return this.request<T>(path, { ...options, method: 'POST', data });
+  }
+
+  async put<T>(path: string, data: any, options: Omit<FetchOptions, 'method' | 'data'> = {}) {
+    return this.request<T>(path, { ...options, method: 'PUT', data });
+  }
+
+  async delete<T>(path: string, options: Omit<FetchOptions, 'method'> = {}) {
+    return this.request<T>(path, { ...options, method: 'DELETE' });
   }
 }
+
+export const createApiClient = (config?: CustomClientSettingsType) => {
+  return new ApiClient(config);
+};
+
+export default createApiClient;

@@ -1,3 +1,4 @@
+'use client';
 import { SimpleCard, SimpleCardHeadline } from "../ui/SimpleCard";
 import GuildValidationItem from "./guilds/GuildValidationItem";
 import Icon from "@/components/ui/Icon";
