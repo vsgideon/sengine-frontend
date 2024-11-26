@@ -85,7 +85,7 @@ const CountryFlag = ({ countryCode }: { countryCode: string }) => (
   </div>
 );
 
-const ServiceGrid = async ({ guild, chain }: { guild: Guild; chain: NetworkType }) => {
+const ServiceGrid = async ({ guild, chain, isStatistics }: { guild: Guild; chain: NetworkType; isStatistics?: boolean }) => {
   const cpu = guild.cpu ? (guild.cpu / 1_000).toFixed(2) : null;
 
   const services: ServiceItem[] = [
@@ -116,6 +116,7 @@ const ServiceGrid = async ({ guild, chain }: { guild: Guild; chain: NetworkType 
           value={service.value?.toString()}
           unit={service.unit}
           availibilty={service.availibilty}
+          isStatistics={isStatistics}
           className={`group transition-all hover:bg-gray-50 dark:hover:bg-slate-700/50 
             dark:text-slate-100 rounded-lg p-2
             ${index === 6 ? 'col-span-3 lg:col-span-1' : ''}`}
@@ -138,7 +139,7 @@ const GuildRow = ({ guild, isStatistics, network, ranking }: GuildRowProps) => {
             <GuildLogo logoSvg={guild.logoSvg} producerName={guild.producerName} />
             <GuildInfo guild={guild} ranking={ranking} />
           </div>
-          <ServiceGrid guild={guild} chain={network} />
+          <ServiceGrid guild={guild} chain={network} isStatistics={isStatistics} />
         </div>
       </SimpleCard>
     </Link>
