@@ -19,18 +19,25 @@ interface MetricChartProps {
         percentages: Record<string, number>;
     }>;
     metricName: string;
+    onBarClick?: (data: { name: string; date: string }) => void;
 }
 
-const MetricChart: React.FC<MetricChartProps> = ({ data, metricName }) => {
+const MetricChart: React.FC<MetricChartProps> = ({ data, metricName, onBarClick }) => {
     const chartData = data.map(item => ({
-        date: new Date(item.date).toLocaleDateString('en-US', {
-            month: 'short',
-            day: 'numeric'
-        }),
+        date: new Date(item.date).toISOString().split('T')[0],
         value: item.percentages[metricName]
     }));
 
     const average = chartData.reduce((acc, item) => acc + item.value, 0) / chartData.length;
+
+    const handleClick = (data: any) => {
+        if (onBarClick) {
+            onBarClick({
+                name: metricName,
+                date: data.payload.date
+            });
+        }
+    };
 
     return (
         <SimpleCard >
@@ -78,6 +85,8 @@ const MetricChart: React.FC<MetricChartProps> = ({ data, metricName }) => {
                             fill="#8884d8"
                             animationDuration={1000}
                             animationBegin={0}
+                            onClick={handleClick}
+                            cursor="pointer"
                         >
                             {chartData.map((entry, index) => (
                                 <Cell

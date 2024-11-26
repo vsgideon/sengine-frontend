@@ -1,5 +1,4 @@
 import getServicesStats from '@/app/api/getServicesStats';
-import ValidationSection from '@/components/partials/ValidationSection';
 import { SubPageProps } from '@/types/subPageProps';
 import { SimpleCard } from '@/components/ui/SimpleCard';
 import { ServicesStatsResponse } from '@/types/serviceMetrics';
@@ -7,8 +6,7 @@ import Icon from '@/components/ui/Icon';
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import ReloadButton from '@/components/ui/ReloadButton';
-import ServiceMetricsSection from '@/components/partials/ServiceMetricsSection';
-import MetricChart from '@/components/partials/ServiceMetricsSection';
+import ServiceMetricsGrid from '@/components/partials/ServiceMetricsGrid';
 
 export const metadata = {
   title: 'Service Statistics',
@@ -125,41 +123,18 @@ const StatePage = async ({ params: { name }, searchParams }: PageProps) => {
 
     const nodes = servicesStatsResult[name].endpoints;
     const dailyUptime = servicesStatsResult[name].daily_uptime;
+
     if (!nodes || Object.keys(nodes).length === 0) {
       return <EmptyState name={name} network={network} />;
     }
-    console.log(dailyUptime);
-    const metricsToShow = [...new Set(
-      dailyUptime.flatMap(item => Object.keys(item.percentages))
-    )];
+
     return (
       <div className="space-y-4 sm:space-y-6 px-4 sm:px-0">
         <ServiceHeader name={name} endpointCount={Object.keys(nodes).length} />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {metricsToShow.map(metric => (
-            <MetricChart
-              key={metric}
-              data={dailyUptime}
-              metricName={metric}
-            />
-          ))}
-        </div>
-        {/* <div className="space-y-3 sm:space-y-4">
-          {Object.entries(nodes).map(([endpoint, results]) => (
-            <div key={endpoint}>
-              {Object.entries(results).map(([title, validationResults]) => (
-                <ValidationSection
-                  key={`${endpoint}-${title}`}
-                  sectionId={`${endpoint}-${title}`}
-                  title={title}
-                  results={validationResults}
-                  nodeType={endpoint}
-                  icon="heroicons:square-3-stack-3d"
-                />
-              ))}
-            </div>
-          ))}
-        </div> */}
+        <ServiceMetricsGrid
+          dailyUptime={dailyUptime}
+          endpoints={nodes}
+        />
       </div>
     );
   } catch (error) {

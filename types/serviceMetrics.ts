@@ -18,7 +18,7 @@ export interface UptimeMetrics {
     };
 }
 
-interface EndpointMetrics {
+export interface EndpointMetrics {
     [testName: string]: TestResult[];
 }
 
