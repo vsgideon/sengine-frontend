@@ -19,7 +19,8 @@ export const AvailabilityCard: FC<AvailabilityCardProps> = ({
   icon,
   network = 'mainnet',
 }) => {
-  const ids = data.ids ? data.ids[0].value.join(',') : null;
+  const ids = data.ids?.flatMap(item => item.value).join(',') ?? null;
+
   const availability = calculateAvailability(data[serviceName]);
   const availabilityNum = Number(availability);
 

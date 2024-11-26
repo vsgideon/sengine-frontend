@@ -15,7 +15,6 @@ interface MissingBlocksParams {
 
 const getMissingBlocks = async ({ ownerName, startDate, endDate, chain = "mainnet" }: MissingBlocksParams): Promise<MissingBlocksResponse> => {
   const url = `/missing-blocks?ownerName=${ownerName}&startDate=${startDate}&endDate=${endDate}&chain=${chain}`;
-  console.log('Fetching missing blocks:', url);
 
   try {
     const response = await apiClient.get(url);

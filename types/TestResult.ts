@@ -10,7 +10,8 @@ export type TestResult = {
   status_code: number;
   error_message: string | null;
   curl_command: string | null;
-  timestamp: string; // ISO date string
+  timestamp: string;
+  test_timestamp: string;
   type: string;
   request_type: string;
   payload: string | null;

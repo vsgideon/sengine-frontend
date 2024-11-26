@@ -22,7 +22,6 @@ async function ValidationPage({ params: { name }, searchParams }: SubPageProps) 
   const network = (searchParams.network === 'testnet' ? 'testnet' : 'mainnet') as NetworkType;
   const latestResults = await getLatestResult(network);
   const latestResult = latestResults.find(result => result.id === Number(testId));
-  console.log('latestResult', latestResult);
   const dateRange = {
     startDate: Array.isArray(searchParams.startDate)
       ? searchParams.startDate[0]

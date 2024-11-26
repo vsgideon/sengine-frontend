@@ -3,6 +3,9 @@
 import MetricChart from "@/components/partials/ServiceMetricsSection";
 import { EndpointMetrics } from "@/types/serviceMetrics";
 import { useEffect, useState } from "react";
+import { SimpleCard } from "../ui/SimpleCard";
+import { TestResult } from "@/types/TestResult";
+import { Icon } from "@iconify/react";
 
 interface ServiceMetricsGridProps {
     dailyUptime: Array<{
@@ -12,22 +15,93 @@ interface ServiceMetricsGridProps {
     endpoints: { [endpointUrl: string]: EndpointMetrics };
 }
 
+
+interface TestResultProps {
+    result: TestResult;
+}
+const TestResultCard = ({ result }: TestResultProps) => {
+    const { is_successful, ssl_endpoint, status_code, timestamp } = result;
+    return (
+        <SimpleCard className="grid grid-cols-5 gap-4 items-center p-4 hover:shadow-lg transition-shadow duration-200">
+            <div className="flex items-center gap-2">
+                {is_successful ? (
+                    <Icon
+                        icon="heroicons:check-circle-16-solid"
+                        width={28}
+                        className="text-success-500"
+                    />
+                ) : (
+                    <Icon
+                        icon="mdi:cross-circle"
+                        width={28}
+                        className="text-danger-500"
+                    />
+                )}
+            </div>
+            <div className="flex items-center gap-2 text-gray-600">
+                <Icon
+                    icon="heroicons:clock-solid"
+                    className="text-gray-400"
+                    width={20}
+                />
+                {new Date(timestamp).toLocaleString()}
+            </div>
+            <div className="flex items-center gap-2 text-gray-800">
+                <Icon
+                    icon="heroicons:globe-alt-solid"
+                    className="text-gray-400"
+                    width={20}
+                />
+                <span className="font-medium truncate" title={ssl_endpoint}>
+                    {ssl_endpoint}
+                </span>
+            </div>
+            <div className="flex items-center gap-2">
+                <Icon
+                    icon="heroicons:signal-solid"
+                    className="text-gray-400"
+                    width={20}
+                />
+                <span className={`font-mono ${is_successful ? "text-success-700" : "text-danger-700"}`}>
+                    {status_code}
+                </span>
+            </div>
+            <div className="text-right">
+                <span className={`px-3 py-1 rounded-full text-sm ${is_successful ? "bg-success-100 text-success-700" : "bg-danger-100 text-danger-700"
+                    }`}>
+                    {is_successful ? "Success" : "Failed"}
+                </span>
+            </div>
+        </SimpleCard>
+    );
+};
 const ServiceMetricsGrid = ({ dailyUptime, endpoints }: ServiceMetricsGridProps) => {
     const [selectedTest, setSelectedTest] = useState<{
         name: string;
         date: string;
     } | null>(null);
+    const [selectedTestResult, setSelectedTestResult] = useState<TestResult[]>([]);
 
     const metricsToShow = [...new Set(
         dailyUptime.flatMap(item => Object.keys(item.percentages))
     )];
 
-    const handleBarClick = (data: { name: string; date: string }) => {
+    const handleBarClick = async (data: { name: string; date: string }) => {
         setSelectedTest(data);
-        document.getElementById('selected-metric')?.scrollIntoView({
-            behavior: 'smooth',
-            block: 'center'
-        });
+
+        await new Promise(resolve => setTimeout(resolve, 0));
+
+        const element = document.getElementById('selected-metric');
+        if (element) {
+            const offset = 100;
+            const elementPosition = element.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - offset;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+        }
     };
 
     useEffect(() => {
@@ -46,7 +120,7 @@ const ServiceMetricsGrid = ({ dailyUptime, endpoints }: ServiceMetricsGridProps)
                 return;
             }
 
-            const selectedTestResult = endpointData.filter(test => {
+            const filteredResults = endpointData.filter(test => {
                 try {
                     const testDate = test["test_timestamp"].split('T')[0];
                     return testDate === selectedTest.date;
@@ -56,12 +130,12 @@ const ServiceMetricsGrid = ({ dailyUptime, endpoints }: ServiceMetricsGridProps)
                 }
             });
 
-            if (!selectedTestResult.length) {
+            setSelectedTestResult(filteredResults);
+
+            if (!filteredResults.length) {
                 console.warn(`No test results found for date: ${selectedTest.date}`);
                 return;
             }
-
-            console.log('Selected test results:', selectedTestResult);
         } catch (error) {
             console.error('Error processing test data:', error);
         }
@@ -79,15 +153,39 @@ const ServiceMetricsGrid = ({ dailyUptime, endpoints }: ServiceMetricsGridProps)
                     />
                 ))}
             </div>
-            <section id="selected-metric">
-                {selectedTest && selectedTest.name && (
-                    <div className="p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                        <p className="text-sm text-gray-600 dark:text-gray-300">
-                            Selected: {selectedTest.name} on {selectedTest.date}
-                        </p>
+            {selectedTest && (
+                <section id="selected-metric" className="space-y-4">
+                    <div className="flex items-center justify-between border-b border-gray-200 pb-4 mb-6">
+                        <div className="flex items-center gap-3">
+                            <Icon
+                                icon="heroicons:clipboard-document-check"
+                                className="text-primary-500"
+                                width={24}
+                            />
+                            <div>
+                                <h3 className="text-xl font-semibold text-gray-900">
+                                    Test Results
+                                </h3>
+                                <p className="text-sm text-gray-600 mt-1">
+                                    {selectedTest.name} • {selectedTest.date}
+                                </p>
+                            </div>
+                        </div>
+                        <div className="text-sm text-gray-500">
+                            {selectedTestResult.length} {selectedTestResult.length === 1 ? 'result' : 'results'}
+                        </div>
                     </div>
-                )}
-            </section>
+                    {selectedTestResult.length === 0 ? (
+                        <div className="text-gray-500 text-center py-8">
+                            No test results found for this selection
+                        </div>
+                    ) : (
+                        selectedTestResult.map(result => (
+                            <TestResultCard key={result.id} result={result} />
+                        ))
+                    )}
+                </section>
+            )}
         </div>
     );
 };
