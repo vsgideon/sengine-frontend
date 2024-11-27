@@ -10,6 +10,7 @@ import { SimpleCard } from '@/components/ui/SimpleCard';
 import { Icon } from '@iconify/react';
 import { NetworkType } from '@/types/netWorkType';
 import { ServiceItem } from '@/types/ServiceItem';
+import { useState } from 'react';
 
 interface GuildRowProps {
   guild: Guild;
@@ -29,21 +30,32 @@ const SERVICE_ICONS = {
   missedBlocks: 'mdi:block-helper',
 } as const;
 
-const GuildLogo = ({ logoSvg, producerName }: { logoSvg: string | null; producerName: string }) => (
-  <div className="relative min-w-12">
-    {logoSvg ? (
+const GuildLogo = ({ logoSvg, producerName }: { logoSvg: string | null; producerName: string }) => {
+  const [error, setError] = useState(false);
+
+  return (
+    <div className="relative min-w-12">
       <div className="bg-primary-50 dark:bg-primary-900/30 p-2 sm:p-3 rounded-xl">
-        <img
-          className="w-12 h-12 rounded-lg object-cover transition-transform hover:scale-110 dark:bg-slate-700"
-          src={logoSvg}
-          alt={`${producerName} logo`}
-        />
+
+        {logoSvg && !error ? (
+          <Image
+            className="w-12 h-12 rounded-lg object-cover transition-transform hover:scale-110 dark:bg-slate-700"
+            src={logoSvg}
+            alt={`${producerName} logo`}
+            width={48}
+            height={48}
+            loading="lazy"
+            onError={() => setError(true)}
+            placeholder="blur"
+            blurDataURL="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmVyc2lvbj0iMS4xIi8+"
+          />
+        ) : (
+          <Skeleton className="h-12 w-12 rounded-full dark:bg-slate-700" />
+        )}
       </div>
-    ) : (
-      <Skeleton className="h-12 w-12 rounded-lg dark:bg-slate-700" />
-    )}
-  </div>
-);
+    </div>
+  );
+};
 
 const GuildInfo = ({ guild, ranking }: { guild: Guild; ranking: number }) => (
   <div className="flex flex-col gap-1">
