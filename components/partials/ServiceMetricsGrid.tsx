@@ -20,9 +20,9 @@ interface TestResultProps {
     result: TestResult;
 }
 const TestResultCard = ({ result }: TestResultProps) => {
-    const { is_successful, ssl_endpoint, status_code, timestamp } = result;
+    const { is_successful, ssl_endpoint, status_code, timestamp, error_message } = result;
     return (
-        <SimpleCard className="grid grid-cols-5 gap-4 items-center p-4 hover:shadow-lg transition-shadow duration-200">
+        <SimpleCard className="grid grid-cols-6 gap-4 items-center p-4 hover:shadow-lg transition-shadow duration-200">
             <div className="flex items-center gap-2">
                 {is_successful ? (
                     <Icon
@@ -65,6 +65,9 @@ const TestResultCard = ({ result }: TestResultProps) => {
                 <span className={`font-mono ${is_successful ? "text-success-700" : "text-danger-700"}`}>
                     {status_code}
                 </span>
+            </div>
+            <div>
+                {error_message}
             </div>
             <div className="text-right">
                 <span className={`px-3 py-1 rounded-full text-sm ${is_successful ? "bg-success-100 text-success-700" : "bg-danger-100 text-danger-700"
@@ -166,7 +169,7 @@ const ServiceMetricsGrid = ({ dailyUptime, endpoints }: ServiceMetricsGridProps)
                                 <h3 className="text-xl font-semibold text-gray-900">
                                     Test Results
                                 </h3>
-                                <p className="text-sm text-gray-600 mt-1">
+                                <p className="text-lg text-gray-600 mt-1">
                                     {selectedTest.name} • {selectedTest.date}
                                 </p>
                             </div>
