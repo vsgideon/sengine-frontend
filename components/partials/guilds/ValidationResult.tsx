@@ -73,7 +73,7 @@ const ValidationResult = ({ validationResult, latestResult }: Props) => {
   const sections = [
     { id: 'guild', title: 'Guild', results: guildResults, icon: 'mdi:shield-check', isOpen: latestResult && !latestResult.guildOk, available: !!guildResults },
     { id: 'api', title: 'API', results: chainApiResult, nodeType: 'API', icon: 'mdi:api', isOpen: latestResult && !latestResult.apiOk, available: !!chainApiResult },
-    { id: 'seed', title: 'Seed', results: seedResult, nodeType: 'Seed', icon: 'mdi:seed', isOpen: latestResult && !latestResult.p2pOk, available: !!seedResult },
+    { id: 'seed', title: 'Seed', results: seedResult, nodeType: 'Seed', icon: 'material-symbols:p2p', isOpen: latestResult && !latestResult.p2pOk, available: !!seedResult },
     { id: 'history', title: 'History', results: historyResult, nodeType: 'History', icon: 'mdi:history', isOpen: latestResult && !latestResult.historyOk, available: !!historyResult },
     { id: 'hyperion', title: 'Hyperion', results: hyperionResult, nodeType: 'Hyperion', icon: 'mdi:database', isOpen: latestResult && !latestResult.hyperionOk, available: !!hyperionResult },
     { id: 'atomic', title: 'Atomic', results: atomicResult, nodeType: 'Atomic', icon: 'mdi:atom', isOpen: latestResult && !latestResult.atomicassetsOk, available: !!atomicResult },

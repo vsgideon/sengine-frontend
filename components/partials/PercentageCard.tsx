@@ -1,3 +1,4 @@
+import { twMerge } from "tailwind-merge";
 import Icon from "../ui/Icon";
 
 export interface PercentageCardProps {
@@ -8,9 +9,8 @@ export interface PercentageCardProps {
 
 const PercentageCard = ({ icon, name, value }: PercentageCardProps) => {
     return (
-        <div className="flex flex-col items-center p-6 rounded-xl border dark:border-gray-700 
-            transition-all duration-300 hover:scale-102 hover:shadow-lg dark:hover:shadow-gray-800/50 
-            bg-white dark:bg-gray-800">
+        <div className={twMerge("flex flex-col items-center p-6 rounded-xl border dark:border-gray-700 transition-all",
+            "duration-300 hover:scale-102 hover:shadow-lg dark:hover:shadow-gray-800/50 bg-white dark:bg-gray-800")}>
 
             <div className="rounded-full p-3 mb-4 bg-primary-100 dark:bg-primary-900/30">
                 <Icon icon={icon} className="w-7 h-7 text-primary-600 dark:text-primary-400" />

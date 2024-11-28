@@ -19,7 +19,7 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
     const [dateRange, setDateRange] = useState(initialDateRange);
     const endpointStates: PercentageCardProps[] = [
         { icon: "mdi:shield-check", name: "Guild", value: data.producerValidationResult.guildOk },
-        { icon: "mdi:seed", name: "Seed", value: data.producerValidationResult.p2pOk },
+        { icon: "material-symbols:p2p", name: "Seed", value: data.producerValidationResult.p2pOk },
         { icon: "mdi:api", name: "API", value: 100 },
         { icon: "mdi:database", name: "Hyperion", value: data.producerValidationResult.hyperionOk },
         { icon: "mdi:history", name: "History", value: data.producerValidationResult.historyOk },

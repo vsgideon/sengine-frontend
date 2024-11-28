@@ -21,7 +21,7 @@ interface GuildRowProps {
 
 const SERVICE_ICONS = {
   guild: 'mdi:shield-check',
-  seed: 'mdi:seed',
+  seed: 'material-symbols:p2p',
   api: 'mdi:api',
   hyperion: 'mdi:database',
   history: 'mdi:history',
