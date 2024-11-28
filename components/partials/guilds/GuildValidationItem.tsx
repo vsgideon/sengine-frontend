@@ -90,7 +90,7 @@ const RequestSection: React.FC<RequestSectionProps> = ({ requestType, url, paylo
       <InfoRow
         badge={
           <StyledBadge
-            label={requestType}
+            label={formatRequestType(requestType)}
             bgColor="bg-primary-100 dark:bg-primary-900/50"
             className="text-primary-700 dark:text-primary-300 min-w-[50px] sm:min-w-[60px] text-center"
           />
@@ -208,6 +208,8 @@ const ResponseSection: React.FC<ResponseSectionProps> = ({
     </SectionWrapper>
   );
 };
+
+const formatRequestType = (type: string) => type.charAt(0).toUpperCase() + type.slice(1).toLowerCase();
 
 const GuildValidationItem: React.FC<{ validation: ValidationResultType }> = ({ validation }) => {
   const {

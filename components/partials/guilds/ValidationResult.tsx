@@ -80,7 +80,6 @@ const ValidationResult = ({ validationResult, latestResult }: Props) => {
     { id: 'atomic', title: 'Atomic', results: atomicResult, nodeType: 'Atomic', icon: 'mdi:atom', isOpen: latestResult && !latestResult.atomicassetsOk, available: !!atomicResult },
     { id: 'pricefeed', title: 'Pricefeed', results: pricefeedResults, icon: 'mdi:currency-usd', isOpen: latestResult && !latestResult.pricefeedOk, available: !!pricefeedResults },
   ];
-  console.log('sections: ', sections);
 
   const NavigationLink = ({ id, label, isOpen }: { id: string; label: string, isOpen: boolean }) => {
     const icon = sections.find(section => section.id === id)?.icon;
