@@ -93,7 +93,7 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
                         <h3 className="text-lg font-semibold">Missing Blocks</h3>
                     </div>
                     <div >
-                        <MissingBlocksChart data={buildMissedBlockData(data.missingBlocks.data)} />
+                        {data.missingBlocks && <MissingBlocksChart data={buildMissedBlockData(data.missingBlocks.data)} />}
                     </div>
                 </SimpleCard>
             </section>

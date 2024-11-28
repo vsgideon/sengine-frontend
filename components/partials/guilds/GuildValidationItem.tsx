@@ -16,9 +16,10 @@ interface RequestSectionProps {
   payload: string;
 }
 
-interface ResponseSectionProps extends Pick<ValidationResultType, 'status_code' | 'response_time'> {
+interface ResponseSectionProps extends Pick<ValidationResultType, 'status_code' | 'response_time' | 'curl_command'> {
   httpStatusTitle: string;
   errorMessage: string | null;
+  nodeType: string;
 }
 
 interface BadgeProps {
@@ -130,13 +131,15 @@ const ResponseSection: React.FC<ResponseSectionProps> = ({
   status_code,
   httpStatusTitle,
   response_time,
-  errorMessage
+  errorMessage,
+  nodeType,
+  curl_command,
 }) => {
   const isSuccess = status_code === HTTP_STATUS.SUCCESS;
   const statusBgColor = isSuccess
     ? 'bg-success-100 dark:bg-success-900/50 text-success-700 dark:text-success-300 ring-1 ring-success-200 dark:ring-success-800'
     : 'bg-danger-100 dark:bg-danger-900/50 text-danger-700 dark:text-danger-300 ring-1 ring-danger-200 dark:ring-danger-800';
-
+  console.log('nodeType', nodeType);
   return (
     <SectionWrapper
       title={
@@ -148,26 +151,38 @@ const ResponseSection: React.FC<ResponseSectionProps> = ({
       className="p-4 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
     >
       <div className="flex flex-col gap-2 sm:gap-3">
-        <InfoRow
-          badge={
-            <StyledBadge
-              label={String(status_code)}
-              bgColor={statusBgColor}
-              className="min-w-[50px] sm:min-w-[60px] text-center"
-            />
-          }
-          content={
-            <div className="flex items-center gap-1.5 sm:gap-2">
+        {nodeType === "Seed" ? (
+          <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
+            <div className="sm:w-20">
               <Icon
                 icon={isSuccess ? "mdi:check-circle" : "mdi:alert-circle"}
                 className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${isSuccess ? 'text-success-500' : 'text-danger-500'}`}
               />
-              <span className={`text-sm sm:text-base font-medium ${isSuccess ? 'text-success-600 dark:text-success-400' : 'text-danger-600 dark:text-danger-400'}`}>
-                {httpStatusTitle}
-              </span>
             </div>
-          }
-        />
+            <div className={twMerge("text-sm", isSuccess ? 'text-success-500' : 'text-danger-500')}>{curl_command}</div>
+          </div>
+        ) : (
+          <InfoRow
+            badge={
+              <StyledBadge
+                label={String(status_code)}
+                bgColor={statusBgColor}
+                className="min-w-[50px] sm:min-w-[60px] text-center"
+              />
+            }
+            content={
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <Icon
+                  icon={isSuccess ? "mdi:check-circle" : "mdi:alert-circle"}
+                  className={`w - 3.5 h - 3.5 sm:w-4 sm:h-4 ${isSuccess ? 'text-success-500' : 'text-danger-500'}`}
+                />
+                <span className={`text-sm sm:text-base font-medium ${isSuccess ? 'text-success-600 dark:text-success-400' : 'text-danger-600 dark:text-danger-400'}`}>
+                  {httpStatusTitle}
+                </span>
+              </div>
+            }
+          />
+        )}
 
         {errorMessage && (
           <div className="animate-fadeIn">
@@ -210,7 +225,7 @@ const ResponseSection: React.FC<ResponseSectionProps> = ({
 
 const formatRequestType = (type: string) => type.charAt(0).toUpperCase() + type.slice(1).toLowerCase();
 
-const GuildValidationItem: React.FC<{ validation: ValidationResultType }> = ({ validation }) => {
+const GuildValidationItem: React.FC<{ validation: ValidationResultType, nodeType: string }> = ({ validation, nodeType }) => {
   const {
     is_successful,
     test_type,
@@ -220,9 +235,8 @@ const GuildValidationItem: React.FC<{ validation: ValidationResultType }> = ({ v
     response_time,
     payload,
     curl_command,
-    error_message
+    error_message,
   } = validation;
-
   return (
     <div className="flex gap-4 border border-gray-200 dark:border-gray-700 rounded-2xl p-4 hover:shadow-md transition-shadow">
       <div className="shrink-0">
@@ -258,6 +272,8 @@ const GuildValidationItem: React.FC<{ validation: ValidationResultType }> = ({ v
               httpStatusTitle={getHttpStatusTitle(status_code)}
               response_time={response_time}
               errorMessage={error_message}
+              nodeType={nodeType}
+              curl_command={curl_command}
             />
           </div>
         </div>

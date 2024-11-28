@@ -73,7 +73,7 @@ const ValidationSection = ({
                     <div className="flex flex-col divide-y divide-gray-100 dark:divide-gray-700/50">
                         {results.map((validation, index) => (
                             <div key={index} className="p-4 sm:p-6">
-                                <GuildValidationItem validation={validation} />
+                                <GuildValidationItem validation={validation} nodeType={nodeType} />
                             </div>
                         ))}
                     </div>
@@ -94,7 +94,7 @@ const ValidationSection = ({
                                 <div className="bg-white dark:bg-slate-800 divide-y divide-gray-100 dark:divide-gray-700/50">
                                     {results[url].map((validation, index) => (
                                         <div key={index} className="p-4 sm:p-6">
-                                            <GuildValidationItem validation={validation} />
+                                            <GuildValidationItem validation={validation} nodeType={nodeType} />
                                         </div>
                                     ))}
                                 </div>

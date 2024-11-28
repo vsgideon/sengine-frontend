@@ -31,74 +31,50 @@ async function ValidationPage({ params: { name }, searchParams }: SubPageProps) 
       : searchParams.endDate || CURRENT_DATE.toDate().toISOString(),
   };
 
-  try {
-    const producer = await getProducerByName(name, network);
-    const [serviceValidationResponse, missingBlocks, producerValidationResult, cpuData] = await Promise.all([
-      validateService(Number(testId)),
-      getMissingBlocks({
-        ownerName: producer.name,
-        ...dateRange,
-        chain: network,
-      }),
-      validateProducer({
-        id: Number(producerId),
-        ...dateRange,
-        chain: network,
-      }),
-      getCpuForProducer({
-        id: Number(producerId),
-        ...dateRange,
-        chain: network,
-      }),
-    ]);
 
-    return (
-      <Suspense fallback={<LoadingSkeleton />}>
-        <div className="flex flex-col gap-6 md:gap-8 max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8">
-          <header className="bg-white dark:bg-slate-800 rounded-lg shadow-sm p-4 sm:p-6 lg:p-8 border border-gray-100 dark:border-gray-700/50">
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-4">
-              <div className="flex items-center gap-4">
-                <div className="bg-primary-50 dark:bg-primary-900/30 p-2 sm:p-3 rounded-xl">
-                  <img src={producer.logo256} alt={producer.name} width={32} height={32} />
-                </div>
-                <div>
-                  <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                    {producer.name}
-                  </h1>
-                </div>
-              </div>
-            </div>
+  const producer = await getProducerByName(name, network);
+  const serviceValidationResponse = await validateService(Number(testId)).catch(() => null);
+  const missingBlocks = await getMissingBlocks({
+    ownerName: producer.name,
+    ...dateRange,
+    chain: network,
+  }).catch(() => null);
+  const producerValidationResult = await validateProducer({
+    id: Number(producerId),
+    ...dateRange,
+    chain: network,
+  }).catch(() => null);
+  const cpuData = await getCpuForProducer({
+    id: Number(producerId),
+    ...dateRange,
+    chain: network,
+  }).catch(() => null);
 
-            <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mt-4 sm:mt-0">
-              <Icon icon="mdi:calendar-clock" className="w-4 h-4" />
-              <span>
-                Validation results and performance metrics for the selected date range
-              </span>
-            </div>
-          </header>
+  return (
+    <Suspense fallback={<LoadingSkeleton />}>
+      <div className="flex flex-col gap-6 md:gap-8 max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8">
+        {serviceValidationResponse && (
+          <GuildValidationContent
+            initialData={{
+              producer,
+              serviceValidationResponse,
+              missingBlocks,
+              producerValidationResult,
+              cpuData,
+            }}
+            initialDateRange={dateRange}
+            testId={testId}
+            producerId={producerId}
+            network={network}
+          />
+        )}
+        {serviceValidationResponse && (
+          <ValidationResult validationResult={serviceValidationResponse} latestResult={latestResult} />
+        )}
+      </div>
+    </Suspense>
+  );
 
-          <div className="grid gap-6 md:gap-8">
-            <GuildValidationContent
-              initialData={{
-                producer,
-                serviceValidationResponse,
-                missingBlocks,
-                producerValidationResult,
-                cpuData,
-              }}
-              initialDateRange={dateRange}
-              testId={testId}
-              producerId={producerId}
-              network={network}
-            />
-            <ValidationResult validationResult={serviceValidationResponse} latestResult={latestResult} />
-          </div>
-        </div>
-      </Suspense>
-    );
-  } catch (error) {
-    return <ErrorState error={error} />;
-  }
 }
 
 const LoadingSkeleton = () => (

@@ -69,7 +69,6 @@ const ValidationResult = ({ validationResult, latestResult }: Props) => {
     'hyperion-v2': hyperionResult,
     'atomic-assets-api': atomicResult,
   } = validationResult;
-  console.log('latestResult: ', latestResult);
 
   const sections = [
     { id: 'guild', title: 'Guild', results: guildResults, icon: 'mdi:shield-check', isOpen: latestResult && !latestResult.guildOk, available: !!guildResults },
