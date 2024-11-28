@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { SimpleCard } from '@/components/ui/SimpleCard';
 import Icon from '@/components/icons/Icon';
 import Badge from '@/components/ui/Badge';
@@ -17,17 +17,36 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
     const [_, setLoading] = useState(false);
     const [data, setData] = useState(initialData);
     const [dateRange, setDateRange] = useState(initialDateRange);
-    const endpointStates: PercentageCardProps[] = [
-        { icon: "mdi:shield-check", name: "Guild", value: data.producerValidationResult.guildOk, isServiceProvided: data.producerValidationResult.guild },
-        { icon: "material-symbols:p2p", name: "Seed", value: data.producerValidationResult.p2pOk, isServiceProvided: data.producerValidationResult.p2P },
-        { icon: "mdi:api", name: "API", value: 100, isServiceProvided: data.producerValidationResult.api },
-        { icon: "sengine:hyperion", name: "Hyperion", value: data.producerValidationResult.hyperionOk, isServiceProvided: data.producerValidationResult.hyperion },
-        { icon: "sengine:history", name: "History", value: data.producerValidationResult.historyOk, isServiceProvided: data.producerValidationResult.history },
-        { icon: "sengine:atomic", name: "Atomic", value: data.producerValidationResult.atomicassetsOk, isServiceProvided: data.producerValidationResult.atomicassets },
-        { icon: "mdi:currency-usd", name: "Pricefeed", value: data.producerValidationResult.pricefeedOk, isServiceProvided: data.producerValidationResult.pricefeed },
-    ];
+    const [endpointStates, setEndpointStates] = useState<PercentageCardProps[]>([]);
+    const [dayDiff, setDayDiff] = useState(30);
+
+    const updateEndpointStates = () => {
+        const newEndpointStates: PercentageCardProps[] = [
+            { icon: "mdi:shield-check", name: "Guild", value: data.producerValidationResult.guildOk, isServiceProvided: data.producerValidationResult.guild },
+            { icon: "material-symbols:p2p", name: "Seed", value: data.producerValidationResult.p2pOk, isServiceProvided: data.producerValidationResult.p2P },
+            { icon: "mdi:api", name: "API", value: 100, isServiceProvided: data.producerValidationResult.api },
+            { icon: "sengine:hyperion", name: "Hyperion", value: data.producerValidationResult.hyperionOk, isServiceProvided: data.producerValidationResult.hyperion },
+            { icon: "sengine:history", name: "History", value: data.producerValidationResult.historyOk, isServiceProvided: data.producerValidationResult.history },
+            { icon: "sengine:atomic", name: "Atomic", value: data.producerValidationResult.atomicassetsOk, isServiceProvided: data.producerValidationResult.atomicassets },
+            { icon: "mdi:currency-usd", name: "Pricefeed", value: data.producerValidationResult.pricefeedOk, isServiceProvided: data.producerValidationResult.pricefeed },
+        ];
+        setEndpointStates(newEndpointStates);
+    };
+
+    useEffect(() => {
+        updateEndpointStates();
+    }, [data]);
+
+    useEffect(() => {
+        const startDate = new Date(dateRange.startDate);
+        const endDate = new Date(dateRange.endDate);
+        const timeDiff = endDate.getTime() - startDate.getTime();
+        const newDayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
+        setDayDiff(newDayDiff);
+    }, [dateRange]);
 
     const handleDateChange = async (startDate: string, endDate: string) => {
+        console.log("Date range changed:", startDate, endDate);
         setLoading(true);
         try {
             const newData = await fetchValidationData({
@@ -38,6 +57,7 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
                 endDate,
                 chain: network,
             });
+            console.log("Fetched new data:", newData);
             setData(prev => ({ ...prev, ...newData }));
             setDateRange({ startDate, endDate });
         } catch (error) {
@@ -46,11 +66,6 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
             setLoading(false);
         }
     };
-
-    const startDate = new Date(initialDateRange.startDate);
-    const endDate = new Date(initialDateRange.endDate);
-    const timeDiff = endDate.getTime() - startDate.getTime();
-    const dayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
 
     return (
         <div className="space-y-6 md:space-y-8">
