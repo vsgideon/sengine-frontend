@@ -7,6 +7,7 @@ import ValidationSection from '../ValidationSection';
 import Icon from '@/components/ui/Icon';
 import { ProducerStatus } from '@/types/producer';
 import { CURRENT_DATE } from '@/constant/dates';
+import { twMerge } from 'tailwind-merge';
 
 interface Props {
   validationResult: ValidateServiceResponse;
@@ -81,19 +82,19 @@ const ValidationResult = ({ validationResult, latestResult }: Props) => {
   ];
   console.log('sections: ', sections);
 
-  const NavigationLink = ({ id, label }: { id: string; label: string }) => {
+  const NavigationLink = ({ id, label, isOpen }: { id: string; label: string, isOpen: boolean }) => {
     const icon = sections.find(section => section.id === id)?.icon;
     return (
       <a
         href={`#${id}`}
         onClick={() => setIsMobileNavOpen(false)}
-        className={`p-3 md:p-4 rounded-md flex items-center gap-2 transition-colors
+        className={twMerge(`p-3 md:p-4 rounded-md flex items-center gap-2 transition-colors
           ${activeSection === id
             ? 'bg-gray-100 dark:bg-slate-700 text-primary-600 dark:text-primary-400'
             : 'hover:bg-gray-50 dark:hover:bg-slate-800'
-          }`}
+          }`)}
       >
-        {icon && <Icon icon={icon} className="w-4 h-4 md:w-5 md:h-5" />}
+        {icon && <Icon icon={icon} className={twMerge("w-4 h-4 md:w-5 md:h-5", isOpen && "text-danger-500 dark:text-danger-400")} />}
         <span className="text-sm md:text-base">{label}</span>
       </a>
     );
@@ -174,9 +175,9 @@ const ValidationResult = ({ validationResult, latestResult }: Props) => {
             `}
           >
             <SimpleCard className="flex flex-col gap-1 md:gap-2 p-2 mx-4 md:mx-0 shadow-lg md:shadow-none border border-gray-200 dark:border-gray-700">
-              {sections.map(({ id, title, available }) => {
+              {sections.map(({ id, title, available, isOpen }) => {
                 if (!available) return null;
-                return (<NavigationLink key={id} id={id} label={title} />);
+                return (<NavigationLink key={id} id={id} label={title} isOpen={isOpen} />);
               })}
             </SimpleCard>
           </div>

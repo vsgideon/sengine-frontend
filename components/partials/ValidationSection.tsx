@@ -89,7 +89,6 @@ const ValidationSection = ({
                                         <div className="w-full font-mono text-xs sm:text-sm text-gray-600 dark:text-gray-400 bg-white dark:bg-slate-800 p-2 sm:p-3 rounded-lg border border-gray-200 dark:border-gray-700 break-all">
                                             {url}
                                         </div>
-                                        {/* Optional: Add copy button here */}
                                     </div>
                                 </div>
                                 <div className="bg-white dark:bg-slate-800 divide-y divide-gray-100 dark:divide-gray-700/50">

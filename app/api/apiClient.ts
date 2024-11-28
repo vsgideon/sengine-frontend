@@ -50,6 +50,7 @@ class ApiClient {
     const data = await response.json();
 
     if (!response.ok) {
+      console.log(`API request failed at ${response.url}: ${data.message || 'Unknown error'}`);
       throw new Error(data.message || 'API request failed');
     }
 
