@@ -6,6 +6,7 @@ import { SimpleCard } from '@/components/ui/SimpleCard';
 import ValidationSection from '../ValidationSection';
 import Icon from '@/components/ui/Icon';
 import { ProducerStatus } from '@/types/producer';
+import { CURRENT_DATE } from '@/constant/dates';
 
 interface Props {
   validationResult: ValidateServiceResponse;
@@ -24,10 +25,12 @@ const ValidationResult = ({ validationResult, latestResult }: Props) => {
     const sectionObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveSection(entry.target.id);
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
         });
       },
-      { threshold: 0.1 },
+      { threshold: 0.1, rootMargin: '0px 0px -50% 0px' }
     );
 
     sections.forEach((section) => sectionObserver.observe(section));
@@ -68,13 +71,13 @@ const ValidationResult = ({ validationResult, latestResult }: Props) => {
   console.log('latestResult: ', latestResult);
 
   const sections = [
-    { id: 'guild', title: 'Guild', results: guildResults, icon: 'mdi:shield-check', isOpen: !latestResult.guildOk },
-    { id: 'api', title: 'API', results: chainApiResult, nodeType: 'API', icon: 'mdi:api', isOpen: !latestResult.apiOk },
-    { id: 'seed', title: 'Seed', results: seedResult, nodeType: 'Seed', icon: 'mdi:seed', isOpen: !latestResult.p2pOk },
-    { id: 'history', title: 'History', results: historyResult, nodeType: 'History', icon: 'mdi:history', isOpen: !latestResult.historyOk },
-    { id: 'hyperion', title: 'Hyperion', results: hyperionResult, nodeType: 'Hyperion', icon: 'mdi:database', isOpen: !latestResult.hyperionOk },
-    { id: 'atomic', title: 'Atomic', results: atomicResult, nodeType: 'Atomic', icon: 'mdi:atom', isOpen: !latestResult.atomicassetsOk },
-    { id: 'pricefeed', title: 'Pricefeed', results: pricefeedResults, icon: 'mdi:currency-usd', isOpen: !latestResult.pricefeedOk },
+    { id: 'guild', title: 'Guild', results: guildResults, icon: 'mdi:shield-check', isOpen: latestResult && !latestResult.guildOk },
+    { id: 'api', title: 'API', results: chainApiResult, nodeType: 'API', icon: 'mdi:api', isOpen: latestResult && !latestResult.apiOk },
+    { id: 'seed', title: 'Seed', results: seedResult, nodeType: 'Seed', icon: 'mdi:seed', isOpen: latestResult && !latestResult.p2pOk },
+    { id: 'history', title: 'History', results: historyResult, nodeType: 'History', icon: 'mdi:history', isOpen: latestResult && !latestResult.historyOk },
+    { id: 'hyperion', title: 'Hyperion', results: hyperionResult, nodeType: 'Hyperion', icon: 'mdi:database', isOpen: latestResult && !latestResult.hyperionOk },
+    { id: 'atomic', title: 'Atomic', results: atomicResult, nodeType: 'Atomic', icon: 'mdi:atom', isOpen: latestResult && !latestResult.atomicassetsOk },
+    { id: 'pricefeed', title: 'Pricefeed', results: pricefeedResults, icon: 'mdi:currency-usd', isOpen: latestResult && !latestResult.pricefeedOk },
   ];
 
   const NavigationLink = ({ id, label }: { id: string; label: string }) => {
@@ -97,6 +100,26 @@ const ValidationResult = ({ validationResult, latestResult }: Props) => {
 
   return (
     <div className="relative">
+      <header className="bg-gray-50 dark:bg-slate-800 rounded-lg shadow-md p-6 mb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-6">
+          <div className="flex items-center gap-4">
+            <div className="bg-primary-50 dark:bg-primary-900/30 p-3 rounded-xl" title="Calendar Icon">
+              <Icon icon="mdi:calendar" />
+            </div>
+            <div>
+              <h1 className="text-lg lg:text-xl font-bold text-gray-900 dark:text-white">
+                Latest Test Results - {new Intl.DateTimeFormat('en-GB', {
+                  day: '2-digit',
+                  month: 'short',
+                  hour: '2-digit',
+                  minute: '2-digit',
+                  hour12: false
+                }).format(CURRENT_DATE.toDate())}
+              </h1>
+            </div>
+          </div>
+        </div>
+      </header>
       {/* Mobile Navigation Toggle */}
       <div className="sticky top-0 z-20 md:hidden bg-white dark:bg-slate-900 p-4 border-b border-gray-200 dark:border-gray-700">
         <button
