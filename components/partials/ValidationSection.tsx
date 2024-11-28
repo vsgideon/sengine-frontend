@@ -1,4 +1,5 @@
 'use client';
+import { twMerge } from "tailwind-merge";
 import { SimpleCard, SimpleCardHeadline } from "../ui/SimpleCard";
 import GuildValidationItem from "./guilds/GuildValidationItem";
 import Icon from "@/components/ui/Icon";
@@ -36,7 +37,7 @@ const ValidationSection = ({
                         <div className="bg-white dark:bg-slate-700 p-2 sm:p-3 rounded-lg shadow-sm">
                             <Icon
                                 icon={icon}
-                                className="w-5 h-5 sm:w-6 sm:h-6 text-primary-500 dark:text-primary-400"
+                                className={twMerge("w-5 h-5 sm:w-6 sm:h-6", defaultIsOpen ? 'text-danger-500 dark:text-danger-400' : 'text-success-500 dark:text-success-400')}
                             />
                         </div>
                         <div className="flex flex-col">
