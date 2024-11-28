@@ -71,14 +71,15 @@ const ValidationResult = ({ validationResult, latestResult }: Props) => {
   console.log('latestResult: ', latestResult);
 
   const sections = [
-    { id: 'guild', title: 'Guild', results: guildResults, icon: 'mdi:shield-check', isOpen: latestResult && !latestResult.guildOk },
-    { id: 'api', title: 'API', results: chainApiResult, nodeType: 'API', icon: 'mdi:api', isOpen: latestResult && !latestResult.apiOk },
-    { id: 'seed', title: 'Seed', results: seedResult, nodeType: 'Seed', icon: 'mdi:seed', isOpen: latestResult && !latestResult.p2pOk },
-    { id: 'history', title: 'History', results: historyResult, nodeType: 'History', icon: 'mdi:history', isOpen: latestResult && !latestResult.historyOk },
-    { id: 'hyperion', title: 'Hyperion', results: hyperionResult, nodeType: 'Hyperion', icon: 'mdi:database', isOpen: latestResult && !latestResult.hyperionOk },
-    { id: 'atomic', title: 'Atomic', results: atomicResult, nodeType: 'Atomic', icon: 'mdi:atom', isOpen: latestResult && !latestResult.atomicassetsOk },
-    { id: 'pricefeed', title: 'Pricefeed', results: pricefeedResults, icon: 'mdi:currency-usd', isOpen: latestResult && !latestResult.pricefeedOk },
+    { id: 'guild', title: 'Guild', results: guildResults, icon: 'mdi:shield-check', isOpen: latestResult && !latestResult.guildOk, available: !!guildResults },
+    { id: 'api', title: 'API', results: chainApiResult, nodeType: 'API', icon: 'mdi:api', isOpen: latestResult && !latestResult.apiOk, available: !!chainApiResult },
+    { id: 'seed', title: 'Seed', results: seedResult, nodeType: 'Seed', icon: 'mdi:seed', isOpen: latestResult && !latestResult.p2pOk, available: !!seedResult },
+    { id: 'history', title: 'History', results: historyResult, nodeType: 'History', icon: 'mdi:history', isOpen: latestResult && !latestResult.historyOk, available: !!historyResult },
+    { id: 'hyperion', title: 'Hyperion', results: hyperionResult, nodeType: 'Hyperion', icon: 'mdi:database', isOpen: latestResult && !latestResult.hyperionOk, available: !!hyperionResult },
+    { id: 'atomic', title: 'Atomic', results: atomicResult, nodeType: 'Atomic', icon: 'mdi:atom', isOpen: latestResult && !latestResult.atomicassetsOk, available: !!atomicResult },
+    { id: 'pricefeed', title: 'Pricefeed', results: pricefeedResults, icon: 'mdi:currency-usd', isOpen: latestResult && !latestResult.pricefeedOk, available: !!pricefeedResults },
   ];
+  console.log('sections: ', sections);
 
   const NavigationLink = ({ id, label }: { id: string; label: string }) => {
     const icon = sections.find(section => section.id === id)?.icon;
@@ -140,18 +141,21 @@ const ValidationResult = ({ validationResult, latestResult }: Props) => {
       <section className="grid grid-cols-1 md:grid-cols-5 gap-4">
         <div className="md:col-span-4">
           <div className="flex flex-col gap-4">
-            {sections.map(({ id, title, results, nodeType, icon, isOpen }) => (
-              <section id={id} key={id}>
-                <ValidationSection
-                  title={title}
-                  results={results}
-                  sectionId={id}
-                  nodeType={nodeType}
-                  icon={icon}
-                  isOpen={isOpen}
-                />
-              </section>
-            ))}
+            {sections.map(({ id, title, results, nodeType, icon, isOpen, available }) => {
+              if (!available) return null;
+              return (
+                <section id={id} key={id}>
+                  <ValidationSection
+                    title={title}
+                    results={results}
+                    sectionId={id}
+                    nodeType={nodeType}
+                    icon={icon}
+                    isOpen={isOpen}
+                  />
+                </section>
+              )
+            })}
           </div>
         </div>
 
@@ -170,9 +174,10 @@ const ValidationResult = ({ validationResult, latestResult }: Props) => {
             `}
           >
             <SimpleCard className="flex flex-col gap-1 md:gap-2 p-2 mx-4 md:mx-0 shadow-lg md:shadow-none border border-gray-200 dark:border-gray-700">
-              {sections.map(({ id, title }) => (
-                <NavigationLink key={id} id={id} label={title} />
-              ))}
+              {sections.map(({ id, title, available }) => {
+                if (!available) return null;
+                return (<NavigationLink key={id} id={id} label={title} />);
+              })}
             </SimpleCard>
           </div>
         </div>
