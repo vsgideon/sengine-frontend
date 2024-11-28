@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Icon from '@/components/ui/Icon';
+import Icon from '@/components/icons/Icon';
 import { usePathname, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { topNavbar } from '@/configs/topMenu';

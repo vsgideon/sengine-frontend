@@ -2,7 +2,7 @@ import getServicesStats from '@/app/api/getServicesStats';
 import { SubPageProps } from '@/types/subPageProps';
 import { SimpleCard } from '@/components/ui/SimpleCard';
 import { ServicesStatsResponse } from '@/types/serviceMetrics';
-import Icon from '@/components/ui/Icon';
+import Icon from '@/components/icons/Icon';
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import ReloadButton from '@/components/ui/ReloadButton';

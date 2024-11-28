@@ -4,7 +4,7 @@ import { ComposedChart, Line, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Respons
 import useDarkMode from '@/hooks/useDarkMode';
 import { colors } from '@/constant/data';
 import { fullDate } from '@/utils/dates';
-import Icon from '@/components/ui/Icon';
+import Icon from '@/components/icons/Icon';
 import { useState, useMemo } from 'react';
 
 interface TooltipProps {

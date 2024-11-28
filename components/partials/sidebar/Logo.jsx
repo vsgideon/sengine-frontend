@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import Icon from '@/components/ui/Icon';
+import Icon from '@/components/icons/Icon';
 import useDarkMode from '@/hooks/useDarkMode';
 import useSidebar from '@/hooks/useSidebar';
 import useSemiDark from '@/hooks/useSemiDark';
@@ -43,11 +43,10 @@ const SidebarLogo = ({ menuHover }) => {
         <div
           onClick={() => setMenuCollapsed(!collapsed)}
           className={`h-4 w-4 border-[1.5px] border-slate-900 dark:border-slate-700 rounded-full transition-all duration-150
-          ${
-            collapsed
+          ${collapsed
               ? ''
               : 'ring-2 ring-inset ring-offset-4 ring-black-900 dark:ring-slate-400 bg-slate-900 dark:bg-slate-400 dark:ring-offset-slate-700'
-          }
+            }
           `}
         ></div>
       )}

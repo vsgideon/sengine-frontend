@@ -1,10 +1,10 @@
-import Icon from '@/components/ui/Icon';
 import getHttpStatusTitle from '@/utils/getHttpStatusTitle';
 import Badge from '@/components/ui/Badge';
 import Code from '@/components/ui/Code';
 import { ValidationResultType } from '@/types/validation';
 import CopyButton from '../CopyButton';
 import { twMerge } from 'tailwind-merge';
+import Icon from '@/components/icons/Icon';
 
 const HTTP_STATUS = {
   SUCCESS: 200,

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import Icon from '@/components/ui/Icon';
+import Icon from '@/components/icons/Icon';
 import Button from '@/components/ui/Button';
 
 const Step = () => {
@@ -31,11 +31,10 @@ const Step = () => {
         {steps.map((item, i) => (
           <div className="relative z-[1] items-center item flex flex-start flex-1 last:flex-none" key={i}>
             <div
-              className={`   ${
-                stepNumber >= i
-                  ? 'bg-blue-500 text-white ring-primary-500 ring-offset-2'
-                  : 'bg-white ring-primary-500 ring-opacity-70  text-primary-500 text-opacity-70'
-              }  icon-box h-12 w-12 rounded-full flex flex-col items-center justify-center relative z-[66] ring-1 text-lg font-medium`}
+              className={`   ${stepNumber >= i
+                ? 'bg-blue-500 text-white ring-primary-500 ring-offset-2'
+                : 'bg-white ring-primary-500 ring-opacity-70  text-primary-500 text-opacity-70'
+                }  icon-box h-12 w-12 rounded-full flex flex-col items-center justify-center relative z-[66] ring-1 text-lg font-medium`}
             >
               {stepNumber <= i ? (
                 <span> {i + 1}</span>

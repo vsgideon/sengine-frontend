@@ -8,7 +8,7 @@ import useSkin from '@/hooks/useSkin';
 import useDarkMode from '@/hooks/useDarkMode';
 import Link from 'next/link';
 import useMobileMenu from '@/hooks/useMobileMenu';
-import Icon from '@/components/ui/Icon';
+import Icon from '@/components/icons/Icon';
 
 const MobileMenu = ({ className = 'custom-class' }) => {
   const scrollableNodeRef = useRef();
@@ -56,9 +56,8 @@ const MobileMenu = ({ className = 'custom-class' }) => {
       </div>
 
       <div
-        className={`h-[60px]  absolute top-[80px] nav-shadow z-[1] w-full transition-all duration-200 pointer-events-none ${
-          scroll ? ' opacity-100' : ' opacity-0'
-        }`}
+        className={`h-[60px]  absolute top-[80px] nav-shadow z-[1] w-full transition-all duration-200 pointer-events-none ${scroll ? ' opacity-100' : ' opacity-0'
+          }`}
       ></div>
       <SimpleBar className="sidebar-menu px-4 h-[calc(100%-80px)]" scrollableNodeProps={{ ref: scrollableNodeRef }}>
         <Navmenu menus={menuItems} />

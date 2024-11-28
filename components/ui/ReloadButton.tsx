@@ -1,7 +1,7 @@
 'use client';
 
 import Button from "./Button";
-import Icon from "./Icon";
+import Icon from "../icons/Icon";
 
 const ReloadButton = ({ className, text }: { className?: string, text?: string }) => (
     <Button onClick={() => window.location.reload()}>

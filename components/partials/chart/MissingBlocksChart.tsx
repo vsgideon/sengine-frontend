@@ -4,7 +4,7 @@ import { XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, BarC
 import useDarkMode from '@/hooks/useDarkMode';
 import { colors } from '@/configs/colors';
 import { useState } from 'react';
-import Icon from '@/components/ui/Icon';
+import Icon from '@/components/icons/Icon';
 
 interface TooltipProps {
   active?: boolean;

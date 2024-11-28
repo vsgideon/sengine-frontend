@@ -1,7 +1,7 @@
 import { useRouter, usePathname } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import Icon from '@/components/ui/Icon';
+import Icon from '@/components/icons/Icon';
 import { useDispatch } from 'react-redux';
 import useMobileMenu from '@/hooks/useMobileMenu';
 import Submenu from './Submenu';
@@ -80,9 +80,8 @@ const Navmenu = ({ menus }) => {
                 </div>
                 <div className="flex-0">
                   <div
-                    className={`menu-arrow transform transition-all duration-300 ${
-                      activeSubmenu === i ? ' rotate-90' : ''
-                    }`}
+                    className={`menu-arrow transform transition-all duration-300 ${activeSubmenu === i ? ' rotate-90' : ''
+                      }`}
                   >
                     <Icon icon="heroicons-outline:chevron-right" />
                   </div>

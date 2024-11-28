@@ -6,7 +6,7 @@ import { CARD_TYPES } from '@/configs/cardConfig';
 import { CURRENT_DATE, DATE_LAST_30_DAYS } from '@/constant/dates';
 import { CardData } from '@/types/availability';
 import { SubPageProps } from '@/types/subPageProps';
-import Icon from '@/components/ui/Icon';
+import Icon from '@/components/icons/Icon';
 import getProducers from '@/app/api/getProducers';
 import getLatestResult from '@/app/api/getLatestResult';
 import { ChainType } from '@/types/guild';
@@ -20,9 +20,9 @@ export const metadata = {
 const createCardData = (producerStats: any, latestResult: ProducerStatus): CardData[] => [
   { title: CARD_TYPES.SEED, serviceName: 'p2p', data: producerStats, icon: 'mdi:seed', isServiceProvided: latestResult.p2P },
   { title: CARD_TYPES.API, serviceName: 'api', data: producerStats, icon: 'mdi:api', isServiceProvided: latestResult.api },
-  { title: CARD_TYPES.HISTORY, serviceName: 'history', data: producerStats, icon: 'mdi:history', isServiceProvided: latestResult.history },
-  { title: CARD_TYPES.HYPERION, serviceName: 'hyperion', data: producerStats, icon: 'mdi:database', isServiceProvided: latestResult.hyperion },
-  { title: CARD_TYPES.ATOMIC, serviceName: 'atomicassets', data: producerStats, icon: 'mdi:atom', isServiceProvided: latestResult.atomicassets },
+  { title: CARD_TYPES.HISTORY, serviceName: 'history', data: producerStats, icon: 'sengine:history', isServiceProvided: latestResult.history },
+  { title: CARD_TYPES.HYPERION, serviceName: 'hyperion', data: producerStats, icon: 'sengine:hyperion', isServiceProvided: latestResult.hyperion },
+  { title: CARD_TYPES.ATOMIC, serviceName: 'atomicassets', data: producerStats, icon: 'sengine:atomic', isServiceProvided: latestResult.atomicassets },
   { title: CARD_TYPES.PRICEFEED, serviceName: 'pricefeed', data: producerStats, icon: 'mdi:currency-usd', isServiceProvided: latestResult.pricefeed },
 ];
 

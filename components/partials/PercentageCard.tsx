@@ -1,5 +1,5 @@
 import { twMerge } from "tailwind-merge";
-import Icon from "../ui/Icon";
+import Icon from "../icons/Icon";
 
 export interface PercentageCardProps {
     icon: string;

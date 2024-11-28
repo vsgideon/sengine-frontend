@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ValidateServiceResponse } from '@/types/TestResult';
 import { SimpleCard } from '@/components/ui/SimpleCard';
 import ValidationSection from '../ValidationSection';
-import Icon from '@/components/ui/Icon';
+import Icon from '@/components/icons/Icon';
 import { ProducerStatus } from '@/types/producer';
 import { CURRENT_DATE } from '@/constant/dates';
 import { twMerge } from 'tailwind-merge';
@@ -74,9 +74,9 @@ const ValidationResult = ({ validationResult, latestResult }: Props) => {
     { id: 'guild', title: 'Guild', results: guildResults, icon: 'mdi:shield-check', isOpen: latestResult && !latestResult.guildOk, available: !!guildResults },
     { id: 'api', title: 'API', results: chainApiResult, nodeType: 'API', icon: 'mdi:api', isOpen: latestResult && !latestResult.apiOk, available: !!chainApiResult },
     { id: 'seed', title: 'Seed', results: seedResult, nodeType: 'Seed', icon: 'material-symbols:p2p', isOpen: latestResult && !latestResult.p2pOk, available: !!seedResult },
-    { id: 'history', title: 'History', results: historyResult, nodeType: 'History', icon: 'mdi:history', isOpen: latestResult && !latestResult.historyOk, available: !!historyResult },
-    { id: 'hyperion', title: 'Hyperion', results: hyperionResult, nodeType: 'Hyperion', icon: 'mdi:database', isOpen: latestResult && !latestResult.hyperionOk, available: !!hyperionResult },
-    { id: 'atomic', title: 'Atomic', results: atomicResult, nodeType: 'Atomic', icon: 'mdi:atom', isOpen: latestResult && !latestResult.atomicassetsOk, available: !!atomicResult },
+    { id: 'history', title: 'History', results: historyResult, nodeType: 'History', icon: 'sengine:history', isOpen: latestResult && !latestResult.historyOk, available: !!historyResult },
+    { id: 'hyperion', title: 'Hyperion', results: hyperionResult, nodeType: 'Hyperion', icon: 'sengine:hyperion', isOpen: latestResult && !latestResult.hyperionOk, available: !!hyperionResult },
+    { id: 'atomic', title: 'Atomic', results: atomicResult, nodeType: 'Atomic', icon: 'sengine:atomic', isOpen: latestResult && !latestResult.atomicassetsOk, available: !!atomicResult },
     { id: 'pricefeed', title: 'Pricefeed', results: pricefeedResults, icon: 'mdi:currency-usd', isOpen: latestResult && !latestResult.pricefeedOk, available: !!pricefeedResults },
   ];
 

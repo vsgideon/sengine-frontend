@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { SimpleCard } from '@/components/ui/SimpleCard';
-import Icon from '@/components/ui/Icon';
+import Icon from '@/components/icons/Icon';
 import Badge from '@/components/ui/Badge';
 import { buildMissedBlockData } from '@/utils/helpers';
 import MissingBlocksChart from '@/components/partials/chart/MissingBlocksChart';
@@ -14,16 +14,16 @@ import { fetchValidationData } from '@/app/api/validation';
 import PercentageCard, { PercentageCardProps } from '@/components/partials/PercentageCard';
 
 const GuildValidationContent = ({ initialData, initialDateRange, testId, producerId, network }) => {
-    const [loading, setLoading] = useState(false);
+    const [_, setLoading] = useState(false);
     const [data, setData] = useState(initialData);
     const [dateRange, setDateRange] = useState(initialDateRange);
     const endpointStates: PercentageCardProps[] = [
         { icon: "mdi:shield-check", name: "Guild", value: data.producerValidationResult.guildOk },
         { icon: "material-symbols:p2p", name: "Seed", value: data.producerValidationResult.p2pOk },
         { icon: "mdi:api", name: "API", value: 100 },
-        { icon: "mdi:database", name: "Hyperion", value: data.producerValidationResult.hyperionOk },
-        { icon: "mdi:history", name: "History", value: data.producerValidationResult.historyOk },
-        { icon: "mdi:atom", name: "Atomic", value: data.producerValidationResult.atomicassetsOk },
+        { icon: "sengine:hyperion", name: "Hyperion", value: data.producerValidationResult.hyperionOk },
+        { icon: "sengine:history", name: "History", value: data.producerValidationResult.historyOk },
+        { icon: "sengine:atomic", name: "Atomic", value: data.producerValidationResult.atomicassetsOk },
         { icon: "mdi:currency-usd", name: "Pricefeed", value: data.producerValidationResult.pricefeedOk },
     ];
 

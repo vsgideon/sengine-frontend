@@ -11,6 +11,9 @@ import { Icon } from '@iconify/react';
 import { NetworkType } from '@/types/netWorkType';
 import { ServiceItem } from '@/types/ServiceItem';
 import { useState } from 'react';
+import HyperionIcon from '../icons/HyperionIcon';
+import HistoryIcon from '../icons/HistoryIcon';
+import AtomicIcon from '../icons/AtomicIcon';
 
 interface GuildRowProps {
   guild: Guild;
@@ -18,16 +21,16 @@ interface GuildRowProps {
   network: NetworkType;
   ranking?: number;
 }
-
 const SERVICE_ICONS = {
-  guild: 'mdi:shield-check',
-  seed: 'material-symbols:p2p',
-  api: 'mdi:api',
-  hyperion: 'mdi:database',
-  history: 'mdi:history',
-  pricefeed: 'mdi:currency-usd',
-  cpu: 'hugeicons:cpu',
-  missedBlocks: 'mdi:block-helper',
+  guild: <Icon icon="mdi:shield-check" width={24} height={24} />,
+  seed: <Icon icon="material-symbols:p2p" width={24} height={24} />,
+  api: <Icon icon="mdi:api" width={24} height={24} />,
+  hyperion: <HyperionIcon width={24} height={24} />,
+  history: <HistoryIcon width={24} height={24} />,
+  atomic: <AtomicIcon width={24} height={24} />,
+  pricefeed: <Icon icon="mdi:currency-usd" width={24} height={24} />,
+  cpu: <Icon icon="hugeicons:cpu" width={24} height={24} />,
+  missedBlocks: <Icon icon="mdi:block-helper" width={24} height={24} />,
 } as const;
 
 const GuildLogo = ({ logoSvg, producerName }: { logoSvg: string | null; producerName: string }) => {
@@ -106,32 +109,23 @@ const ServiceGrid = async ({ guild, chain, isStatistics }: { guild: Guild; chain
     { icon: SERVICE_ICONS.api, name: 'API', availibilty: guild.api, status: guild.apiOk },
     { icon: SERVICE_ICONS.hyperion, name: 'Hyperion', availibilty: guild.hyperion, status: guild.hyperionOk },
     { icon: SERVICE_ICONS.history, name: 'History', availibilty: guild.history, status: guild.historyOk },
+    { icon: SERVICE_ICONS.atomic, name: 'Atomic', availibilty: guild.atomicassets, status: guild.atomicassetsOk },
     { icon: SERVICE_ICONS.pricefeed, name: 'Price feed', availibilty: guild.pricefeed, status: guild.pricefeedOk },
     { icon: SERVICE_ICONS.cpu, name: 'CPU', value: cpu ? Number(cpu) * 1000 : null, unit: 'ms' },
   ];
-
   return (
-    <div className="grid grid-cols-3 lg:grid-cols-7 w-full gap-3 lg:gap-4">
+    <div className="grid grid-cols-4 lg:grid-cols-8 w-full gap-3 lg:gap-4">
       {services.map((service, index) => (
         <ServiceState
           key={service.name}
-          icon={
-            <Icon
-              icon={service.icon}
-              width={24}
-              height={24}
-              className="transition-transform group-hover:scale-110 dark:text-slate-100"
-            />
-          }
+          icon={service.icon}
           name={service.name}
           status={service.status}
           value={service.value?.toString()}
           unit={service.unit}
           availibilty={service.availibilty}
           isStatistics={isStatistics}
-          className={`group transition-all hover:bg-gray-50 dark:hover:bg-slate-700/50 
-            dark:text-slate-100 rounded-lg p-2
-            ${index === 6 ? 'col-span-3 lg:col-span-1' : ''}`}
+          className="group transition-all hover:bg-gray-50 dark:hover:bg-slate-700/50 dark:text-slate-100 rounded-lg"
         />
       ))}
     </div>

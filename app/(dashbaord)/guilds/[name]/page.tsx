@@ -10,9 +10,9 @@ import { Suspense } from 'react';
 import { SimpleCard } from '@/components/ui/SimpleCard';
 import GuildValidationContent from './GuildValidationContent';
 import ValidationResult from '@/components/partials/guilds/ValidationResult';
-import Icon from '@/components/ui/Icon';
 import ReloadButton from '@/components/ui/ReloadButton';
 import getLatestResult from '@/app/api/getLatestResult';
+import Icon from '@/components/icons/Icon';
 
 type NetworkType = 'mainnet' | 'testnet';
 

@@ -2,7 +2,7 @@
 import { twMerge } from "tailwind-merge";
 import { SimpleCard, SimpleCardHeadline } from "../ui/SimpleCard";
 import GuildValidationItem from "./guilds/GuildValidationItem";
-import Icon from "@/components/ui/Icon";
+import Icon from "@/components/icons/Icon";
 import { useState } from 'react';
 
 interface ValidationSectionProps {

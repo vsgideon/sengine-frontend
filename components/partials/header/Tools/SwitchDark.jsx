@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import Icon from '@/components/ui/Icon';
+import Icon from '@/components/icons/Icon';
 
 import useDarkMode from '@/hooks/useDarkMode';
 

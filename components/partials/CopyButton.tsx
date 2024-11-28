@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Icon from '../ui/Icon';
+import Icon from '../icons/Icon';
 import copyToClipboard from '@/utils/copyToClipboard';
 import Button from '../ui/Button';
 import { twMerge } from 'tailwind-merge';

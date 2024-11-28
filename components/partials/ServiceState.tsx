@@ -14,7 +14,7 @@ interface Props {
 
 const ServiceState = ({ icon, name, status, className, value, unit, isStatistics, availibilty }: Props) => {
   return (
-    <div className={twMerge('flex flex-col items-center justify-center', !status && !value && 'opacity-50', className)}>
+    <div className={twMerge('flex flex-col items-center justify-center gap-1', !status && !value && 'opacity-50', className)}>
       {isStatistics ? (
         <div className="text-xl font-semibold">
           {status}%

@@ -1,5 +1,7 @@
+import { ReactElement } from "react";
+
 interface ServiceItem {
-    icon: string;
+    icon: ReactElement;
     name: string;
     availibilty?: boolean;
     status?: boolean;
