@@ -13,18 +13,18 @@ import DateRangePicker from '@/components/ui/DateRangePicker';
 import { fetchValidationData } from '@/app/api/validation';
 import PercentageCard, { PercentageCardProps } from '@/components/partials/PercentageCard';
 
-const GuildValidationContent = ({ initialData, initialDateRange, testId, producerId, network }) => {
+const GuildValidationContent = ({ initialData, initialDateRange, testId, producerId, network, producerLogo, producerName }) => {
     const [_, setLoading] = useState(false);
     const [data, setData] = useState(initialData);
     const [dateRange, setDateRange] = useState(initialDateRange);
     const endpointStates: PercentageCardProps[] = [
-        { icon: "mdi:shield-check", name: "Guild", value: data.producerValidationResult.guildOk },
-        { icon: "material-symbols:p2p", name: "Seed", value: data.producerValidationResult.p2pOk },
-        { icon: "mdi:api", name: "API", value: 100 },
-        { icon: "sengine:hyperion", name: "Hyperion", value: data.producerValidationResult.hyperionOk },
-        { icon: "sengine:history", name: "History", value: data.producerValidationResult.historyOk },
-        { icon: "sengine:atomic", name: "Atomic", value: data.producerValidationResult.atomicassetsOk },
-        { icon: "mdi:currency-usd", name: "Pricefeed", value: data.producerValidationResult.pricefeedOk },
+        { icon: "mdi:shield-check", name: "Guild", value: data.producerValidationResult.guildOk, isServiceProvided: data.producerValidationResult.guild },
+        { icon: "material-symbols:p2p", name: "Seed", value: data.producerValidationResult.p2pOk, isServiceProvided: data.producerValidationResult.p2P },
+        { icon: "mdi:api", name: "API", value: 100, isServiceProvided: data.producerValidationResult.api },
+        { icon: "sengine:hyperion", name: "Hyperion", value: data.producerValidationResult.hyperionOk, isServiceProvided: data.producerValidationResult.hyperion },
+        { icon: "sengine:history", name: "History", value: data.producerValidationResult.historyOk, isServiceProvided: data.producerValidationResult.history },
+        { icon: "sengine:atomic", name: "Atomic", value: data.producerValidationResult.atomicassetsOk, isServiceProvided: data.producerValidationResult.atomicassets },
+        { icon: "mdi:currency-usd", name: "Pricefeed", value: data.producerValidationResult.pricefeedOk, isServiceProvided: data.producerValidationResult.pricefeed },
     ];
 
     const handleDateChange = async (startDate: string, endDate: string) => {
@@ -47,8 +47,32 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
         }
     };
 
+    const startDate = new Date(initialDateRange.startDate);
+    const endDate = new Date(initialDateRange.endDate);
+    const timeDiff = endDate.getTime() - startDate.getTime();
+    const dayDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
+
     return (
         <div className="space-y-6 md:space-y-8">
+            <header className="bg-white dark:bg-slate-800 rounded-lg shadow-sm p-4 sm:p-6 lg:p-8 border border-gray-100 dark:border-gray-700/50">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-4">
+                    <div className="flex items-center gap-4">
+                        <div className="bg-primary-50 dark:bg-primary-900/30 p-2 sm:p-3 rounded-xl">
+                            <img src={producerLogo} alt={producerName} width={32} height={32} />
+                        </div>
+                        <div>
+                            <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
+                                {producerName}
+                            </h1>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mt-4 sm:mt-0">
+                    <Icon icon="mdi:calendar-clock" className="w-4 h-4" />
+                    <span>Average results over the last {dayDiff} days</span>
+                </div>
+            </header>
             <SimpleCard className="bg-white border border-slate-200 dark:border-slate-700 shadow-sm p-4 sm:p-6">
                 <div className="flex flex-col sm:flex-row justify-between gap-4 mb-6">
                     <div className="flex items-center gap-3">

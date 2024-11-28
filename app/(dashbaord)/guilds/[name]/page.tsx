@@ -53,6 +53,7 @@ async function ValidationPage({ params: { name }, searchParams }: SubPageProps) 
   return (
     <Suspense fallback={<LoadingSkeleton />}>
       <div className="flex flex-col gap-6 md:gap-8 max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8">
+
         {serviceValidationResponse && (
           <GuildValidationContent
             initialData={{
@@ -65,6 +66,8 @@ async function ValidationPage({ params: { name }, searchParams }: SubPageProps) 
             initialDateRange={dateRange}
             testId={testId}
             producerId={producerId}
+            producerName={producer.name}
+            producerLogo={producer.logo256}
             network={network}
           />
         )}
@@ -125,19 +128,5 @@ const LoadingSkeleton = () => (
   </div>
 );
 
-const ErrorState = ({ error }: { error: any }) => (
-  <div className="flex flex-col items-center justify-center min-h-[50vh] p-4 sm:p-8 text-center">
-    <div className="w-12 h-12 sm:w-16 sm:h-16 mb-4 text-danger-500">
-      <Icon icon="heroicons:exclamation-circle" className="w-full h-full" />
-    </div>
-    <h2 className="text-lg sm:text-xl font-semibold mb-2 text-gray-900 dark:text-white">
-      Something went wrong
-    </h2>
-    <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400 mb-4 max-w-md">
-      {error?.message || 'An error occurred while loading the validation data'}
-    </p>
-    <ReloadButton />
-  </div>
-);
 
 export default ValidationPage;
