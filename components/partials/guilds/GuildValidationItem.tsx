@@ -174,12 +174,11 @@ const ResponseSection: React.FC<ResponseSectionProps> = ({
             <InfoRow
               badge={
                 <div className="flex items-center gap-1 text-xs sm:text-sm font-medium text-danger-600">
-                  <Icon icon="mdi:alert" className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   Error
                 </div>
               }
               content={
-                <div className="text-xs sm:text-sm text-danger-600 bg-danger-50 dark:bg-danger-900/30 p-2 sm:p-3 rounded-lg border border-danger-200 dark:border-danger-800">
+                <div className="text-xs sm:text-sm text-danger-600">
                   {errorMessage}
                 </div>
               }
