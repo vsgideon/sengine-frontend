@@ -139,7 +139,6 @@ const ResponseSection: React.FC<ResponseSectionProps> = ({
   const statusBgColor = isSuccess
     ? 'bg-success-100 dark:bg-success-900/50 text-success-700 dark:text-success-300 ring-1 ring-success-200 dark:ring-success-800'
     : 'bg-danger-100 dark:bg-danger-900/50 text-danger-700 dark:text-danger-300 ring-1 ring-danger-200 dark:ring-danger-800';
-  console.log('nodeType', nodeType);
   return (
     <SectionWrapper
       title={

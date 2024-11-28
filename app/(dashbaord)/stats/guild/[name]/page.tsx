@@ -8,19 +8,22 @@ import { CardData } from '@/types/availability';
 import { SubPageProps } from '@/types/subPageProps';
 import Icon from '@/components/ui/Icon';
 import getProducers from '@/app/api/getProducers';
+import getLatestResult from '@/app/api/getLatestResult';
+import { ChainType } from '@/types/guild';
+import { ProducerStatus } from '@/types/producer';
 
 export const metadata = {
   title: 'StatePage',
   description: 'StatePage description',
 };
 
-const createCardData = (producerStats: any): CardData[] => [
-  { title: CARD_TYPES.SEED, serviceName: 'p2p', data: producerStats, icon: 'mdi:seed' },
-  { title: CARD_TYPES.API, serviceName: 'api', data: producerStats, icon: 'mdi:api' },
-  { title: CARD_TYPES.HISTORY, serviceName: 'history', data: producerStats, icon: 'mdi:history' },
-  { title: CARD_TYPES.HYPERION, serviceName: 'hyperion', data: producerStats, icon: 'mdi:database' },
-  { title: CARD_TYPES.ATOMIC, serviceName: 'atomicassets', data: producerStats, icon: 'mdi:atom' },
-  { title: CARD_TYPES.PRICEFEED, serviceName: 'pricefeed', data: producerStats, icon: 'mdi:currency-usd' },
+const createCardData = (producerStats: any, latestResult: ProducerStatus): CardData[] => [
+  { title: CARD_TYPES.SEED, serviceName: 'p2p', data: producerStats, icon: 'mdi:seed', isServiceProvided: latestResult.p2P },
+  { title: CARD_TYPES.API, serviceName: 'api', data: producerStats, icon: 'mdi:api', isServiceProvided: latestResult.api },
+  { title: CARD_TYPES.HISTORY, serviceName: 'history', data: producerStats, icon: 'mdi:history', isServiceProvided: latestResult.history },
+  { title: CARD_TYPES.HYPERION, serviceName: 'hyperion', data: producerStats, icon: 'mdi:database', isServiceProvided: latestResult.hyperion },
+  { title: CARD_TYPES.ATOMIC, serviceName: 'atomicassets', data: producerStats, icon: 'mdi:atom', isServiceProvided: latestResult.atomicassets },
+  { title: CARD_TYPES.PRICEFEED, serviceName: 'pricefeed', data: producerStats, icon: 'mdi:currency-usd', isServiceProvided: latestResult.pricefeed },
 ];
 
 interface Producer {
@@ -85,12 +88,14 @@ const StatePage = async ({ searchParams }: PageProps) => {
     return <ErrorDisplay message="No producer ID provided" />;
   }
 
-  const network = (searchParams.network as string) || 'mainnet';
+  const network = (searchParams.network as ChainType) || 'mainnet';
 
   try {
     const producers = await getProducers(network);
     const producer = producers.find((p) => p.id === Number(producerId));
 
+    const latestResults = await getLatestResult(network);
+    const latestResult = latestResults.find(result => result.producerName === producer.name);
     if (!producer) {
       return <ErrorDisplay message="Producer not found" />;
     }
@@ -103,7 +108,7 @@ const StatePage = async ({ searchParams }: PageProps) => {
     };
 
     const producerStatsResult = await getProducerStats(statsParams);
-    const cardData = createCardData(producerStatsResult);
+    const cardData = createCardData(producerStatsResult, latestResult);
 
     return (
       <div className="space-y-6">
@@ -111,7 +116,7 @@ const StatePage = async ({ searchParams }: PageProps) => {
         <Suspense fallback={<LoadingSkeleton />}>
           <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {cardData.map((card) => (
-              <AvailabilityCard key={card.title} {...card} network={network} />
+              <AvailabilityCard key={card.title} {...card} network={network} isServiceProvided={card.isServiceProvided} />
             ))}
           </section>
         </Suspense>

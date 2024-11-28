@@ -18,6 +18,7 @@ export const AvailabilityCard: FC<AvailabilityCardProps> = ({
   serviceName,
   icon,
   network = 'mainnet',
+  isServiceProvided
 }) => {
   const ids = data.ids?.flatMap(item => item.value).join(',') ?? null;
 
@@ -28,7 +29,7 @@ export const AvailabilityCard: FC<AvailabilityCardProps> = ({
     <SimpleCard className="p-0 hover:shadow-lg transition-shadow duration-300">
       <SimpleCardHeadline className="mb-0 text-xl font-semibold bg-gray-50 dark:bg-slate-700 p-4 flex items-center gap-3">
         {icon && <Icon icon={icon} className="w-6 h-6 text-primary-500" />}
-        {ids ? (
+        {ids && isServiceProvided ? (
           <Link
             href={`/services-stats/${serviceName}?ids=${ids}&network=${network}`}
             className="hover:text-primary-500 transition-colors duration-200"

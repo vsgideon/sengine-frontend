@@ -1,4 +1,5 @@
 import getClient from '@/app/api/apiClient';
+import { ChainType } from '@/types/guild';
 import { Producer } from '@/types/producer';
 
 const apiClient = getClient({
@@ -6,7 +7,7 @@ const apiClient = getClient({
   extractResponseData: true,
 });
 
-const getProducers = async (chain: string): Promise<Array<Producer>> => {
+const getProducers = async (chain: ChainType): Promise<Array<Producer>> => {
   const response = await apiClient.get<Array<Producer>>(`/producers?chain=${chain}`);
   return response as unknown as Array<Producer>;
 };;

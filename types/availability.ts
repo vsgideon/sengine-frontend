@@ -7,4 +7,5 @@ export type CardData = {
   serviceName: string;
   data: any;
   icon?: string;
+  isServiceProvided: boolean;
 };
