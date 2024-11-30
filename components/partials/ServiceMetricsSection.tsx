@@ -75,7 +75,10 @@ const MetricChart: React.FC<MetricChartProps> = ({ data, metricName, onBarClick 
                                 borderRadius: '8px',
                                 boxShadow: '0 2px 10px rgba(0,0,0,0.1)'
                             }}
-                            formatter={(value: number) => [`${value.toFixed(1)}%`, 'Uptime']}
+                            formatter={(value: number, name: string, props: any) => {
+                                if (props.payload.value === 0) return null;
+                                return [`${value.toFixed(1)}%`, 'Uptime'];
+                            }}
                             labelStyle={{ color: '#666' }}
                         />
                         <Bar
@@ -88,12 +91,6 @@ const MetricChart: React.FC<MetricChartProps> = ({ data, metricName, onBarClick 
                             onClick={handleClick}
                             cursor="pointer"
                         >
-                            {chartData.map((entry, index) => (
-                                <Cell
-                                    key={`cell-${index}`}
-                                    fill="#8884d8"
-                                />
-                            ))}
                         </Bar>
                     </BarChart>
                 </ResponsiveContainer>

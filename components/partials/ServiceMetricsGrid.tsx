@@ -183,7 +183,7 @@ const ServiceMetricsGrid = ({ dailyUptime, endpoints }: ServiceMetricsGridProps)
                                     />
                                     <span className="font-medium text-gray-800">{selectedTestResult[0].ssl_endpoint}</span>
                                 </div>
-                                <Code className="p-0">{selectedTestResult[0].payload}</Code>
+                                {selectedTestResult[0].payload && <Code className="p-0">{selectedTestResult[0].payload}</Code>}
                             </div>
                         )}
                         <div className="text-sm text-gray-500">
