@@ -1,17 +1,18 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { SimpleCard } from '@/components/ui/SimpleCard';
 import Icon from '@/components/icons/Icon';
-import Badge from '@/components/ui/Badge';
 import { buildMissedBlockData } from '@/utils/helpers';
-import MissingBlocksChart from '@/components/partials/chart/MissingBlocksChart';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
-import CpuChart from '@/components/partials/chart/CpuChart';
 import DateRangePicker from '@/components/ui/DateRangePicker';
 import { fetchValidationData } from '@/app/api/validation';
 import PercentageCard, { PercentageCardProps } from '@/components/partials/PercentageCard';
+
+const CpuChart = dynamic(() => import('@/components/partials/chart/CpuChart'), { ssr: false });
+const MissingBlocksChart = dynamic(() => import('@/components/partials/chart/MissingBlocksChart'), { ssr: false });
 
 const GuildValidationContent = ({ initialData, initialDateRange, testId, producerId, network, producerLogo, producerName }) => {
     const [_, setLoading] = useState(false);
@@ -20,22 +21,26 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
     const [endpointStates, setEndpointStates] = useState<PercentageCardProps[]>([]);
     const [dayDiff, setDayDiff] = useState(30);
 
-    const updateEndpointStates = () => {
+    const updateEndpointStates = useCallback(() => {
+        if (!data.producerValidationResult) {
+            return;
+        }
+
         const newEndpointStates: PercentageCardProps[] = [
-            { icon: "mdi:shield-check", name: "Guild", value: data.producerValidationResult.guildOk, isServiceProvided: data.producerValidationResult.guild },
-            { icon: "material-symbols:p2p", name: "Seed", value: data.producerValidationResult.p2pOk, isServiceProvided: data.producerValidationResult.p2P },
-            { icon: "mdi:api", name: "API", value: 100, isServiceProvided: data.producerValidationResult.api },
-            { icon: "sengine:hyperion", name: "Hyperion", value: data.producerValidationResult.hyperionOk, isServiceProvided: data.producerValidationResult.hyperion },
-            { icon: "sengine:history", name: "History", value: data.producerValidationResult.historyOk, isServiceProvided: data.producerValidationResult.history },
-            { icon: "sengine:atomic", name: "Atomic", value: data.producerValidationResult.atomicassetsOk, isServiceProvided: data.producerValidationResult.atomicassets },
-            { icon: "mdi:currency-usd", name: "Pricefeed", value: data.producerValidationResult.pricefeedOk, isServiceProvided: data.producerValidationResult.pricefeed },
+            { icon: "mdi:shield-check", name: "Guild", value: data.producerValidationResult.guildOk ?? 0, isServiceProvided: data.producerValidationResult.guild ?? false },
+            { icon: "material-symbols:p2p", name: "Seed", value: data.producerValidationResult.p2pOk ?? 0, isServiceProvided: data.producerValidationResult.p2P ?? false },
+            { icon: "mdi:api", name: "API", value: 100, isServiceProvided: data.producerValidationResult.api ?? false },
+            { icon: "sengine:hyperion", name: "Hyperion", value: data.producerValidationResult.hyperionOk ?? 0, isServiceProvided: data.producerValidationResult.hyperion ?? false },
+            { icon: "sengine:history", name: "History", value: data.producerValidationResult.historyOk ?? 0, isServiceProvided: data.producerValidationResult.history ?? false },
+            { icon: "sengine:atomic", name: "Atomic", value: data.producerValidationResult.atomicassetsOk ?? 0, isServiceProvided: data.producerValidationResult.atomicassets ?? false },
+            { icon: "mdi:currency-usd", name: "Pricefeed", value: data.producerValidationResult.pricefeedOk ?? 0, isServiceProvided: data.producerValidationResult.pricefeed ?? false },
         ];
         setEndpointStates(newEndpointStates);
-    };
+    }, [data]);
 
     useEffect(() => {
         updateEndpointStates();
-    }, [data]);
+    }, [updateEndpointStates]);
 
     useEffect(() => {
         const startDate = new Date(dateRange.startDate);
@@ -46,7 +51,6 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
     }, [dateRange]);
 
     const handleDateChange = async (startDate: string, endDate: string) => {
-        console.log("Date range changed:", startDate, endDate);
         setLoading(true);
         try {
             const newData = await fetchValidationData({
@@ -58,7 +62,7 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
                 chain: network,
             });
             console.log("Fetched new data:", newData);
-            setData(prev => ({ ...prev, ...newData }));
+            setData(newData);
             setDateRange({ startDate, endDate });
         } catch (error) {
             console.error('Error fetching data:', error);
@@ -69,29 +73,36 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
 
     return (
         <div className="space-y-6 md:space-y-8">
-            <header className="bg-white dark:bg-slate-800 rounded-lg shadow-sm p-4 sm:p-6 lg:p-8 border border-gray-100 dark:border-gray-700/50">
-                <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-4">
-                    <div className="flex items-center gap-4">
-                        <div className="bg-primary-50 dark:bg-primary-900/30 p-2 sm:p-3 rounded-xl">
-                            <img src={producerLogo} alt={producerName} width={32} height={32} />
-                        </div>
-                        <div>
-                            <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                                {producerName}
-                            </h1>
+            <header className="flex items-center justify-between  bg-white dark:bg-slate-800 rounded-lg shadow-sm p-6 border border-gray-100 dark:border-gray-700/50">
+                <div>
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-4">
+                        <div className="flex items-center gap-4">
+                            <div className="bg-primary-50 dark:bg-primary-900/30 p-2 sm:p-3 rounded-xl">
+                                <img src={producerLogo} alt={producerName} width={32} height={32} />
+                            </div>
+                            <div>
+                                <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
+                                    {producerName}
+                                </h1>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mt-4 sm:mt-0">
-                    <Icon icon="mdi:calendar-clock" className="w-4 h-4" />
-                    <span>Average results over the last {dayDiff} days</span>
+                    <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mt-4 sm:mt-0">
+                        <Icon icon="mdi:calendar-clock" className="w-4 h-4" />
+                        <span>Average results over the last {dayDiff} days</span>
+                    </div>
                 </div>
+                <Button asChild >
+                    <Link href="#latest-result">
+                        <Icon icon="mdi:calendar-clock" className="w-4 h-4 mr-2" />
+                        Latest result
+                    </Link>
+                </Button>
             </header>
             <SimpleCard className="bg-white border border-slate-200 dark:border-slate-700 shadow-sm p-4 sm:p-6">
                 <div className="flex flex-col sm:flex-row justify-between gap-4 mb-6">
                     <div className="flex items-center gap-3">
-
                     </div>
                     <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
                         <DateRangePicker
@@ -121,7 +132,7 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
                         <Icon icon="mdi:cpu-64-bit" className="w-5 h-5 text-primary-500" />
                         <h3 className="text-lg font-semibold">CPU</h3>
                     </div>
-                    <div >
+                    <div>
                         <CpuChart data={data.cpuData} />
                     </div>
                 </SimpleCard>
@@ -131,7 +142,7 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
                         <Icon icon="mdi:chart-box-outline" className="w-5 h-5 text-primary-500" />
                         <h3 className="text-lg font-semibold">Missing Blocks</h3>
                     </div>
-                    <div >
+                    <div>
                         {data.missingBlocks && <MissingBlocksChart data={buildMissedBlockData(data.missingBlocks.data)} />}
                     </div>
                 </SimpleCard>

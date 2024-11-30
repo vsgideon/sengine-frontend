@@ -77,7 +77,7 @@ const ValidationResult = ({ validationResult, latestResult }: Props) => {
     { id: 'history', title: 'History', results: historyResult, nodeType: 'History', icon: 'sengine:history', isOpen: latestResult && !latestResult.historyOk, available: !!historyResult },
     { id: 'hyperion', title: 'Hyperion', results: hyperionResult, nodeType: 'Hyperion', icon: 'sengine:hyperion', isOpen: latestResult && !latestResult.hyperionOk, available: !!hyperionResult },
     { id: 'atomic', title: 'Atomic', results: atomicResult, nodeType: 'Atomic', icon: 'sengine:atomic', isOpen: latestResult && !latestResult.atomicassetsOk, available: !!atomicResult },
-    { id: 'pricefeed', title: 'Pricefeed', results: pricefeedResults, icon: 'mdi:currency-usd', isOpen: latestResult && !latestResult.pricefeedOk, available: !!pricefeedResults },
+    { id: 'pricefeed', title: 'Pricefeed', results: pricefeedResults, nodeType: 'Pricefeed', icon: 'mdi:currency-usd', isOpen: latestResult && !latestResult.pricefeedOk, available: !!pricefeedResults },
   ];
 
   const NavigationLink = ({ id, label, isOpen }: { id: string; label: string, isOpen: boolean }) => {
@@ -99,7 +99,7 @@ const ValidationResult = ({ validationResult, latestResult }: Props) => {
   };
 
   return (
-    <div className="relative">
+    <div className="relative" id='latest-result'>
       <header className="bg-gray-50 dark:bg-slate-800 rounded-lg shadow-md p-6 mb-4">
         <div className="flex flex-col sm:flex-row sm:items-center gap-6">
           <div className="flex items-center gap-4">

@@ -22,8 +22,8 @@ interface TestResultProps {
 const TestResultCard = ({ result }: TestResultProps) => {
     const { is_successful, ssl_endpoint, status_code, timestamp, error_message } = result;
     return (
-        <SimpleCard className="grid grid-cols-6 gap-4 items-center p-4 hover:shadow-lg transition-shadow duration-200">
-            <div className="flex items-center gap-2">
+        <SimpleCard className="grid grid-cols-8 gap-4 items-center p-4 hover:shadow-lg transition-shadow duration-200">
+            <div className="flex items-center gap-2 col-span-2">
                 {is_successful ? (
                     <Icon
                         icon="heroicons:check-circle-16-solid"
@@ -37,44 +37,43 @@ const TestResultCard = ({ result }: TestResultProps) => {
                         className="text-danger-500"
                     />
                 )}
+
+                <span className="text-sm">{new Date(timestamp).toLocaleString()}</span>
             </div>
-            <div className="flex items-center gap-2 text-gray-600">
-                <Icon
-                    icon="heroicons:clock-solid"
-                    className="text-gray-400"
-                    width={20}
-                />
-                {new Date(timestamp).toLocaleString()}
+
+            <div className="flex items-center justify-between gap-2 col-span-3">
+                <div className="flex gap-2">
+                    <Icon
+                        icon="heroicons:globe-alt-solid"
+                        className="text-gray-400"
+                        width={20}
+                    />
+                    <span className="font-medium truncate" title={ssl_endpoint}>
+                        {ssl_endpoint}
+                    </span>
+                </div>
+                <div className="flex gap-2">
+                    <Icon
+                        icon="heroicons:signal-solid"
+                        className="text-gray-400"
+                        width={20}
+                    />
+                    <span className={`font-mono ${is_successful ? "text-success-700" : "text-danger-700"}`}>
+                        {status_code}
+                    </span>
+                </div>
             </div>
-            <div className="flex items-center gap-2 text-gray-800">
-                <Icon
-                    icon="heroicons:globe-alt-solid"
-                    className="text-gray-400"
-                    width={20}
-                />
-                <span className="font-medium truncate" title={ssl_endpoint}>
-                    {ssl_endpoint}
-                </span>
-            </div>
-            <div className="flex items-center gap-2">
-                <Icon
-                    icon="heroicons:signal-solid"
-                    className="text-gray-400"
-                    width={20}
-                />
-                <span className={`font-mono ${is_successful ? "text-success-700" : "text-danger-700"}`}>
-                    {status_code}
-                </span>
-            </div>
-            <div>
-                {error_message}
-            </div>
-            <div className="text-right">
-                <span className={`px-3 py-1 rounded-full text-sm ${is_successful ? "bg-success-100 text-success-700" : "bg-danger-100 text-danger-700"
+            <div className="flex items-center justify-between gap-2 col-span-3">
+
+                <div>
+                    {error_message}
+                </div>
+                <div className={`px-3 py-1 rounded-full text-sm ${is_successful ? "bg-success-100 text-success-700" : "bg-danger-100 text-danger-700"
                     }`}>
                     {is_successful ? "Success" : "Failed"}
-                </span>
+                </div>
             </div>
+
         </SimpleCard>
     );
 };

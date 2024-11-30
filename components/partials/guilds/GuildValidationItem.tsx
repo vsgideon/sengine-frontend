@@ -20,6 +20,7 @@ interface ResponseSectionProps extends Pick<ValidationResultType, 'status_code' 
   httpStatusTitle: string;
   errorMessage: string | null;
   nodeType: string;
+  is_successful: boolean;
 }
 
 interface BadgeProps {
@@ -134,6 +135,7 @@ const ResponseSection: React.FC<ResponseSectionProps> = ({
   errorMessage,
   nodeType,
   curl_command,
+  is_successful
 }) => {
   const isSuccess = status_code === HTTP_STATUS.SUCCESS;
   const statusBgColor = isSuccess
@@ -150,15 +152,15 @@ const ResponseSection: React.FC<ResponseSectionProps> = ({
       className="p-4 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
     >
       <div className="flex flex-col gap-2 sm:gap-3">
-        {nodeType === "Seed" ? (
+        {nodeType === "Seed" || nodeType === "Pricefeed" ? (
           <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
-            <div className="sm:w-20">
+            <div className="sm:w-20 pl-2">
               <Icon
                 icon={isSuccess ? "mdi:check-circle" : "mdi:alert-circle"}
                 className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${isSuccess ? 'text-success-500' : 'text-danger-500'}`}
               />
             </div>
-            <div className={twMerge("text-sm", isSuccess ? 'text-success-500' : 'text-danger-500')}>{curl_command}</div>
+            <div className={twMerge("text-sm", isSuccess ? 'text-success-500' : 'text-danger-500')}>{errorMessage}</div>
           </div>
         ) : (
           <InfoRow
@@ -183,11 +185,11 @@ const ResponseSection: React.FC<ResponseSectionProps> = ({
           />
         )}
 
-        {errorMessage && (
+        {!is_successful && errorMessage && nodeType !== "Seed" && nodeType !== "Pricefeed" && (
           <div className="animate-fadeIn">
             <InfoRow
               badge={
-                <div className="flex items-center gap-1 text-xs sm:text-sm font-medium text-danger-600">
+                <div className="flex items-center gap-1 text-xs sm:text-sm font-medium text-danger-600 pl-2">
                   Error
                 </div>
               }
@@ -273,6 +275,7 @@ const GuildValidationItem: React.FC<{ validation: ValidationResultType, nodeType
               errorMessage={error_message}
               nodeType={nodeType}
               curl_command={curl_command}
+              is_successful={is_successful}
             />
           </div>
         </div>

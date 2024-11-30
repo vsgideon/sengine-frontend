@@ -45,19 +45,20 @@ module.exports = {
 					foreground: 'hsl(var(--primary-foreground))'
 				},
 				secondary: {
-					'50': '#F8FAFC',
-					'100': '#F1F5F9',
-					'200': '#E2E8F0',
-					'300': '#CBD5E1',
-					'400': '#94A3B8',
-					'500': '#64748B',
-					'600': '#475569',
-					'700': '#334155',
-					'800': '#1E293B',
-					'900': '#0F172A',
+					'50': '#FFF7ED',
+					'100': '#FFEDCC',
+					'200': '#FFD69A',
+					'300': '#FFB84D',
+					'400': '#FFA300',
+					'500': '#FF8C00',
+					'600': '#DB6B00',
+					'700': '#B24D00',
+					'800': '#8A3A00',
+					'900': '#6A2C00',
 					DEFAULT: 'hsl(var(--secondary))',
 					foreground: 'hsl(var(--secondary-foreground))'
 				},
+
 				danger: {
 					'50': '#FEF2F2',
 					'100': '#FEE2E2',
