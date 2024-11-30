@@ -69,7 +69,7 @@ class ApiClient {
 
     const response = await fetch(url, {
       ...transformedOptions,
-      next: { revalidate: 60 }, // Cache for 60 seconds by default
+      next: { revalidate: 60 },
     });
 
     return this.transformResponse(response);

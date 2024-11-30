@@ -2,10 +2,11 @@
 
 import MetricChart from "@/components/partials/ServiceMetricsSection";
 import { EndpointMetrics } from "@/types/serviceMetrics";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { SimpleCard } from "../ui/SimpleCard";
 import { TestResult } from "@/types/TestResult";
 import { Icon } from "@iconify/react";
+import Code from "../ui/Code";
 
 interface ServiceMetricsGridProps {
     dailyUptime: Array<{
@@ -22,8 +23,8 @@ interface TestResultProps {
 const TestResultCard = ({ result }: TestResultProps) => {
     const { is_successful, ssl_endpoint, status_code, timestamp, error_message } = result;
     return (
-        <SimpleCard className="grid grid-cols-8 gap-4 items-center p-4 hover:shadow-lg transition-shadow duration-200">
-            <div className="flex items-center gap-2 col-span-2">
+        <SimpleCard className="grid grid-cols-1 md:grid-cols-8 gap-4 items-center p-4 hover:shadow-lg transition-shadow duration-200">
+            <div className="flex items-center gap-2 col-span-1 md:col-span-2">
                 {is_successful ? (
                     <Icon
                         icon="heroicons:check-circle-16-solid"
@@ -41,7 +42,7 @@ const TestResultCard = ({ result }: TestResultProps) => {
                 <span className="text-sm">{new Date(timestamp).toLocaleString()}</span>
             </div>
 
-            <div className="flex items-center justify-between gap-2 col-span-3">
+            <div className="flex items-center justify-between gap-2 col-span-1 md:col-span-3">
                 <div className="flex gap-2">
                     <Icon
                         icon="heroicons:globe-alt-solid"
@@ -63,7 +64,7 @@ const TestResultCard = ({ result }: TestResultProps) => {
                     </span>
                 </div>
             </div>
-            <div className="flex items-center justify-between gap-2 col-span-3">
+            <div className="flex items-center justify-between gap-2 col-span-1 md:col-span-3">
 
                 <div>
                     {error_message}
@@ -84,9 +85,9 @@ const ServiceMetricsGrid = ({ dailyUptime, endpoints }: ServiceMetricsGridProps)
     } | null>(null);
     const [selectedTestResult, setSelectedTestResult] = useState<TestResult[]>([]);
 
-    const metricsToShow = [...new Set(
+    const metricsToShow = useMemo(() => [...new Set(
         dailyUptime.flatMap(item => Object.keys(item.percentages))
-    )];
+    )], [dailyUptime]);
 
     const handleBarClick = async (data: { name: string; date: string }) => {
         setSelectedTest(data);
@@ -142,7 +143,6 @@ const ServiceMetricsGrid = ({ dailyUptime, endpoints }: ServiceMetricsGridProps)
             console.error('Error processing test data:', error);
         }
     }, [selectedTest, endpoints]);
-
     return (
         <div className="space-y-8">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -157,8 +157,8 @@ const ServiceMetricsGrid = ({ dailyUptime, endpoints }: ServiceMetricsGridProps)
             </div>
             {selectedTest && (
                 <section id="selected-metric" className="space-y-4">
-                    <div className="flex items-center justify-between border-b border-gray-200 pb-4 mb-6">
-                        <div className="flex items-center gap-3">
+                    <div className="flex flex-col md:flex-row items-center justify-between border-b border-gray-200 pb-4 mb-6">
+                        <div className="flex items-center gap-3 mb-4 md:mb-0">
                             <Icon
                                 icon="heroicons:clipboard-document-check"
                                 className="text-primary-500"
@@ -173,6 +173,19 @@ const ServiceMetricsGrid = ({ dailyUptime, endpoints }: ServiceMetricsGridProps)
                                 </p>
                             </div>
                         </div>
+                        {selectedTestResult && selectedTestResult.length > 0 && (
+                            <div className="flex flex-col gap-1 mb-4 md:mb-0">
+                                <div className="flex items-center gap-2">
+                                    <Icon
+                                        icon="heroicons:link"
+                                        className="text-gray-400"
+                                        width={20}
+                                    />
+                                    <span className="font-medium text-gray-800">{selectedTestResult[0].ssl_endpoint}</span>
+                                </div>
+                                <Code className="p-0">{selectedTestResult[0].payload}</Code>
+                            </div>
+                        )}
                         <div className="text-sm text-gray-500">
                             {selectedTestResult.length} {selectedTestResult.length === 1 ? 'result' : 'results'}
                         </div>

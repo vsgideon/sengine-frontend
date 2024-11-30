@@ -32,7 +32,7 @@ const Code = ({
       className
     )}>
       <div className={twMerge(
-        'overflow-auto scrollbar-thin scrollbar-thumb-gray-400 dark:scrollbar-thumb-gray-700 scrollbar-track-transparent',
+        'overflow-auto scrollbar-thin scrollbar-thumb-gray-400 dark:scrollbar-thumb-gray-700 scrollbar-track-transparent pr-8',
         maxHeight
       )}>
         <code className="block text-xs sm:text-sm p-2 sm:p-3 whitespace-pre-wrap break-all">
