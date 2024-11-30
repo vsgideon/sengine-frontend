@@ -61,7 +61,6 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
                 endDate,
                 chain: network,
             });
-            console.log("Fetched new data:", newData);
             setData(newData);
             setDateRange({ startDate, endDate });
         } catch (error) {

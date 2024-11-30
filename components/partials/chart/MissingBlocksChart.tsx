@@ -60,6 +60,7 @@ const CustomLegend = ({ payload }: { payload?: any[] }) => {
 };
 
 const MissingBlocksChart = ({ data }: { data: Array<Record<string, any>> }) => {
+
   const [isDark] = useDarkMode();
   const [hoveredBar, setHoveredBar] = useState<number | null>(null);
 

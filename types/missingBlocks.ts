@@ -1,11 +1,11 @@
 export type Block = {
-  owner_name: string;
-  block_number: number;
+  ownerName: string;
+  blockNumber: number;
   date: Date;
-  round_missed: boolean;
-  blocks_missed: boolean;
-  missed_block_count: number;
-  total_empty: number;
+  roundMissed: boolean;
+  blocksMissed: boolean;
+  missedBlockCount: number;
+  totalEmpty: number;
 };
 export type MissingBlocksResponse = {
   ownerName: string;

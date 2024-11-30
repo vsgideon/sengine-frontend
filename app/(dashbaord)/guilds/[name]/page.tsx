@@ -39,6 +39,7 @@ async function ValidationPage({ params: { name }, searchParams }: SubPageProps) 
     ...dateRange,
     chain: network,
   }).catch(() => null);
+
   const producerValidationResult = await validateProducer({
     id: Number(producerId),
     ...dateRange,
