@@ -137,8 +137,7 @@ const ResponseSection: React.FC<ResponseSectionProps> = ({
   curl_command,
   is_successful
 }) => {
-  const isSuccess = status_code === HTTP_STATUS.SUCCESS;
-  const statusBgColor = isSuccess
+  const statusBgColor = is_successful
     ? 'bg-success-100 dark:bg-success-900/50 text-success-700 dark:text-success-300 ring-1 ring-success-200 dark:ring-success-800'
     : 'bg-danger-100 dark:bg-danger-900/50 text-danger-700 dark:text-danger-300 ring-1 ring-danger-200 dark:ring-danger-800';
   return (
@@ -156,11 +155,11 @@ const ResponseSection: React.FC<ResponseSectionProps> = ({
           <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
             <div className="sm:w-20 pl-2">
               <Icon
-                icon={isSuccess ? "mdi:check-circle" : "mdi:alert-circle"}
-                className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${isSuccess ? 'text-success-500' : 'text-danger-500'}`}
+                icon={is_successful ? "mdi:check-circle" : "mdi:alert-circle"}
+                className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${is_successful ? 'text-success-500' : 'text-danger-500'}`}
               />
             </div>
-            <div className={twMerge("text-sm", isSuccess ? 'text-success-500' : 'text-danger-500')}>{errorMessage}</div>
+            <div className={twMerge("text-sm", is_successful ? 'text-success-500' : 'text-danger-500')}>{is_successful ? curl_command : errorMessage}</div>
           </div>
         ) : (
           <InfoRow
@@ -174,10 +173,10 @@ const ResponseSection: React.FC<ResponseSectionProps> = ({
             content={
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <Icon
-                  icon={isSuccess ? "mdi:check-circle" : "mdi:alert-circle"}
-                  className={`w - 3.5 h - 3.5 sm:w-4 sm:h-4 ${isSuccess ? 'text-success-500' : 'text-danger-500'}`}
+                  icon={is_successful ? "mdi:check-circle" : "mdi:alert-circle"}
+                  className={`w - 3.5 h - 3.5 sm:w-4 sm:h-4 ${is_successful ? 'text-success-500' : 'text-danger-500'}`}
                 />
-                <span className={`text-sm sm:text-base font-medium ${isSuccess ? 'text-success-600 dark:text-success-400' : 'text-danger-600 dark:text-danger-400'}`}>
+                <span className={`text-sm sm:text-base font-medium ${is_successful ? 'text-success-600 dark:text-success-400' : 'text-danger-600 dark:text-danger-400'}`}>
                   {httpStatusTitle}
                 </span>
               </div>
