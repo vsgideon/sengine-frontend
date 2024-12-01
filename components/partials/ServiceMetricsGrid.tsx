@@ -22,7 +22,7 @@ interface TestResultProps {
     result: TestResult;
 }
 const TestResultCard = React.memo(({ result }: TestResultProps) => {
-    const { is_successful, ssl_endpoint, status_code, timestamp, error_message } = result;
+    const { is_successful, ssl_endpoint, status_code, timestamp, error_message, curl_command } = result;
     return (
         <SimpleCard className="grid grid-cols-1 md:grid-cols-8 gap-4 items-center p-4 hover:shadow-lg transition-shadow duration-200">
             <div className="flex items-center gap-2 col-span-1 md:col-span-2">
@@ -48,7 +48,7 @@ const TestResultCard = React.memo(({ result }: TestResultProps) => {
                 </div>
             </div>
             <div className="flex items-center justify-between gap-2 col-span-1 md:col-span-3">
-                <div>{error_message}</div>
+                <div>{is_successful ? <Code>{curl_command}</Code> : error_message}</div>
                 <div className={`px-3 py-1 rounded-full text-sm ${is_successful ? "bg-success-100 text-success-700" : "bg-danger-100 text-danger-700"}`}>
                     {is_successful ? "Success" : "Failed"}
                 </div>
