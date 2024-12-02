@@ -33,24 +33,30 @@ const SERVICE_ICONS = {
   missedBlocks: <Icon icon="mdi:block-helper" width={24} height={24} />,
 } as const;
 
-const GuildLogo = ({ logoSvg, producerName }: { logoSvg: string | null; producerName: string }) => {
+const GuildLogo = ({ logoSVG, logo256, producerName }: { logoSVG: string | null; logo256: string; producerName: string }) => {
   const [error, setError] = useState(false);
+  const [useLogo256, setUseLogo256] = useState(false);
+
+  const handleError = () => {
+    if (!useLogo256) {
+      setUseLogo256(true);
+    } else {
+      setError(true);
+    }
+  };
 
   return (
     <div className="relative min-w-12">
       <div className="bg-primary-50 dark:bg-primary-900/30 p-2 sm:p-3 rounded-xl">
-
-        {logoSvg && !error ? (
-          <Image
+        {(useLogo256 ? logo256 : logoSVG) && !error ? (
+          <img
             className="w-12 h-12 rounded-lg object-cover transition-transform hover:scale-110 dark:bg-slate-700"
-            src={logoSvg}
+            src={useLogo256 ? logo256 : logoSVG}
             alt={`${producerName} logo`}
             width={48}
             height={48}
             loading="lazy"
-            onError={() => setError(true)}
-            placeholder="blur"
-            blurDataURL="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmVyc2lvbj0iMS4xIi8+"
+            onError={handleError}
           />
         ) : (
           <Skeleton className="h-12 w-12 rounded-full dark:bg-slate-700" />
@@ -142,7 +148,7 @@ const GuildRow = ({ guild, isStatistics, network, ranking }: GuildRowProps) => {
       <SimpleCard className="transform transition-all duration-300 hover:scale-[1.02] hover:shadow-lg dark:bg-slate-800/50 dark:hover:bg-slate-800/80 dark:border-slate-700">
         <div className="flex flex-col lg:flex-row gap-6">
           <div className="flex gap-4 w-full lg:w-72">
-            <GuildLogo logoSvg={guild.logoSvg} producerName={guild.producerName} />
+            <GuildLogo logoSVG={guild.logoSvg} logo256={guild.logo256} producerName={guild.producerName} />
             <GuildInfo guild={guild} ranking={ranking} />
           </div>
           <ServiceGrid guild={guild} chain={network} isStatistics={isStatistics} />
