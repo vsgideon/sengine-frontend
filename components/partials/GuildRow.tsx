@@ -35,11 +35,11 @@ const SERVICE_ICONS = {
 
 const GuildLogo = ({ logoSVG, logo256, producerName }: { logoSVG: string | null; logo256: string; producerName: string }) => {
   const [error, setError] = useState(false);
-  const [useLogo256, setUseLogo256] = useState(false);
+  const [useLogoSVG, setUseLogoSVG] = useState(false);
 
   const handleError = () => {
-    if (!useLogo256) {
-      setUseLogo256(true);
+    if (!useLogoSVG) {
+      setUseLogoSVG(true);
     } else {
       setError(true);
     }
@@ -48,10 +48,10 @@ const GuildLogo = ({ logoSVG, logo256, producerName }: { logoSVG: string | null;
   return (
     <div className="relative min-w-12">
       <div className="bg-primary-50 dark:bg-primary-900/30 p-2 sm:p-3 rounded-xl">
-        {(useLogo256 ? logo256 : logoSVG) && !error ? (
+        {(useLogoSVG ? logoSVG : logo256) && !error ? (
           <img
             className="w-12 h-12 rounded-lg transition-transform hover:scale-110 dark:bg-slate-700"
-            src={useLogo256 ? logo256 : logoSVG}
+            src={useLogoSVG ? logoSVG : logo256}
             alt={`${producerName} logo`}
             width={48}
             height={48}
