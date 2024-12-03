@@ -3,6 +3,7 @@ export interface AvailabilityData {
 }
 
 export type CardData = {
+  producerId: number;
   title: string;
   serviceName: string;
   data: any;

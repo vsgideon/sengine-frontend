@@ -62,6 +62,9 @@ const TestResultCard = React.memo(({ result }: TestResultProps) => {
         </SimpleCard>
     );
 });
+
+
+
 const ServiceMetricsGrid = ({ dailyUptime, endpoints }: ServiceMetricsGridProps) => {
     const [selectedTest, setSelectedTest] = useState<{ name: string; date: string } | null>(null);
     const [selectedTestResult, setSelectedTestResult] = useState<TestResult[]>([]);
@@ -105,7 +108,6 @@ const ServiceMetricsGrid = ({ dailyUptime, endpoints }: ServiceMetricsGridProps)
             console.warn(`No test results found for date: ${selectedTest.date}`);
         }
     }, [selectedTest, endpoints]);
-
     return (
         <div className="space-y-8">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
