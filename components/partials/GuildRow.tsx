@@ -50,7 +50,7 @@ const GuildLogo = ({ logoSVG, logo256, producerName }: { logoSVG: string | null;
       <div className="bg-primary-50 dark:bg-primary-900/30 p-2 sm:p-3 rounded-xl">
         {(useLogo256 ? logo256 : logoSVG) && !error ? (
           <img
-            className="w-12 h-12 rounded-lg object-cover transition-transform hover:scale-110 dark:bg-slate-700"
+            className="w-12 h-12 rounded-lg transition-transform hover:scale-110 dark:bg-slate-700"
             src={useLogo256 ? logo256 : logoSVG}
             alt={`${producerName} logo`}
             width={48}
