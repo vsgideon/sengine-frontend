@@ -10,6 +10,7 @@ import ServiceMetricsGrid from '@/components/partials/ServiceMetricsGrid';
 import getProducerById from '@/app/api/getProducerById';
 import { NetworkType } from '@/types/netWorkType';
 import { CARD_TYPES } from '@/configs/cardConfig';
+import dayjs from 'dayjs';
 
 export const metadata = {
   title: 'Service Statistics',
@@ -21,22 +22,27 @@ interface PageProps extends SubPageProps {
 }
 
 
-const ServiceHeader = ({ testName, producerName, logo }: { testName: string; producerName: string; logo: string }) => (
-  <header className="bg-white dark:bg-slate-800 rounded-lg shadow-sm p-4 sm:p-6 lg:p-8 border border-gray-100 dark:border-gray-700/50">
-    <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-4">
-      <div className="flex items-center gap-4">
-        <div className="bg-primary-50 dark:bg-primary-900/30 p-2 sm:p-3 rounded-xl">
-          <img src={logo} alt={producerName} width={32} height={32} />
+const ServiceHeader = ({ testName, producerName, logo, startDate, endDate }: { testName: string; producerName: string; logo: string; startDate: string; endDate: string }) => {
+  const formattedStartDate = dayjs(startDate).format('MMMM DD, YYYY');
+  const formattedEndDate = dayjs(endDate).format('MMMM DD, YYYY');
+
+  return (
+    <header className="bg-white dark:bg-slate-800 rounded-lg shadow-sm p-4 sm:p-6 lg:p-8 border border-gray-100 dark:border-gray-700/50">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-4">
+        <div className="flex items-center gap-4">
+          <div className="bg-primary-50 dark:bg-primary-900/30 p-2 sm:p-3 rounded-xl">
+            <img src={logo} alt={producerName} width={32} height={32} />
+          </div>
+          <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">{producerName}</h1>
         </div>
-        <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">{producerName}</h1>
       </div>
-    </div>
-    <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mt-4 sm:mt-0">
-      <Icon icon="mdi:calendar-clock" className="w-4 h-4" />
-      <span>{testName} stats for the selected date range</span>
-    </div>
-  </header>
-);
+      <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mt-4 sm:mt-0">
+        <Icon icon="mdi:calendar-clock" className="w-4 h-4" />
+        <span>{testName} stats for the selected date range: <span className="text-primary-500 font-semibold">{formattedStartDate}</span> to <span className="text-primary-500 font-semibold">{formattedEndDate}</span></span>
+      </div>
+    </header>
+  );
+}
 
 const ErrorDisplay = ({ error, name, network }: { error: Error; name: string; network: string }) => (
   <SimpleCard className="border border-danger-100 dark:border-danger-800 mx-4 sm:mx-0">
@@ -117,9 +123,21 @@ const StatePage = async ({ params: { name }, searchParams }: PageProps) => {
       return <EmptyState name={name} network={network} />;
     }
 
+    // Extract start and end dates from dailyUptime
+    const startDate = dailyUptime[0]?.date; // Assuming dailyUptime is an array of objects with a 'date' property
+    const endDate = dailyUptime[dailyUptime.length - 1]?.date;
+
     return (
       <div className="space-y-4 sm:space-y-6 px-4 sm:px-0">
-        {producer && <ServiceHeader logo={producer.logo256} producerName={producer.name} testName={serviceToCardTypeMap[name]} />}
+        {producer && (
+          <ServiceHeader
+            logo={producer.logo256}
+            producerName={producer.name}
+            testName={serviceToCardTypeMap[name]}
+            startDate={startDate} // Pass startDate as a prop
+            endDate={endDate}     // Pass endDate as a prop
+          />
+        )}
         <ServiceMetricsGrid dailyUptime={dailyUptime} endpoints={nodes} />
       </div>
     );
