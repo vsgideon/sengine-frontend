@@ -11,6 +11,7 @@ import getProducers from '@/app/api/getProducers';
 import getLatestResult from '@/app/api/getLatestResult';
 import { ChainType } from '@/types/guild';
 import { ProducerStatus } from '@/types/producer';
+import dayjs from 'dayjs';
 
 export const metadata = {
   title: 'StatePage',
@@ -58,7 +59,7 @@ const ErrorDisplay = ({ message }: { message: string }) => (
   </div>
 );
 
-const ProducerHeader = ({ producer }: { producer: Producer }) => (
+const ProducerHeader = ({ producer, startDate, endDate }: { producer: Producer; startDate: string; endDate: string }) => (
   <header className="bg-white dark:bg-slate-800 rounded-lg shadow-sm p-4 sm:p-6 lg:p-8 border border-gray-100 dark:border-gray-700/50">
     <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-4">
       <div className="flex items-center gap-4">
@@ -76,7 +77,7 @@ const ProducerHeader = ({ producer }: { producer: Producer }) => (
     <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mt-4 sm:mt-0">
       <Icon icon="mdi:calendar-clock" className="w-4 h-4" />
       <span>
-        Validation results and performance metrics for the selected date range
+        Validation results and performance metrics for the selected date range: <span className='text-primary-500 font-semibold'>{dayjs(startDate).format('MMMM DD, YYYY')}</span> to <span className='text-primary-500 font-semibold'>{dayjs(endDate).format('MMMM DD, YYYY')}</span>
       </span>
     </div>
   </header>
@@ -95,7 +96,6 @@ const StatePage = async ({ searchParams }: PageProps) => {
     const producer = producers.find((p) => p.id === Number(producerId));
 
     const latestResults = await getLatestResult(network);
-    console.log(latestResults);
     const latestResult = latestResults.find(result => result.producerName === producer.name);
     if (!producer) {
       return <ErrorDisplay message="Producer not found" />;
@@ -113,7 +113,7 @@ const StatePage = async ({ searchParams }: PageProps) => {
 
     return (
       <div className="space-y-6">
-        <ProducerHeader producer={producer} />
+        <ProducerHeader producer={producer} startDate={statsParams.startDate} endDate={statsParams.endDate} />
         <Suspense fallback={<LoadingSkeleton />}>
           <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {cardData.map((card) => (
