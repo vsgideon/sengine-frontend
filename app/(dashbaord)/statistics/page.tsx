@@ -10,15 +10,13 @@ import { NetworkType } from '@/types/netWorkType';
 
 interface HomePageProps {
   searchParams: {
-    startDate?: string;
-    endDate?: string;
     network?: string;
   };
 }
 
 async function HomePage({ searchParams }: HomePageProps) {
-  const startDate = searchParams.startDate || DATE_LAST_30_DAYS.toDate().toISOString();
-  const endDate = searchParams.endDate || CURRENT_DATE.toDate().toISOString();
+  const startDate = DATE_LAST_30_DAYS.toDate().toISOString();
+  const endDate = CURRENT_DATE.toDate().toISOString();
   const network = (searchParams.network || 'mainnet') as NetworkType;
 
   const [validationResults, producers] = await Promise.all([

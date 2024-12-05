@@ -19,6 +19,8 @@ interface GuildRowProps {
   isStatistics?: boolean;
   network: NetworkType;
   ranking?: number;
+  startDate?: string;
+  endDate?: string;
 }
 const SERVICE_ICONS = {
   guild: <Icon icon="mdi:shield-check" width={24} height={24} />,
@@ -106,9 +108,9 @@ const ServiceGrid = ({ guild, chain, isStatistics }: { guild: Guild; chain: Netw
   );
 };
 
-const GuildRow = ({ guild, isStatistics, network, ranking }: GuildRowProps) => {
+const GuildRow = ({ guild, isStatistics, network, ranking, startDate, endDate }: GuildRowProps) => {
   const href = isStatistics
-    ? `/stats/guild/${guild.producerName}?id=${guild.producerId}&network=${network}`
+    ? `/stats/guild/${guild.producerName}?id=${guild.producerId}&startDate=${startDate}&endDate=${endDate}&network=${network}`
     : `/guilds/${guild.producerName}?id=${guild.id}&producer_id=${guild.producerId}&network=${network}`;
 
   return (

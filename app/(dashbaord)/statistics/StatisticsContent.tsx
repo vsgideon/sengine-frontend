@@ -58,11 +58,6 @@ const StatisticsContent = ({
     };
 
     const handleDateChange = (startDate: string, endDate: string) => {
-        const params = new URLSearchParams(searchParams.toString());
-        params.set('startDate', startDate);
-        params.set('endDate', endDate);
-        params.set('network', network);
-        router.replace(`${pathname}?${params.toString()}`, { scroll: false });
         setDateRange({ startDate, endDate });
     };
 
@@ -98,6 +93,8 @@ const StatisticsContent = ({
                             key={guild.id || index}
                             guild={guild}
                             isStatistics
+                            startDate={dateRange.startDate}
+                            endDate={dateRange.endDate}
                             network={network}
                         />
                     ))
