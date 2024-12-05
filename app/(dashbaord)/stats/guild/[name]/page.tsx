@@ -10,8 +10,9 @@ import Icon from '@/components/icons/Icon';
 import getProducers from '@/app/api/getProducers';
 import getLatestResult from '@/app/api/getLatestResult';
 import { ChainType } from '@/types/guild';
-import { ProducerStatus } from '@/types/producer';
+import { Producer, ProducerStatus } from '@/types/producer';
 import dayjs from 'dayjs';
+import GuildLogo from '@/components/GuildLogo';
 
 export const metadata = {
   title: 'StatePage',
@@ -27,11 +28,6 @@ const createCardData = (producerStats: any, latestResult: ProducerStatus): CardD
   { title: CARD_TYPES.PRICEFEED, serviceName: 'pricefeed', data: producerStats, icon: 'mdi:currency-usd', isServiceProvided: latestResult.pricefeed, producerId: latestResult.producerId },
 ];
 
-interface Producer {
-  id: number;
-  name: string;
-  logo256: string;
-}
 
 interface ProducerStatsParams {
   id: number;
@@ -63,9 +59,7 @@ const ProducerHeader = ({ producer, startDate, endDate }: { producer: Producer; 
   <header className="bg-white dark:bg-slate-800 rounded-lg shadow-sm p-4 sm:p-6 lg:p-8 border border-gray-100 dark:border-gray-700/50">
     <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-4">
       <div className="flex items-center gap-4">
-        <div className="bg-primary-50 dark:bg-primary-900/30 p-2 sm:p-3 rounded-xl">
-          <img src={producer.logo256} alt={producer.name} width={32} height={32} />
-        </div>
+        <GuildLogo logo256={producer.logo256} logoSVG={producer.logoSvg} producerName={producer.name} height={32} width={32} className='h-8 w-8' />
         <div>
           <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
             {producer.name}

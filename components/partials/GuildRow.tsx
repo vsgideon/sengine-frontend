@@ -14,6 +14,7 @@ import { useState } from 'react';
 import HyperionIcon from '../icons/HyperionIcon';
 import HistoryIcon from '../icons/HistoryIcon';
 import AtomicIcon from '../icons/AtomicIcon';
+import GuildLogo from '../GuildLogo';
 
 interface GuildRowProps {
   guild: Guild;
@@ -33,38 +34,7 @@ const SERVICE_ICONS = {
   missedBlocks: <Icon icon="mdi:block-helper" width={24} height={24} />,
 } as const;
 
-const GuildLogo = ({ logoSVG, logo256, producerName }: { logoSVG: string | null; logo256: string; producerName: string }) => {
-  const [error, setError] = useState(false);
-  const [useLogoSVG, setUseLogoSVG] = useState(false);
 
-  const handleError = () => {
-    if (!useLogoSVG) {
-      setUseLogoSVG(true);
-    } else {
-      setError(true);
-    }
-  };
-
-  return (
-    <div className="relative min-w-12">
-      <div className="bg-primary-50 dark:bg-primary-900/30 p-2 sm:p-3 rounded-xl">
-        {(useLogoSVG ? logoSVG : logo256) && !error ? (
-          <img
-            className="w-12 h-12 rounded-lg transition-transform hover:scale-110 dark:bg-slate-700"
-            src={useLogoSVG ? logoSVG : logo256}
-            alt={`${producerName} logo`}
-            width={48}
-            height={48}
-            loading="lazy"
-            onError={handleError}
-          />
-        ) : (
-          <Skeleton className="h-12 w-12 rounded-full dark:bg-slate-700" />
-        )}
-      </div>
-    </div>
-  );
-};
 
 const GuildInfo = ({ guild, ranking }: { guild: Guild; ranking: number }) => (
   <div className="flex flex-col gap-1">

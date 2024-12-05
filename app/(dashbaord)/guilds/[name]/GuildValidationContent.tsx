@@ -10,11 +10,12 @@ import Button from '@/components/ui/Button';
 import DateRangePicker from '@/components/ui/DateRangePicker';
 import { fetchValidationData } from '@/app/api/validation';
 import PercentageCard, { PercentageCardProps } from '@/components/partials/PercentageCard';
+import GuildLogo from '@/components/GuildLogo';
 
 const CpuChart = dynamic(() => import('@/components/partials/chart/CpuChart'), { ssr: false });
 const MissingBlocksChart = dynamic(() => import('@/components/partials/chart/MissingBlocksChart'), { ssr: false });
 
-const GuildValidationContent = ({ initialData, initialDateRange, testId, producerId, network, producerLogo, producerName }) => {
+const GuildValidationContent = ({ initialData, initialDateRange, testId, producerId, network, producerLogo256, producerLogoSVG, producerName }) => {
     const [_, setLoading] = useState(false);
     const [data, setData] = useState(initialData);
     const [dateRange, setDateRange] = useState(initialDateRange);
@@ -76,9 +77,7 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
                 <div>
                     <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-4">
                         <div className="flex items-center gap-4">
-                            <div className="bg-primary-50 dark:bg-primary-900/30 p-2 sm:p-3 rounded-xl">
-                                <img src={producerLogo} alt={producerName} width={32} height={32} />
-                            </div>
+                            <GuildLogo logo256={producerLogo256} logoSVG={producerLogoSVG} producerName={producerName} height={32} width={32} className='h-8 w-8' />
                             <div>
                                 <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
                                     {producerName}

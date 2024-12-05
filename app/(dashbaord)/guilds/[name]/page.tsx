@@ -66,7 +66,8 @@ async function ValidationPage({ params: { name }, searchParams }: SubPageProps) 
             testId={testId}
             producerId={producerId}
             producerName={producer.name}
-            producerLogo={producer.logo256}
+            producerLogo256={producer.logo256}
+            producerLogoSVG={producer.logoSvg}
             network={network}
           />
         )}

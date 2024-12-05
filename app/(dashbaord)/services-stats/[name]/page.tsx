@@ -11,6 +11,7 @@ import getProducerById from '@/app/api/getProducerById';
 import { NetworkType } from '@/types/netWorkType';
 import { CARD_TYPES } from '@/configs/cardConfig';
 import dayjs from 'dayjs';
+import GuildLogo from '@/components/GuildLogo';
 
 export const metadata = {
   title: 'Service Statistics',
@@ -22,7 +23,7 @@ interface PageProps extends SubPageProps {
 }
 
 
-const ServiceHeader = ({ testName, producerName, logo, startDate, endDate }: { testName: string; producerName: string; logo: string; startDate: string; endDate: string }) => {
+const ServiceHeader = ({ testName, producerName, logo256, logoSvg, startDate, endDate }: { testName: string; producerName: string; logo256: string; logoSvg: string; startDate: string; endDate: string }) => {
   const formattedStartDate = dayjs(startDate).format('MMMM DD, YYYY');
   const formattedEndDate = dayjs(endDate).format('MMMM DD, YYYY');
 
@@ -30,9 +31,7 @@ const ServiceHeader = ({ testName, producerName, logo, startDate, endDate }: { t
     <header className="bg-white dark:bg-slate-800 rounded-lg shadow-sm p-4 sm:p-6 lg:p-8 border border-gray-100 dark:border-gray-700/50">
       <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-4">
         <div className="flex items-center gap-4">
-          <div className="bg-primary-50 dark:bg-primary-900/30 p-2 sm:p-3 rounded-xl">
-            <img src={logo} alt={producerName} width={32} height={32} />
-          </div>
+          <GuildLogo logo256={logo256} logoSVG={logoSvg} producerName={producerName} height={32} width={32} className='h-8 w-8' />
           <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">{producerName}</h1>
         </div>
       </div>
@@ -131,7 +130,8 @@ const StatePage = async ({ params: { name }, searchParams }: PageProps) => {
       <div className="space-y-4 sm:space-y-6 px-4 sm:px-0">
         {producer && (
           <ServiceHeader
-            logo={producer.logo256}
+            logo256={producer.logo256}
+            logoSvg={producer.logoSvg}
             producerName={producer.name}
             testName={serviceToCardTypeMap[name]}
             startDate={startDate} // Pass startDate as a prop
