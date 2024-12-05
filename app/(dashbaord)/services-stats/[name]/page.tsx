@@ -122,8 +122,7 @@ const StatePage = async ({ params: { name }, searchParams }: PageProps) => {
       return <EmptyState name={name} network={network} />;
     }
 
-    // Extract start and end dates from dailyUptime
-    const startDate = dailyUptime[0]?.date; // Assuming dailyUptime is an array of objects with a 'date' property
+    const startDate = dailyUptime[0]?.date;
     const endDate = dailyUptime[dailyUptime.length - 1]?.date;
 
     return (
@@ -134,8 +133,8 @@ const StatePage = async ({ params: { name }, searchParams }: PageProps) => {
             logoSvg={producer.logoSvg}
             producerName={producer.name}
             testName={serviceToCardTypeMap[name]}
-            startDate={startDate} // Pass startDate as a prop
-            endDate={endDate}     // Pass endDate as a prop
+            startDate={startDate}
+            endDate={endDate}
           />
         )}
         <ServiceMetricsGrid dailyUptime={dailyUptime} endpoints={nodes} />

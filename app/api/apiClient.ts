@@ -26,7 +26,12 @@ class ApiClient {
   }
 
   private async transformRequest(options: FetchOptions): Promise<RequestInit> {
-    const { data, ...fetchOptions } = options;
+    const { data, headers, ...fetchOptions } = options;
+
+    const defaultHeaders = {
+      'Content-Type': 'application/json',
+      ...headers,
+    };
 
     if (data) {
       const transformedData = this.settings.decamelizeRequestData
@@ -36,22 +41,26 @@ class ApiClient {
       return {
         ...fetchOptions,
         body: JSON.stringify(transformedData),
-        headers: {
-          'Content-Type': 'application/json',
-          ...fetchOptions.headers,
-        },
+        headers: defaultHeaders,
       };
     }
 
-    return fetchOptions;
+    return { ...fetchOptions, headers: defaultHeaders };
   }
 
   private async transformResponse(response: Response): Promise<any> {
-    const data = await response.json();
+    let data: any;
+
+    try {
+      data = await response.json();
+    } catch (error) {
+      throw new Error(`Invalid JSON response: ${response.statusText}`);
+    }
 
     if (!response.ok) {
-      console.log(`API request failed at ${response.url}: ${data.message || 'Unknown error'}`);
-      throw new Error(data.message || 'API request failed');
+      const errorMessage = data?.message || `Error ${response.status}: ${response.statusText}`;
+      console.error(`API request failed at ${response.url}: ${errorMessage}`);
+      throw new Error(errorMessage);
     }
 
     const transformedData = this.settings.camelizeResponseData
@@ -65,14 +74,18 @@ class ApiClient {
 
   async request<T>(path: string, options: FetchOptions = {}): Promise<T> {
     const url = new URL(path, this.baseURL);
-    const transformedOptions = await this.transformRequest(options);
+    try {
+      const transformedOptions = await this.transformRequest(options);
+      const response = await fetch(url.toString(), {
+        ...transformedOptions,
+        next: { revalidate: 60 },
+      });
 
-    const response = await fetch(url, {
-      ...transformedOptions,
-      next: { revalidate: 60 },
-    });
-
-    return this.transformResponse(response);
+      return this.transformResponse(response);
+    } catch (error) {
+      console.error(`Request failed for ${url}:`, error);
+      throw error;
+    }
   }
 
   async get<T>(path: string, options: Omit<FetchOptions, 'method'> = {}) {

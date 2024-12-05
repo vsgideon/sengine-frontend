@@ -15,7 +15,17 @@ import GuildLogo from '@/components/GuildLogo';
 const CpuChart = dynamic(() => import('@/components/partials/chart/CpuChart'), { ssr: false });
 const MissingBlocksChart = dynamic(() => import('@/components/partials/chart/MissingBlocksChart'), { ssr: false });
 
-const GuildValidationContent = ({ initialData, initialDateRange, testId, producerId, network, producerLogo256, producerLogoSVG, producerName }) => {
+const GuildValidationContent = ({
+    initialData,
+    initialDateRange,
+    testId,
+    producerId,
+    network,
+    producerLogo256,
+    producerLogoSVG,
+    producerName
+}) => {
+
     const [_, setLoading] = useState(false);
     const [data, setData] = useState(initialData);
     const [dateRange, setDateRange] = useState(initialDateRange);
@@ -52,6 +62,7 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
     }, [dateRange]);
 
     const handleDateChange = async (startDate: string, endDate: string) => {
+
         setLoading(true);
         try {
             const newData = await fetchValidationData({
@@ -62,7 +73,7 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
                 endDate,
                 chain: network,
             });
-            setData(newData);
+            setData({ ...newData, producer: data.producer });
             setDateRange({ startDate, endDate });
         } catch (error) {
             console.error('Error fetching data:', error);
@@ -70,6 +81,10 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
             setLoading(false);
         }
     };
+
+    const statisticsUrl = useMemo(() => {
+        return `/stats/guild/${initialData.producer?.name}?id=${producerId}&startDate=${dateRange.startDate}&endDate=${dateRange.endDate}&network=${network}`;
+    }, [initialData.producer?.name, dateRange, producerId, network]);
 
     return (
         <div className="space-y-6 md:space-y-8">
@@ -108,7 +123,7 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
                             endDate={dateRange.endDate}
                             onChange={handleDateChange}
                         />
-                        <Link href={`/stats/guild/${data.producer.name}?id=${producerId}&network=${network}`} className="sm:w-auto">
+                        <Link href={statisticsUrl} className="sm:w-auto">
                             <Button className="w-full sm:w-auto justify-center">
                                 <Icon icon="mdi:chart-box" className="w-5 h-5 mr-2" />
                                 Statistics
@@ -149,4 +164,4 @@ const GuildValidationContent = ({ initialData, initialDateRange, testId, produce
     );
 };
 
-export default GuildValidationContent; 
+export default GuildValidationContent;

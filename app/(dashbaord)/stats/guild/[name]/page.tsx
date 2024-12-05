@@ -79,6 +79,13 @@ const ProducerHeader = ({ producer, startDate, endDate }: { producer: Producer; 
 
 const StatePage = async ({ searchParams }: PageProps) => {
   const producerId = Array.isArray(searchParams.id) ? searchParams.id[0] : searchParams.id;
+
+  const startDateParam = Array.isArray(searchParams.startDate) ? searchParams.startDate[0] : searchParams.startDate;
+  const endDateParam = Array.isArray(searchParams.endDate) ? searchParams.endDate[0] : searchParams.endDate;
+  const startDate = startDateParam ? dayjs(startDateParam).toISOString() : DATE_LAST_30_DAYS.toDate().toISOString();
+  const endDate = endDateParam ? dayjs(endDateParam).toISOString() : CURRENT_DATE.toDate().toISOString();
+
+
   if (!producerId) {
     return <ErrorDisplay message="No producer ID provided" />;
   }
@@ -97,11 +104,10 @@ const StatePage = async ({ searchParams }: PageProps) => {
 
     const statsParams: ProducerStatsParams = {
       id: Number(producerId),
-      startDate: DATE_LAST_30_DAYS.toDate().toISOString(),
-      endDate: CURRENT_DATE.toDate().toISOString(),
+      startDate,
+      endDate,
       chain: network,
     };
-
     const producerStatsResult = await getProducerStats(statsParams);
     const cardData = createCardData(producerStatsResult, latestResult);
 
