@@ -5,12 +5,10 @@ import Link from 'next/link';
 import ServiceState from '@/components/partials/ServiceState';
 import { Guild } from '@/types/guild';
 import Image from 'next/image';
-import Skeleton from '@/components/ui/Skeleton';
 import { SimpleCard } from '@/components/ui/SimpleCard';
 import { Icon } from '@iconify/react';
 import { NetworkType } from '@/types/netWorkType';
 import { ServiceItem } from '@/types/ServiceItem';
-import { useState } from 'react';
 import HyperionIcon from '../icons/HyperionIcon';
 import HistoryIcon from '../icons/HistoryIcon';
 import AtomicIcon from '../icons/AtomicIcon';
@@ -76,7 +74,7 @@ const CountryFlag = ({ countryCode }: { countryCode: string }) => (
   </div>
 );
 
-const ServiceGrid = async ({ guild, chain, isStatistics }: { guild: Guild; chain: NetworkType; isStatistics?: boolean }) => {
+const ServiceGrid = ({ guild, chain, isStatistics }: { guild: Guild; chain: NetworkType; isStatistics?: boolean }) => {
   const cpu = guild.cpu ? (guild.cpu / 1_000).toFixed(2) : null;
 
   const services: ServiceItem[] = [
