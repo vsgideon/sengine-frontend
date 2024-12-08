@@ -13,14 +13,37 @@ interface TooltipProps {
 }
 
 const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
-  if (!active || !payload) return null;
+  if (!active || !payload || !label) return null;
+  const parseDateTime = (dateTime: string) => {
+    const [date, time] = dateTime.split('@');
+    const [day, month, year] = date.split('/').map(Number);
+    const [hours, minutes] = time.split(':').map(Number);
+
+    if (
+      isNaN(day) || isNaN(month) || isNaN(year) ||
+      isNaN(hours) || isNaN(minutes)
+    ) {
+      return 'Invalid Date';
+    }
+
+    const formattedDate = new Date(
+      2000 + year,
+      month - 1,
+      day,
+      hours,
+      minutes
+    );
+
+    return formattedDate.toLocaleString(undefined, {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+    });
+  };
 
   return (
     <div className="bg-white dark:bg-slate-800 shadow-lg rounded-lg p-3 sm:p-4 border border-gray-100 dark:border-slate-700 max-w-[90vw] sm:max-w-md">
       <p className="font-semibold text-xs sm:text-sm border-b border-gray-200 dark:border-slate-700 mb-2 sm:mb-3 pb-2 text-gray-700 dark:text-gray-300">
-        {new Date(label).toLocaleDateString(undefined, {
-          dateStyle: 'medium'
-        })}
+        {parseDateTime(label)}
       </p>
       <div className="space-y-1.5 sm:space-y-2">
         {payload.map((item) => (
@@ -38,6 +61,8 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
     </div>
   );
 };
+
+
 
 const CustomLegend = ({ payload }: { payload?: any[] }) => {
   if (!payload) return null;
