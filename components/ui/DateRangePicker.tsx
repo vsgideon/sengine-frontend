@@ -24,6 +24,7 @@ export default function DateRangePicker({ startDate, endDate, onChange }: DateRa
                 selectsRange={true}
                 startDate={start}
                 endDate={end}
+                maxDate={new Date()}
                 onChange={(update: [Date, Date]) => {
                     setDateRange(update);
                     if (update[0] && update[1]) {
