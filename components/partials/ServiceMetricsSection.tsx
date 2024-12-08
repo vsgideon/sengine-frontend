@@ -31,7 +31,6 @@ const MetricChart: React.FC<MetricChartProps> = ({ data, metricName, onBarClick 
   const average = chartData.reduce((acc, item) => acc + item.value, 0) / chartData.length;
 
   const handleChartClick = (data: any) => {
-    console.log(data);
     if (data && data.activeLabel && onBarClick) {
       onBarClick({
         name: metricName,

@@ -37,7 +37,7 @@ const TestResultCard = React.memo(({ result }: TestResultProps) => {
                 <div className="flex gap-2">
                     <Icon icon="heroicons:globe-alt-solid" className="text-gray-400" width={20} />
                     <span className="font-medium truncate" title={ssl_endpoint}>
-                        {ssl_endpoint}
+                        {ssl_endpoint || p2p_endpoint}
                     </span>
                 </div>
                 <div className="flex gap-2">
@@ -108,6 +108,8 @@ const ServiceMetricsGrid = ({ dailyUptime, endpoints }: ServiceMetricsGridProps)
             console.warn(`No test results found for date: ${selectedTest.date}`);
         }
     }, [selectedTest, endpoints]);
+
+    console.log(selectedTestResult);
     return (
         <div className="space-y-8">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
