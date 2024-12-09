@@ -25,6 +25,8 @@ export const AvailabilityCard: FC<AvailabilityCardProps> = ({
 
   const availability = calculateAvailability(data[serviceName]);
   const availabilityNum = Number(availability);
+
+  if(!isServiceProvided) return;
   return (
     <SimpleCard className="p-0 hover:shadow-lg transition-shadow duration-300">
       <SimpleCardHeadline className="mb-0 text-xl font-semibold bg-gray-50 dark:bg-slate-700 p-4 flex items-center gap-3">
