@@ -14,7 +14,8 @@ const GuildList = ({ guilds, network }: { guilds: Guild[], network: NetworkType 
                                 Guild Validations
                             </h1>
                             <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-                                All guilds are checked every 15 minutes. This list shows the results of the last check. For a guild to be marked as "working," all its endpoints in the same category must be functioning. Hyperion nodes can be either full (which means they have complete block history) or partial (which means they only have the last 42 days of history).
+                            Guilds are checked every 20 minutes. This list shows the results of the last check. For a guild to be marked as "working," only one endpoint in the same category should pass. We include rate limiting, but if you are getting 429 errors. Whitelist the IP 77.68.122.201.
+                            If a service is greyed out, it means that the guild is not running it on the particular chain, unless it is a requirement like pricefeed.
                             </p>
                         </div>
                     </div>
