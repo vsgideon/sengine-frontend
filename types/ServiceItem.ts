@@ -3,7 +3,7 @@ import { ReactElement } from "react";
 interface ServiceItem {
     icon: ReactElement;
     name: string;
-    availibilty?: boolean;
+    availability?: boolean;
     status?: boolean;
     value?: number | null;
     unit?: string;

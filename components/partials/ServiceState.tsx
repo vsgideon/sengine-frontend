@@ -9,12 +9,12 @@ interface Props {
   unit?: string;
   className?: string;
   isStatistics?: boolean;
-  availibilty?: boolean;
+  availability?: boolean;
 }
 
-const ServiceState = ({ icon, name, status, className, value, unit, isStatistics, availibilty }: Props) => {
+const ServiceState = ({ icon, name, status, className, value, unit, isStatistics, availability }: Props) => {
   return (
-    <div className={twMerge('flex flex-col items-center justify-center gap-1', !status && !value && 'opacity-50', className)}>
+    <div className={twMerge('flex flex-col items-center justify-center gap-1', className)}>
       {isStatistics ? (
         <div className="text-xl font-semibold">
           {status}%
@@ -23,11 +23,11 @@ const ServiceState = ({ icon, name, status, className, value, unit, isStatistics
         <div
           className={twMerge(
             'relative',
-            availibilty
+            availability
               ? status
                 ? 'text-success-500'
-                : 'text-danger-500'
-              : 'text-gray-500'
+                : 'text-gray-600'
+              : 'text-gray-400'
           )}
         >
           {value ? value : icon}
@@ -35,7 +35,7 @@ const ServiceState = ({ icon, name, status, className, value, unit, isStatistics
         </div>
       )
       }
-      <div className="text-center text-xs lg:text-sm text-gray">{name}</div>
+      <div className={twMerge('text-center text-xs lg:text-sm', availability ? 'text-gray-600' : 'text-gray-400' )}>{name}</div>
     </div >
   );
 };

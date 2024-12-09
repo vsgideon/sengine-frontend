@@ -76,22 +76,22 @@ const CountryFlag = ({ countryCode }: { countryCode: string }) => (
   </div>
 );
 
-const ServiceGrid = ({ guild, chain, isStatistics }: { guild: Guild; chain: NetworkType; isStatistics?: boolean }) => {
+const ServiceGrid = ({ guild, isStatistics }: { guild: Guild; chain: NetworkType; isStatistics?: boolean }) => {
   const cpu = guild.cpu ? (guild.cpu / 1_000).toFixed(2) : null;
 
   const services: ServiceItem[] = [
-    { icon: SERVICE_ICONS.guild, name: 'Guild', availibilty: guild.guild, status: guild.guildOk },
-    { icon: SERVICE_ICONS.seed, name: 'Seed', availibilty: guild.p2P, status: guild.p2pOk },
-    { icon: SERVICE_ICONS.api, name: 'API', availibilty: guild.api, status: guild.apiOk },
-    { icon: SERVICE_ICONS.hyperion, name: 'Hyperion', availibilty: guild.hyperion, status: guild.hyperionOk },
-    { icon: SERVICE_ICONS.history, name: 'History', availibilty: guild.history, status: guild.historyOk },
-    { icon: SERVICE_ICONS.atomic, name: 'Atomic', availibilty: guild.atomicassets, status: guild.atomicassetsOk },
-    { icon: SERVICE_ICONS.pricefeed, name: 'Price feed', availibilty: guild.pricefeed, status: guild.pricefeedOk },
+    { icon: SERVICE_ICONS.guild, name: 'Guild', availability: guild.guild, status: guild.guildOk },
+    { icon: SERVICE_ICONS.seed, name: 'Seed', availability: guild.p2P, status: guild.p2pOk },
+    { icon: SERVICE_ICONS.api, name: 'API', availability: guild.api, status: guild.apiOk },
+    { icon: SERVICE_ICONS.hyperion, name: 'Hyperion', availability: guild.hyperion, status: guild.hyperionOk },
+    { icon: SERVICE_ICONS.history, name: 'History', availability: guild.history, status: guild.historyOk },
+    { icon: SERVICE_ICONS.atomic, name: 'Atomic', availability: guild.atomicassets, status: guild.atomicassetsOk },
+    { icon: SERVICE_ICONS.pricefeed, name: 'Price feed', availability: guild.pricefeed, status: guild.pricefeedOk },
     { icon: SERVICE_ICONS.cpu, name: 'CPU', value: cpu ? Number(cpu) * 1000 : null, unit: 'ms' },
   ];
   return (
     <div className="grid grid-cols-4 lg:grid-cols-8 w-full gap-3 lg:gap-4">
-      {services.map((service, index) => (
+      {services.map((service) => (
         <ServiceState
           key={service.name}
           icon={service.icon}
@@ -99,7 +99,7 @@ const ServiceGrid = ({ guild, chain, isStatistics }: { guild: Guild; chain: Netw
           status={service.status}
           value={service.value?.toString()}
           unit={service.unit}
-          availibilty={service.availibilty}
+          availability={service.availability}
           isStatistics={isStatistics}
           className="group transition-all hover:bg-gray-50 dark:hover:bg-slate-700/50 dark:text-slate-100 rounded-lg"
         />
