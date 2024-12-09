@@ -26,7 +26,7 @@ const ServiceState = ({ icon, name, status, className, value, unit, isStatistics
             availability
               ? status
                 ? 'text-success-500'
-                : 'text-gray-600'
+                : 'text-red-500'
               : 'text-gray-400'
           )}
         >
