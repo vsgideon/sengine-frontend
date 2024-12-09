@@ -71,16 +71,14 @@ const ValidationResult = ({ validationResult, latestResult }: Props) => {
   } = validationResult;
 
   const sections = [
-    { id: 'guild', title: 'Guild', results: guildResults, icon: 'mdi:shield-check', isOpen: latestResult && !latestResult.guildOk, available: latestResult.guild },
-    { id: 'api', title: 'API', results: chainApiResult, nodeType: 'API', icon: 'mdi:api', isOpen: latestResult && !latestResult.apiOk, available: latestResult.api },
-    { id: 'seed', title: 'Seed', results: seedResult, nodeType: 'Seed', icon: 'material-symbols:p2p', isOpen: latestResult && !latestResult.p2pOk, available: latestResult.p2P },
-    { id: 'history', title: 'History', results: historyResult, nodeType: 'History', icon: 'sengine:history', isOpen: latestResult && !latestResult.historyOk, available: latestResult.history },
-    { id: 'hyperion', title: 'Hyperion', results: hyperionResult, nodeType: 'Hyperion', icon: 'sengine:hyperion', isOpen: latestResult && !latestResult.hyperionOk, available: latestResult.hyperion },
-    { id: 'atomic', title: 'Atomic', results: atomicResult, nodeType: 'Atomic', icon: 'sengine:atomic', isOpen: latestResult && !latestResult.atomicassetsOk, available: latestResult.atomicassets },
-    { id: 'pricefeed', title: 'Pricefeed', results: pricefeedResults, nodeType: 'Pricefeed', icon: 'mdi:currency-usd', isOpen: latestResult && !latestResult.pricefeedOk, available: latestResult.pricefeed },
+    { id: 'guild', title: 'Guild', results: guildResults, icon: 'mdi:shield-check', isOpen: latestResult && !latestResult.guildOk, available: latestResult && latestResult.guild },
+    { id: 'api', title: 'API', results: chainApiResult, nodeType: 'API', icon: 'mdi:api', isOpen: latestResult && !latestResult.apiOk, available: latestResult && latestResult.api },
+    { id: 'seed', title: 'Seed', results: seedResult, nodeType: 'Seed', icon: 'material-symbols:p2p', isOpen: latestResult && !latestResult.p2pOk, available: latestResult && latestResult.p2P },
+    { id: 'history', title: 'History', results: historyResult, nodeType: 'History', icon: 'sengine:history', isOpen: latestResult && !latestResult.historyOk, available: latestResult && latestResult.history },
+    { id: 'hyperion', title: 'Hyperion', results: hyperionResult, nodeType: 'Hyperion', icon: 'sengine:hyperion', isOpen: latestResult && !latestResult.hyperionOk, available:latestResult &&  latestResult.hyperion },
+    { id: 'atomic', title: 'Atomic', results: atomicResult, nodeType: 'Atomic', icon: 'sengine:atomic', isOpen: latestResult && !latestResult.atomicassetsOk, available: latestResult && latestResult.atomicassets },
+    { id: 'pricefeed', title: 'Pricefeed', results: pricefeedResults, nodeType: 'Pricefeed', icon: 'mdi:currency-usd', isOpen: latestResult && !latestResult.pricefeedOk, available: latestResult && latestResult.pricefeed },
   ];
-
-  console.log(sections);
 
   const NavigationLink = ({ id, label, isOpen }: { id: string; label: string, isOpen: boolean }) => {
     const icon = sections.find(section => section.id === id)?.icon;
