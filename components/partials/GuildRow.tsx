@@ -87,7 +87,7 @@ const ServiceGrid = ({ guild, isStatistics }: { guild: Guild; chain: NetworkType
     { icon: SERVICE_ICONS.history, name: 'History', availability: guild.history, status: guild.historyOk },
     { icon: SERVICE_ICONS.atomic, name: 'Atomic', availability: guild.atomicassets, status: guild.atomicassetsOk },
     { icon: SERVICE_ICONS.pricefeed, name: 'Price feed', availability: guild.pricefeed, status: guild.pricefeedOk },
-    { icon: SERVICE_ICONS.cpu, name: 'CPU', value: cpu ? Number(cpu) * 1000 : null, unit: 'ms' },
+    { icon: SERVICE_ICONS.cpu, name: 'CPU', value: cpu ? Number(cpu) * 1000 : null, unit: 'ms', availability: !!guild.cpu },
   ];
   return (
     <div className="grid grid-cols-4 lg:grid-cols-8 w-full gap-3 lg:gap-4">
