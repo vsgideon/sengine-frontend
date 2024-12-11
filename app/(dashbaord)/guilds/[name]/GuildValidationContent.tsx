@@ -135,7 +135,7 @@ const GuildValidationContent = ({
         </div>
         <Button asChild>
           <Link href="#latest-result">
-            <Icon icon="mdi:calendar-clock" className="w-4 h-4 mr-2" />
+            <Icon icon="stash:search-results-solid" className="w-4 h-4 mr-2" />
             Latest result
           </Link>
         </Button>

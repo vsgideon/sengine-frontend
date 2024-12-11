@@ -1,6 +1,6 @@
 const themeConfig = {
   app: {
-    name: 'WAX Scanner',
+    name: 'Sengine',
   },
   // layout
   layout: {

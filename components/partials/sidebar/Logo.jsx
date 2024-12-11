@@ -33,7 +33,7 @@ const SidebarLogo = ({ menuHover }) => {
 
           {(!collapsed || menuHover) && (
             <div>
-              <h1 className="text-xl font-semibold text-slate-900 dark:text-slate-100">Scanner</h1>
+              <h1 className="text-xl font-semibold text-slate-900 dark:text-slate-100">Sengine</h1>
             </div>
           )}
         </div>

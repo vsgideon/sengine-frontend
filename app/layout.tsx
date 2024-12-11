@@ -2,8 +2,8 @@ import 'simplebar-react/dist/simplebar.min.css';
 import './scss/app.scss';
 
 export const metadata = {
-  title: 'Wax Scanner',
-  description: 'WAX - Scanner.',
+  title: 'Sengine',
+  description: 'Sengine - WAX Block Producer Scanner',
 };
 
 

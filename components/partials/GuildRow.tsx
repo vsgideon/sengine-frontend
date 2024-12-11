@@ -39,20 +39,27 @@ const SERVICE_ICONS = {
 const GuildInfo = ({ guild, ranking }: { guild: Guild; ranking: number }) => (
   <div className="flex flex-col gap-1">
     <h3 className="text-xl font-semibold truncate dark:text-slate-100">{guild.producerName}</h3>
-    <div className="flex gap-2 items-center flex-wrap">
+    <div className="flex gap-2 items-center">
       {ranking && <Badge
         bgColor="bg-gray-500/90 hover:bg-gray-500 dark:bg-gray-600/90 dark:hover:bg-gray-600"
         className="transition-colors flex items-center py-0.5 px-1 text-xs"
       >
         #{ranking}
       </Badge>}
-      {guild.top21 && (
+      {guild.top21 ? (
         <Badge
           bgColor="bg-success-500/90 hover:bg-success-500 dark:bg-success-600/90 dark:hover:bg-success-600"
           className="transition-colors flex items-center"
         >
           <Icon icon="material-symbols:star" className="w-4 h-4 mr-1" />
           Top 21
+        </Badge>
+      ) : (
+        <Badge
+          bgColor="bg-warning-500/90 hover:bg-warning-500 dark:bg-warning-600/90 dark:hover:bg-warning-600"
+          className="transition-colors flex items-center"
+        >
+          Standby
         </Badge>
       )}
       <CountryFlag countryCode={guild.countryCode} />
