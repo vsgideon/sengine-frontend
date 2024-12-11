@@ -32,9 +32,14 @@ const HorizentalMenu = () => {
               <Link href={appendNetworkToLink(item.link)}>
                 <div className="flex flex-1 items-center space-x-[6px] rtl:space-x-reverse">
                   <span className="icon-box">
-                    <Icon icon={item.icon} width={24} height={24} className={twMerge(location === item.link ? 'text-primary-500' : '')} />
+                    <Icon 
+                      icon={item.icon} 
+                      width={32}     // Increased from 24
+                      height={32}    // Increased from 24
+                      className={twMerge(location === item.link ? 'text-primary-500' : '')} 
+                    />
                   </span>
-                  <div className={twMerge('text-box text-lg', location === item.link ? 'text-primary-500' : '')}>
+                  <div className={twMerge('text-box text-xl', location === item.link ? 'text-primary-500' : '')}> 
                     {item.title}
                   </div>
                 </div>
