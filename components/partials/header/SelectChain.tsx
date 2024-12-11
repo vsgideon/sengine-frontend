@@ -40,7 +40,7 @@ const SelectChain = () => {
                         className="text-slate-100 hover:bg-slate-700 focus:bg-slate-700 focus:text-white data-[highlighted]:bg-slate-700 data-[highlighted]:text-white"
                     >
                         <div className="flex items-center gap-2">
-                            <Icon icon="cryptocurrency:eth" className="w-4 h-4 text-slate-100" />
+                            <Icon icon="token:eos" className="w-6 h-6 text-slate-100" />
                             Mainnet
                         </div>
                     </SelectItem>
@@ -49,7 +49,7 @@ const SelectChain = () => {
                         className="text-slate-100 hover:bg-slate-700 focus:bg-slate-700 focus:text-white data-[highlighted]:bg-slate-700 data-[highlighted]:text-white"
                     >
                         <div className="flex items-center gap-2">
-                            <Icon icon="cryptocurrency:eth" className="w-4 h-4 text-slate-100" />
+                            <Icon icon="token:eos" className="w-6 h-6 text-slate-100" />
                             Testnet
                         </div>
                     </SelectItem>
