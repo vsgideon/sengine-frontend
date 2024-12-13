@@ -22,5 +22,5 @@ client_header_buffer_size 64k;
 1. Change URL in docker-compose.yml
 
 ```
-docker-compose up --build -e DOMAIN=test.sengine.co -e container_name=sengine-frontend-test -d sengine-frontend
+DOMAIN=test.sengine.co CONTAINER_NAME=sengine-frontend-test docker-compose up --build -d sengine-frontend
 ```
