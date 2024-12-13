@@ -49,9 +49,9 @@ const GuildInfo = ({ guild, ranking }: { guild: Guild; ranking: number }) => (
       {guild.top21 ? (
         <Badge
           bgColor="bg-success-500/90 hover:bg-success-500 dark:bg-success-600/90 dark:hover:bg-success-600"
-          className="transition-colors flex items-center"
+          className="transition-colors flex items-center whitespace-nowrap"
         >
-          <Icon icon="material-symbols:star" className="w-4 h-4 mr-1" />
+          <Icon icon="material-symbols:star" className="w-4 h-4 mr-1 flex-shrink-0" />
           Top 21
         </Badge>
       ) : (

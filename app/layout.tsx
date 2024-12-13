@@ -6,7 +6,6 @@ export const metadata = {
   description: 'Sengine - WAX Block Producer Scanner',
 };
 
-
 import ThemeProvider from './theme-provider';
 
 export default function RootLayout({ children }) {

@@ -104,11 +104,11 @@ const ValidationResult = ({ validationResult, latestResult }: Props) => {
         <div className="flex flex-col sm:flex-row sm:items-center gap-6">
           <div className="flex items-center gap-4">
             <div className="bg-primary-50 dark:bg-primary-900/30 p-3 rounded-xl" title="Calendar Icon">
-              <Icon icon="mdi:calendar" />
+              <Icon icon="stash:search-results-solid" />
             </div>
             <div>
               <h1 className="text-lg lg:text-xl font-bold text-gray-900 dark:text-white">
-                Latest Test Results - {new Intl.DateTimeFormat('en-GB', {
+                Latest Test Results @ {new Intl.DateTimeFormat('en-GB', {
                   day: '2-digit',
                   month: 'short',
                   hour: '2-digit',
