@@ -2,14 +2,15 @@ version: '3.8'
 
 services:
   sengine-frontend:
+    container_name: ${container_name}
     build: .
     expose:
       - "3000"
     environment:
       - NODE_ENV=production
       - PORT=3000
-      - VIRTUAL_HOST=test.sengine.co
-      - LETSENCRYPT_HOST=test.sengine.co
+      - VIRTUAL_HOST=${DOMAIN}
+      - LETSENCRYPT_HOST=${DOMAIN}
       - LETSENCRYPT_EMAIL=charles.holtzkampf@gmail.com
     networks:
       - sentnl-net
