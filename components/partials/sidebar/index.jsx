@@ -1,11 +1,11 @@
 import React, { useRef, useEffect, useState } from 'react';
 import SidebarLogo from './Logo';
 import Navmenu from './Navmenu';
-import { menuItems } from '@/constant/data';
 import SimpleBar from 'simplebar-react';
 import useSidebar from '@/hooks/useSidebar';
 import useSemiDark from '@/hooks/useSemiDark';
 import useSkin from '@/hooks/useSkin';
+import { topNavbar } from '@/configs/topMenu';
 
 const Sidebar = () => {
   const scrollableNodeRef = useRef();
@@ -51,7 +51,7 @@ const Sidebar = () => {
         ></div>
 
         <SimpleBar className="sidebar-menu px-4 h-[calc(100%-80px)]" scrollableNodeProps={{ ref: scrollableNodeRef }}>
-          <Navmenu menus={menuItems} />
+          <Navmenu menus={topNavbar} />
         </SimpleBar>
       </div>
     </div>

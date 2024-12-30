@@ -1,7 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 
 import Navmenu from './Navmenu';
-import { menuItems } from '@/constant/data';
 import SimpleBar from 'simplebar-react';
 import useSemiDark from '@/hooks/useSemiDark';
 import useSkin from '@/hooks/useSkin';
@@ -9,6 +8,7 @@ import useDarkMode from '@/hooks/useDarkMode';
 import Link from 'next/link';
 import useMobileMenu from '@/hooks/useMobileMenu';
 import Icon from '@/components/icons/Icon';
+import { topNavbar } from '@/configs/topMenu';
 
 const MobileMenu = ({ className = 'custom-class' }) => {
   const scrollableNodeRef = useRef();
@@ -36,9 +36,9 @@ const MobileMenu = ({ className = 'custom-class' }) => {
           <div className="flex items-center space-x-4">
             <div className="logo-icon">
               {!isDark && !isSemiDark ? (
-                <img src="/assets/images/logo/logo-c.svg" alt="" />
+                <img src="/assets/images/logo/logo-c.svg" alt="" className="h-12 w-12" />
               ) : (
-                <img src="/assets/images/logo/logo-c-white.svg" alt="" />
+                <img src="/assets/images/logo/logo-c-white.svg" alt="" className="h-12 w-12"/>
               )}
             </div>
             <div>
@@ -60,7 +60,7 @@ const MobileMenu = ({ className = 'custom-class' }) => {
           }`}
       ></div>
       <SimpleBar className="sidebar-menu px-4 h-[calc(100%-80px)]" scrollableNodeProps={{ ref: scrollableNodeRef }}>
-        <Navmenu menus={menuItems} />
+        <Navmenu menus={topNavbar} />
       </SimpleBar>
     </div>
   );
