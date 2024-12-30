@@ -101,6 +101,8 @@ const ServiceMetricsGrid = ({ dailyUptime, endpoints }: ServiceMetricsGridProps)
         const filteredResults = endpointData.filter(test => {
             const testDate = test["test_timestamp"]?.split('T')[0];
             return testDate === selectedTest.date;
+        }).sort((a, b) => {
+            return new Date(b.test_timestamp).getTime() - new Date(a.test_timestamp).getTime();
         });
 
         setSelectedTestResult(filteredResults);
@@ -109,7 +111,6 @@ const ServiceMetricsGrid = ({ dailyUptime, endpoints }: ServiceMetricsGridProps)
         }
     }, [selectedTest, endpoints]);
 
-    console.log(selectedTestResult);
     return (
         <div className="space-y-8">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
