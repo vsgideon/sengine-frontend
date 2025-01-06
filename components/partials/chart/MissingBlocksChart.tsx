@@ -112,15 +112,6 @@ const MissingBlocksChart = ({ data }: { data: Array<Record<string, any>> }) => {
             {totalMissedBlocks.toLocaleString()}
           </div>
         </div>
-        <div className="bg-white dark:bg-slate-800 rounded-lg p-2 sm:p-4 ">
-          <div className="flex items-center gap-1.5 sm:gap-2 text-gray-500 dark:text-gray-400 mb-1">
-            <Icon icon="heroicons:calculator" className="w-3 h-3 sm:w-4 sm:h-4" />
-            <span className="text-xs sm:text-sm truncate">Average per Day</span>
-          </div>
-          <div className="text-base sm:text-2xl font-bold text-gray-900 dark:text-white">
-            {avgMissedBlocks.toFixed(1)}
-          </div>
-        </div>
       </div>
 
       {/* Chart Section */}
