@@ -21,14 +21,9 @@ async function ValidationPage({ params: { name }, searchParams }: SubPageProps) 
   const latestResults = await getLatestResult(network);
   const latestResult = latestResults.find(result => result.id === Number(testId));
   const dateRange = {
-    startDate: Array.isArray(searchParams.startDate)
-      ? searchParams.startDate[0]
-      : searchParams.startDate || DATE_LAST_30_DAYS.toDate().toISOString(),
-    endDate: Array.isArray(searchParams.endDate)
-      ? searchParams.endDate[0]
-      : searchParams.endDate || CURRENT_DATE.toDate().toISOString(),
+    startDate: DATE_LAST_30_DAYS.toDate().toISOString(),
+    endDate: CURRENT_DATE.toDate().toISOString(),
   };
-
 
   const producer = await getProducerByName(name, network);
   const serviceValidationResponse = await validateService(Number(testId)).catch(() => null);
