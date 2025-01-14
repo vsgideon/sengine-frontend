@@ -2,10 +2,13 @@ import GuildRow from '@/components/partials/GuildRow';
 import { Guild } from '@/types/guild';
 import { NetworkType } from '@/types/netWorkType';
 import Icon from '../icons/Icon';
+import { DATE_LAST_30_DAYS } from '@/constant/dates';
+import { CURRENT_DATE } from '@/constant/dates';
 
 const GuildList = ({ guilds, network }: { guilds: Guild[], network: NetworkType }) => {
     const firstGuildTimestamp = guilds.length > 0 ? guilds[0].timestamp : null; 
-
+    const startDate = DATE_LAST_30_DAYS.toDate().toISOString();
+    const endDate = CURRENT_DATE.toDate().toISOString();
     return (
         <section className='space-y-4'>
             <header className="bg-white dark:bg-slate-800 rounded-lg shadow-md p-6 border border-gray-100 dark:border-gray-700/50">
@@ -26,7 +29,7 @@ const GuildList = ({ guilds, network }: { guilds: Guild[], network: NetworkType 
             </header>
             <div className="flex flex-col gap-2">
                 {guilds.map((guild, index) => (
-                    <GuildRow key={`${guild.producerName}-${index}`} guild={guild} network={network} ranking={index + 1} />
+                    <GuildRow key={`${guild.producerName}-${index}`} guild={guild} network={network} ranking={index + 1} startDate={startDate} endDate={endDate} />
                 ))}
             </div>
 

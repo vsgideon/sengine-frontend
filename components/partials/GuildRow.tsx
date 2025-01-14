@@ -29,6 +29,8 @@ const SERVICE_ICONS = {
   hyperion: <HyperionIcon width={24} height={24} />,
   history: <HistoryIcon width={24} height={24} />,
   atomic: <AtomicIcon width={24} height={24} />,
+  lightApi:  <Icon icon="mynaui:api-solid" width={24} height={24} />,
+  ipfs:  <Icon icon="simple-icons:ipfs" width={24} height={24} />,
   pricefeed: <Icon icon="mdi:currency-usd" width={24} height={24} />,
   cpu: <Icon icon="hugeicons:cpu" width={24} height={24} />,
   missedBlocks: <Icon icon="mdi:block-helper" width={24} height={24} />,
@@ -93,11 +95,13 @@ const ServiceGrid = ({ guild, isStatistics }: { guild: Guild; chain: NetworkType
     { icon: SERVICE_ICONS.hyperion, name: 'Hyperion', availability: guild.hyperion, status: guild.hyperionOk },
     { icon: SERVICE_ICONS.history, name: 'History', availability: guild.history, status: guild.historyOk },
     { icon: SERVICE_ICONS.atomic, name: 'Atomic', availability: guild.atomicassets, status: guild.atomicassetsOk },
+    { icon: SERVICE_ICONS.lightApi, name: 'Light-api', availability: guild.lightApi, status: guild.lightApiOk },
+    { icon: SERVICE_ICONS.ipfs, name: 'Ipfs', availability: guild.ipfs, status: guild.ipfsOk },
     { icon: SERVICE_ICONS.pricefeed, name: 'Price feed', availability: guild.pricefeed, status: guild.pricefeedOk },
     { icon: SERVICE_ICONS.cpu, name: 'CPU', value: cpu ? Number(cpu) * 1000 : null, unit: 'ms', availability: !!guild.cpu },
   ];
   return (
-    <div className="grid grid-cols-4 lg:grid-cols-8 w-full gap-3 lg:gap-4">
+    <div className="grid grid-cols-5 lg:grid-cols-10 w-full gap-3 lg:gap-4">
       {services.map((service) => (
         <ServiceState
           key={service.name}
@@ -118,7 +122,7 @@ const ServiceGrid = ({ guild, isStatistics }: { guild: Guild; chain: NetworkType
 const GuildRow = ({ guild, isStatistics, network, ranking, startDate, endDate }: GuildRowProps) => {
   const href = isStatistics
     ? `/stats/guild/${guild.producerName}?id=${guild.producerId}&startDate=${startDate}&endDate=${endDate}&network=${network}`
-    : `/guilds/${guild.producerName}?id=${guild.id}&producer_id=${guild.producerId}&network=${network}`;
+    : `/guilds/${guild.producerName}?id=${guild.id}&producer_id=${guild.producerId}&startDate=${startDate}&endDate=${endDate}&network=${network}`;
 
   return (
     <Link href={href} aria-label={`View details for ${guild.producerName}`}>

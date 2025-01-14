@@ -32,6 +32,7 @@ const GuildValidationContent = ({
   const [endpointStates, setEndpointStates] = useState<PercentageCardProps[]>([]);
   const [dayDiff, setDayDiff] = useState(30);
 
+
   const updateEndpointStates = useCallback(() => {
     if (!data.producerValidationResult) {
       return;
@@ -70,6 +71,18 @@ const GuildValidationContent = ({
         isServiceProvided: data.producerValidationResult.atomicassets ?? false,
       },
       {
+        icon: 'mynaui:api-solid',
+        name: 'Light-api',
+        value: data.producerValidationResult.lightApiOk ?? 0,
+        isServiceProvided: data.producerValidationResult.lightApi ?? false,
+      },
+      {
+        icon: 'simple-icons:ipfs',
+        name: 'Ipfs',
+        value: data.producerValidationResult.ipfsOk ?? 0,
+        isServiceProvided: data.producerValidationResult.ipfs ?? false,
+      },
+      {
         icon: 'mdi:currency-usd',
         name: 'Pricefeed',
         value: data.producerValidationResult.pricefeedOk ?? 0,
@@ -92,7 +105,6 @@ const GuildValidationContent = ({
   }, [dateRange]);
 
   const handleDateChange = async (startDate: string, endDate: string) => {
-
     setLoading(true);
     try {
       const newData = await fetchValidationData({
@@ -105,6 +117,12 @@ const GuildValidationContent = ({
       });
       setData({ ...newData, producer: data.producer });
       setDateRange({ startDate, endDate });
+
+      const newSearchParams = new URLSearchParams(window.location.search);
+      newSearchParams.set('startDate', startDate);
+      newSearchParams.set('endDate', endDate);
+      
+      window.history.pushState({}, '', `${window.location.pathname}?${newSearchParams.toString()}`);
     } catch (error) {
       console.error('Error fetching data:', error);
     } finally {
@@ -161,7 +179,7 @@ const GuildValidationContent = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-9 gap-3 sm:gap-4">
           {endpointStates.map((state) => (
             <PercentageCard key={state.name} {...state} />
           ))}

@@ -2,7 +2,6 @@ import { useRouter, usePathname } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Icon from '@/components/icons/Icon';
-import { useDispatch } from 'react-redux';
 import useMobileMenu from '@/hooks/useMobileMenu';
 import Submenu from './Submenu';
 const Navmenu = ({ menus }) => {
@@ -21,7 +20,6 @@ const Navmenu = ({ menus }) => {
   const locationName = location.replace('/', '');
 
   const [mobileMenu, setMobileMenu] = useMobileMenu();
-  const dispatch = useDispatch();
 
   useEffect(() => {
     let submenuIndex = null;

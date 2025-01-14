@@ -17,7 +17,6 @@ const HomePage = async ({ searchParams }: PageProps) => {
   const validationResults = await getLatestResult(network);
   const producers = await getProducers(network);
   const guilds = mapToGuilds(validationResults, producers);
-
   return <GuildList guilds={guilds} network={network} />;
 };
 

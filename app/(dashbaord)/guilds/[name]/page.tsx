@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import validateService from '@/app/api/validateService';
 import { SubPageProps } from '@/types/subPageProps';
 import getProducerByName from '@/app/api/getProducerByName';
@@ -14,33 +13,38 @@ import getLatestResult from '@/app/api/getLatestResult';
 
 type NetworkType = 'mainnet' | 'testnet';
 
+const getDateString = (date: string | string[]) => Array.isArray(date) ? date[0] : date;
+
 async function ValidationPage({ params: { name }, searchParams }: SubPageProps) {
   const testId = searchParams.id;
   const producerId = searchParams.producer_id;
   const network = (searchParams.network === 'testnet' ? 'testnet' : 'mainnet') as NetworkType;
   const latestResults = await getLatestResult(network);
   const latestResult = latestResults.find(result => result.id === Number(testId));
-  const dateRange = {
-    startDate: DATE_LAST_30_DAYS.toDate().toISOString(),
-    endDate: CURRENT_DATE.toDate().toISOString(),
-  };
+ 
+  const startDate = getDateString(searchParams.startDate) || DATE_LAST_30_DAYS.toDate().toISOString();
+  const endDate = getDateString(searchParams.endDate) || CURRENT_DATE.toDate().toISOString();
+
 
   const producer = await getProducerByName(name, network);
   const serviceValidationResponse = await validateService(Number(testId)).catch(() => null);
   const missingBlocks = await getMissingBlocks({
     ownerName: producer.name,
-    ...dateRange,
+    startDate,
+    endDate,
     chain: network,
   }).catch(() => null);
 
   const producerValidationResult = await validateProducer({
     id: Number(producerId),
-    ...dateRange,
+    startDate,
+    endDate,
     chain: network,
   }).catch(() => null);
   const cpuData = await getCpuForProducer({
     id: Number(producerId),
-    ...dateRange,
+    startDate,
+    endDate,
     chain: network,
   }).catch(() => null);
 
@@ -57,7 +61,7 @@ async function ValidationPage({ params: { name }, searchParams }: SubPageProps) 
               producerValidationResult,
               cpuData,
             }}
-            initialDateRange={dateRange}
+            initialDateRange={{startDate,endDate}}
             testId={testId}
             producerId={producerId}
             producerName={producer.name}

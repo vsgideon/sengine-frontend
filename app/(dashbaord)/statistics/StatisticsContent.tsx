@@ -25,9 +25,6 @@ const StatisticsContent = ({
     initialEndDate,
     network
 }: StatisticsContentProps) => {
-    const router = useRouter();
-    const pathname = usePathname();
-    const searchParams = useSearchParams();
 
     const [guilds, setGuilds] = useState<Guild[]>(initialGuilds);
     const [loading, setLoading] = useState(false);
@@ -59,6 +56,12 @@ const StatisticsContent = ({
 
     const handleDateChange = (startDate: string, endDate: string) => {
         setDateRange({ startDate, endDate });
+
+        const newSearchParams = new URLSearchParams(window.location.search);
+        newSearchParams.set('startDate', startDate);
+        newSearchParams.set('endDate', endDate);
+        
+        window.history.pushState({}, '', `${window.location.pathname}?${newSearchParams.toString()}`);
     };
 
     useEffect(() => {

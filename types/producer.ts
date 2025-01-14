@@ -17,6 +17,10 @@ export type ProducerStatus = {
   atomicassetsOk: boolean;
   pricefeed: boolean;
   pricefeedOk: boolean;
+  lightApi: boolean;
+  lightApiOk: boolean;
+  ipfs: boolean;
+  ipfsOk: boolean;
   cpu: number | null;
   chain: ChainType;
   timestamp: string;
