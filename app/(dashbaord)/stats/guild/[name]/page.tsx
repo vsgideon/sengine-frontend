@@ -24,6 +24,8 @@ const createCardData = (producerStats: any, latestResult: ProducerStatus): CardD
   { title: CARD_TYPES.HISTORY, serviceName: 'history', data: producerStats, icon: 'sengine:history', isServiceProvided: latestResult.history, producerId: latestResult.producerId },
   { title: CARD_TYPES.HYPERION, serviceName: 'hyperion', data: producerStats, icon: 'sengine:hyperion', isServiceProvided: latestResult.hyperion, producerId: latestResult.producerId },
   { title: CARD_TYPES.ATOMIC, serviceName: 'atomicassets', data: producerStats, icon: 'sengine:atomic', isServiceProvided: latestResult.atomicassets, producerId: latestResult.producerId },
+  { title: CARD_TYPES.lightApi, serviceName: 'light-api', data: producerStats, icon: 'mynaui:api-solid', isServiceProvided: latestResult.lightApi, producerId: latestResult.producerId },
+  { title: CARD_TYPES.ipfs, serviceName: 'ipfs', data: producerStats, icon: 'simple-icons:ipfs', isServiceProvided: latestResult.ipfs, producerId: latestResult.producerId },
   { title: CARD_TYPES.PRICEFEED, serviceName: 'pricefeed', data: producerStats, icon: 'mdi:currency-usd', isServiceProvided: latestResult.pricefeed, producerId: latestResult.producerId },
 ];
 
