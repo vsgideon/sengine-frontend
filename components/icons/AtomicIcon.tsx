@@ -8,8 +8,17 @@ interface AtomicIconProps {
 }
 
 const AtomicIcon: React.FC<AtomicIconProps> = ({ className, onClick, width = 24, height = 24 }) => (
-
-  <svg xmlns="http://www.w3.org/2000/svg" className={className} height={height} width={width} fill="currentColor" viewBox="0 0 680 672"><path fill="currentColor" d="
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    height={height}
+    width={width}
+    fill="currentColor"
+    viewBox="0 0 680 672"
+  >
+    <path
+      fill="currentColor"
+      d="
   M 265.06 0.00
   Q 268.19 0.00 271.31 0.00
   Q 288.38 1.35 302.94 9.06
@@ -173,7 +182,11 @@ const AtomicIcon: React.FC<AtomicIconProps> = ({ className, onClick, width = 24,
   Q 254.74 528.63 246.40 511.08
   Q 246.17 510.58 245.96 511.08
   L 243.57 516.79
-  Z"></path><path fill="currentColor" d="
+  Z"
+    ></path>
+    <path
+      fill="currentColor"
+      d="
   M 621.77 337.08
   Q 596.09 315.18 566.24 299.53
   C 565.97 299.38 565.86 299.05 565.99 298.76
@@ -208,7 +221,11 @@ const AtomicIcon: React.FC<AtomicIconProps> = ({ className, onClick, width = 24,
   Q 648.78 366.92 641.69 357.81
   Q 637.45 352.38 632.25 346.92
   Q 627.71 342.15 621.77 337.08
-  Z"></path><path fill="currentColor" d="
+  Z"
+    ></path>
+    <path
+      fill="currentColor"
+      d="
   M 406.94 672.00
   Q 403.81 672.00 400.69 672.00
   Q 380.59 669.88 363.38 660.16
@@ -231,8 +248,9 @@ const AtomicIcon: React.FC<AtomicIconProps> = ({ className, onClick, width = 24,
   Q 469.68 619.78 459.19 637.94
   Q 453.43 647.90 443.67 656.66
   Q 428.04 670.67 406.94 672.00
-  Z"></path></svg>
-
+  Z"
+    ></path>
+  </svg>
 );
 
 export default AtomicIcon;

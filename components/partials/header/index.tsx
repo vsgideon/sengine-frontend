@@ -55,11 +55,7 @@ const Header = ({ className = 'custom-class' }: Props) => {
   };
 
   return (
-    <header className={twMerge(
-      'transition-all duration-200',
-      className,
-      navbarTypeClass()
-    )}>
+    <header className={twMerge('transition-all duration-200', className, navbarTypeClass())}>
       <div
         className={twMerge(
           'app-header',
@@ -69,7 +65,7 @@ const Header = ({ className = 'custom-class' }: Props) => {
           'transition-all duration-200',
           borderSwitchClass(),
           menuType === 'horizontal' && width > Number(breakpoints.xl) ? 'py-2' : 'py-3 md:py-4',
-          'relative z-1'
+          'relative z-1',
         )}
       >
         <div className="flex justify-between items-center h-full max-w-[1920px] mx-auto">
@@ -83,10 +79,11 @@ const Header = ({ className = 'custom-class' }: Props) => {
                     onClick={() => setMenuCollapsed(!collapsed)}
                     aria-label={collapsed ? 'Expand menu' : 'Collapse menu'}
                   >
-                    {isRtl ?
-                      <Icon icon="akar-icons:arrow-left" className="w-5 h-5" /> :
+                    {isRtl ? (
+                      <Icon icon="akar-icons:arrow-left" className="w-5 h-5" />
+                    ) : (
                       <Icon icon="akar-icons:arrow-right" className="w-5 h-5" />
-                    }
+                    )}
                   </button>
                 )}
                 {width < Number(breakpoints.xl) && <Logo />}
@@ -129,7 +126,7 @@ const Header = ({ className = 'custom-class' }: Props) => {
                   aria-label="Toggle mobile menu"
                 >
                   <Icon
-                    icon={mobileMenu ? "heroicons-outline:x" : "heroicons-outline:menu-alt-3"}
+                    icon={mobileMenu ? 'heroicons-outline:x' : 'heroicons-outline:menu-alt-3'}
                     className="w-6 h-6"
                   />
                 </button>

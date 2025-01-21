@@ -38,7 +38,7 @@ const MobileMenu = ({ className = 'custom-class' }) => {
               {!isDark && !isSemiDark ? (
                 <img src="/assets/images/logo/logo-c.svg" alt="" className="h-12 w-12" />
               ) : (
-                <img src="/assets/images/logo/logo-c-white.svg" alt="" className="h-12 w-12"/>
+                <img src="/assets/images/logo/logo-c-white.svg" alt="" className="h-12 w-12" />
               )}
             </div>
             <div>
@@ -56,8 +56,9 @@ const MobileMenu = ({ className = 'custom-class' }) => {
       </div>
 
       <div
-        className={`h-[60px]  absolute top-[80px] nav-shadow z-[1] w-full transition-all duration-200 pointer-events-none ${scroll ? ' opacity-100' : ' opacity-0'
-          }`}
+        className={`h-[60px]  absolute top-[80px] nav-shadow z-[1] w-full transition-all duration-200 pointer-events-none ${
+          scroll ? ' opacity-100' : ' opacity-0'
+        }`}
       ></div>
       <SimpleBar className="sidebar-menu px-4 h-[calc(100%-80px)]" scrollableNodeProps={{ ref: scrollableNodeRef }}>
         <Navmenu menus={topNavbar} />

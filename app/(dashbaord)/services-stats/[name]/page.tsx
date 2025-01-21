@@ -22,8 +22,21 @@ interface PageProps extends SubPageProps {
   searchParams: { [key: string]: string | string[] | undefined };
 }
 
-
-const ServiceHeader = ({ testName, producerName, logo256, logoSvg, startDate, endDate }: { testName: string; producerName: string; logo256: string; logoSvg: string; startDate: string; endDate: string }) => {
+const ServiceHeader = ({
+  testName,
+  producerName,
+  logo256,
+  logoSvg,
+  startDate,
+  endDate,
+}: {
+  testName: string;
+  producerName: string;
+  logo256: string;
+  logoSvg: string;
+  startDate: string;
+  endDate: string;
+}) => {
   const formattedStartDate = dayjs(startDate).format('MMMM DD, YYYY');
   const formattedEndDate = dayjs(endDate).format('MMMM DD, YYYY');
 
@@ -31,17 +44,28 @@ const ServiceHeader = ({ testName, producerName, logo256, logoSvg, startDate, en
     <header className="bg-white dark:bg-slate-800 rounded-lg shadow-sm p-4 sm:p-6 lg:p-8 border border-gray-100 dark:border-gray-700/50">
       <div className="flex flex-col sm:flex-row sm:items-center gap-4 mb-4">
         <div className="flex items-center gap-4">
-          <GuildLogo logo256={logo256} logoSVG={logoSvg} producerName={producerName} height={32} width={32} className='h-8 w-8' />
+          <GuildLogo
+            logo256={logo256}
+            logoSVG={logoSvg}
+            producerName={producerName}
+            height={32}
+            width={32}
+            className="h-8 w-8"
+          />
           <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">{producerName}</h1>
         </div>
       </div>
       <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 mt-4 sm:mt-0">
         <Icon icon="mdi:calendar-clock" className="w-4 h-4" />
-        <span>{testName} stats for the selected date range: <span className="text-primary-500 font-semibold">{formattedStartDate}</span> to <span className="text-primary-500 font-semibold">{formattedEndDate}</span></span>
+        <span>
+          {testName} stats for the selected date range:{' '}
+          <span className="text-primary-500 font-semibold">{formattedStartDate}</span> to{' '}
+          <span className="text-primary-500 font-semibold">{formattedEndDate}</span>
+        </span>
       </div>
     </header>
   );
-}
+};
 
 const ErrorDisplay = ({ error, name, network }: { error: Error; name: string; network: string }) => (
   <SimpleCard className="border border-danger-100 dark:border-danger-800 mx-4 sm:mx-0">
@@ -91,7 +115,7 @@ const EmptyState = ({ name, network }: { name: string; network: string }) => (
 );
 
 const StatePage = async ({ params: { name }, searchParams }: PageProps) => {
-  const network = (searchParams.network) as NetworkType || 'mainnet';
+  const network = (searchParams.network as NetworkType) || 'mainnet';
   const producerId = searchParams.producerId;
   const producer = await getProducerById(Number(producerId), network);
 

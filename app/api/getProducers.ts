@@ -10,6 +10,6 @@ const apiClient = getClient({
 const getProducers = async (chain: ChainType): Promise<Array<Producer>> => {
   const response = await apiClient.get<Array<Producer>>(`/producers/${chain}`);
   return response as unknown as Array<Producer>;
-};;
+};
 
 export default getProducers;

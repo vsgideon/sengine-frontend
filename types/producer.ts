@@ -50,8 +50,6 @@ interface DateValue {
   value: number[];
 }
 
-
-
 export type ProducerStats = {
   guild: State[];
   api: State[];

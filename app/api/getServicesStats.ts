@@ -12,7 +12,11 @@ interface ServicesStatsParams {
   chain?: string;
 }
 
-const getServicesStats = async ({ ids, serviceName, chain = "mainnet" }: ServicesStatsParams): Promise<ServicesStatsResponse> => {
+const getServicesStats = async ({
+  ids,
+  serviceName,
+  chain = 'mainnet',
+}: ServicesStatsParams): Promise<ServicesStatsResponse> => {
   const url = `/services-stats?chain=${chain}`;
   const payload = {
     ids,
@@ -21,7 +25,7 @@ const getServicesStats = async ({ ids, serviceName, chain = "mainnet" }: Service
 
   const response = await apiClient.post(url, payload, {
     headers: {
-      "Content-Type": "application/json",
+      'Content-Type': 'application/json',
     },
   });
   return response as unknown as ServicesStatsResponse;

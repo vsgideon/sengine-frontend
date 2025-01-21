@@ -29,25 +29,25 @@ const SERVICE_ICONS = {
   hyperion: <HyperionIcon width={24} height={24} />,
   history: <HistoryIcon width={24} height={24} />,
   atomic: <AtomicIcon width={24} height={24} />,
-  lightApi:  <Icon icon="mynaui:api-solid" width={24} height={24} />,
-  ipfs:  <Icon icon="simple-icons:ipfs" width={24} height={24} />,
+  lightApi: <Icon icon="mynaui:api-solid" width={24} height={24} />,
+  ipfs: <Icon icon="simple-icons:ipfs" width={24} height={24} />,
   pricefeed: <Icon icon="mdi:currency-usd" width={24} height={24} />,
   cpu: <Icon icon="hugeicons:cpu" width={24} height={24} />,
   missedBlocks: <Icon icon="mdi:block-helper" width={24} height={24} />,
 } as const;
 
-
-
 const GuildInfo = ({ guild, ranking }: { guild: Guild; ranking: number }) => (
   <div className="flex flex-col gap-1">
     <h3 className="text-xl font-semibold truncate dark:text-slate-100">{guild.producerName}</h3>
     <div className="flex gap-2 items-center">
-      {ranking && <Badge
-        bgColor="bg-gray-500/90 hover:bg-gray-500 dark:bg-gray-600/90 dark:hover:bg-gray-600"
-        className="transition-colors flex items-center py-0.5 px-1 text-xs"
-      >
-        #{ranking}
-      </Badge>}
+      {ranking && (
+        <Badge
+          bgColor="bg-gray-500/90 hover:bg-gray-500 dark:bg-gray-600/90 dark:hover:bg-gray-600"
+          className="transition-colors flex items-center py-0.5 px-1 text-xs"
+        >
+          #{ranking}
+        </Badge>
+      )}
       {guild.top21 ? (
         <Badge
           bgColor="bg-success-500/90 hover:bg-success-500 dark:bg-success-600/90 dark:hover:bg-success-600"
@@ -98,7 +98,13 @@ const ServiceGrid = ({ guild, isStatistics }: { guild: Guild; chain: NetworkType
     { icon: SERVICE_ICONS.lightApi, name: 'Light-api', availability: guild.lightApi, status: guild.lightApiOk },
     { icon: SERVICE_ICONS.ipfs, name: 'Ipfs', availability: guild.ipfs, status: guild.ipfsOk },
     { icon: SERVICE_ICONS.pricefeed, name: 'Price feed', availability: guild.pricefeed, status: guild.pricefeedOk },
-    { icon: SERVICE_ICONS.cpu, name: 'CPU', value: cpu ? Number(cpu) * 1000 : null, unit: 'ms', availability: !!guild.cpu },
+    {
+      icon: SERVICE_ICONS.cpu,
+      name: 'CPU',
+      value: cpu ? Number(cpu) * 1000 : null,
+      unit: 'ms',
+      availability: !!guild.cpu,
+    },
   ];
   return (
     <div className="grid grid-cols-5 lg:grid-cols-10 w-full gap-3 lg:gap-4">

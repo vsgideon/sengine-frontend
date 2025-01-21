@@ -78,8 +78,9 @@ const Navmenu = ({ menus }) => {
                 </div>
                 <div className="flex-0">
                   <div
-                    className={`menu-arrow transform transition-all duration-300 ${activeSubmenu === i ? ' rotate-90' : ''
-                      }`}
+                    className={`menu-arrow transform transition-all duration-300 ${
+                      activeSubmenu === i ? ' rotate-90' : ''
+                    }`}
                   >
                     <Icon icon="heroicons-outline:chevron-right" />
                   </div>

@@ -16,22 +16,20 @@ const CpuChart = dynamic(() => import('@/components/partials/chart/CpuChart'), {
 const MissingBlocksChart = dynamic(() => import('@/components/partials/chart/MissingBlocksChart'), { ssr: false });
 
 const GuildValidationContent = ({
-                                  initialData,
-                                  initialDateRange,
-                                  testId,
-                                  producerId,
-                                  network,
-                                  producerLogo256,
-                                  producerLogoSVG,
-                                  producerName,
-                                }) => {
-
+  initialData,
+  initialDateRange,
+  testId,
+  producerId,
+  network,
+  producerLogo256,
+  producerLogoSVG,
+  producerName,
+}) => {
   const [_, setLoading] = useState(false);
   const [data, setData] = useState(initialData);
   const [dateRange, setDateRange] = useState(initialDateRange);
   const [endpointStates, setEndpointStates] = useState<PercentageCardProps[]>([]);
   const [dayDiff, setDayDiff] = useState(30);
-
 
   const updateEndpointStates = useCallback(() => {
     if (!data.producerValidationResult) {
@@ -121,7 +119,7 @@ const GuildValidationContent = ({
       const newSearchParams = new URLSearchParams(window.location.search);
       newSearchParams.set('startDate', startDate);
       newSearchParams.set('endDate', endDate);
-      
+
       window.history.pushState({}, '', `${window.location.pathname}?${newSearchParams.toString()}`);
     } catch (error) {
       console.error('Error fetching data:', error);
@@ -136,17 +134,20 @@ const GuildValidationContent = ({
 
   return (
     <div className="space-y-6 md:space-y-8">
-      <header
-        className="flex flex-col sm:flex-row  justify-between  bg-white dark:bg-slate-800 rounded-lg shadow-sm p-6 border border-gray-100 dark:border-gray-700/50">
+      <header className="flex flex-col sm:flex-row  justify-between  bg-white dark:bg-slate-800 rounded-lg shadow-sm p-6 border border-gray-100 dark:border-gray-700/50">
         <div className="flex">
           <div className="flex  gap-4 mb-4">
             <div className="flex items-center gap-4">
-              <GuildLogo logo256={producerLogo256} logoSVG={producerLogoSVG} producerName={producerName} height={32}
-                         width={32} className="h-8 w-8" />
+              <GuildLogo
+                logo256={producerLogo256}
+                logoSVG={producerLogoSVG}
+                producerName={producerName}
+                height={32}
+                width={32}
+                className="h-8 w-8"
+              />
               <div>
-                <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
-                  {producerName}
-                </h1>
+                <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">{producerName}</h1>
               </div>
             </div>
           </div>
@@ -165,11 +166,7 @@ const GuildValidationContent = ({
             <span>Average results over the last {dayDiff} days</span>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-            <DateRangePicker
-              startDate={dateRange.startDate}
-              endDate={dateRange.endDate}
-              onChange={handleDateChange}
-            />
+            <DateRangePicker startDate={dateRange.startDate} endDate={dateRange.endDate} onChange={handleDateChange} />
             <Link href={statisticsUrl} className="sm:w-auto">
               <Button className="w-full sm:w-auto justify-center">
                 <Icon icon="mdi:chart-box" className="w-5 h-5 mr-2" />
@@ -202,9 +199,7 @@ const GuildValidationContent = ({
             <Icon icon="mdi:chart-box-outline" className="w-5 h-5 text-primary-500" />
             <h3 className="text-lg font-semibold">Missing Blocks</h3>
           </div>
-          <div>
-            {data.missingBlocks && <MissingBlocksChart data={buildMissedBlockData(data.missingBlocks.data)} />}
-          </div>
+          <div>{data.missingBlocks && <MissingBlocksChart data={buildMissedBlockData(data.missingBlocks.data)} />}</div>
         </SimpleCard>
       </section>
     </div>

@@ -13,7 +13,12 @@ interface MissingBlocksParams {
   chain: string;
 }
 
-const getMissingBlocks = async ({ ownerName, startDate, endDate, chain = "mainnet" }: MissingBlocksParams): Promise<MissingBlocksResponse> => {
+const getMissingBlocks = async ({
+  ownerName,
+  startDate,
+  endDate,
+  chain = 'mainnet',
+}: MissingBlocksParams): Promise<MissingBlocksResponse> => {
   const url = `/missing-blocks?ownerName=${ownerName}&startDate=${startDate}&endDate=${endDate}&chain=${chain}`;
 
   try {
@@ -21,11 +26,7 @@ const getMissingBlocks = async ({ ownerName, startDate, endDate, chain = "mainne
     return response as unknown as MissingBlocksResponse;
   } catch (error) {
     console.error('Failed to fetch missing blocks:', error);
-    throw new Error(
-      error instanceof Error
-        ? error.message
-        : 'Failed to fetch missing blocks data'
-    );
+    throw new Error(error instanceof Error ? error.message : 'Failed to fetch missing blocks data');
   }
 };
 

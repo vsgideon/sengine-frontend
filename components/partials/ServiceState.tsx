@@ -12,16 +12,7 @@ interface Props {
   availability?: boolean;
 }
 
-const ServiceState = ({
-                        icon,
-                        name,
-                        status,
-                        value,
-                        unit,
-                        className,
-                        isStatistics,
-                        availability,
-                      }: Props) => {
+const ServiceState = ({ icon, name, status, value, unit, className, isStatistics, availability }: Props) => {
   const statusTextClass = availability
     ? status
       ? 'text-success-500'
@@ -30,10 +21,7 @@ const ServiceState = ({
         : 'text-red-500'
     : 'text-gray-400';
 
-  const labelClass = twMerge(
-    'text-center text-xs lg:text-sm',
-    availability ? 'text-gray-600' : 'text-gray-400'
-  );
+  const labelClass = twMerge('text-center text-xs lg:text-sm', availability ? 'text-gray-600' : 'text-gray-400');
 
   return (
     <div className={twMerge('flex flex-col items-center justify-center gap-1', className)}>

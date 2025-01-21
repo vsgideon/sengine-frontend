@@ -12,12 +12,7 @@ interface CodeProps {
   maxHeight?: string;
 }
 
-const Code = ({
-  children,
-  className,
-  hideCopyButton,
-  maxHeight = 'max-h-[400px]'
-}: CodeProps) => {
+const Code = ({ children, className, hideCopyButton, maxHeight = 'max-h-[400px]' }: CodeProps) => {
   const [isCopied, setIsCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -27,17 +22,14 @@ const Code = ({
   };
 
   return (
-    <div className={twMerge(
-      'relative group bg-gray-200 dark:bg-slate-950 rounded-lg',
-      className
-    )}>
-      <div className={twMerge(
-        'overflow-auto scrollbar-thin scrollbar-thumb-gray-400 dark:scrollbar-thumb-gray-700 scrollbar-track-transparent pr-8',
-        maxHeight
-      )}>
-        <code className="block text-xs sm:text-sm p-2 sm:p-3 whitespace-pre-wrap break-all">
-          {children}
-        </code>
+    <div className={twMerge('relative group bg-gray-200 dark:bg-slate-950 rounded-lg', className)}>
+      <div
+        className={twMerge(
+          'overflow-auto scrollbar-thin scrollbar-thumb-gray-400 dark:scrollbar-thumb-gray-700 scrollbar-track-transparent pr-8',
+          maxHeight,
+        )}
+      >
+        <code className="block text-xs sm:text-sm p-2 sm:p-3 whitespace-pre-wrap break-all">{children}</code>
       </div>
 
       {!hideCopyButton && (
@@ -54,7 +46,7 @@ const Code = ({
             'border border-gray-200 dark:border-gray-700',
             'hover:bg-gray-50 dark:hover:bg-slate-700',
             'focus:outline-none focus:ring-2 focus:ring-primary-500 dark:focus:ring-primary-400',
-            children.length > 100 ? 'opacity-0 group-hover:opacity-100' : 'opacity-100'
+            children.length > 100 ? 'opacity-0 group-hover:opacity-100' : 'opacity-100',
           )}
           title={isCopied ? 'Copied!' : 'Copy to clipboard'}
         >

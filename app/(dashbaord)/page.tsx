@@ -4,11 +4,10 @@ import mapToGuilds from '@/utils/mappers/mapToGuilds';
 import GuildList from '@/components/partials/GuildList';
 import { NetworkType } from '@/types/netWorkType';
 
-
 interface PageProps {
   searchParams: {
     network?: string;
-  }
+  };
 }
 
 const HomePage = async ({ searchParams }: PageProps) => {

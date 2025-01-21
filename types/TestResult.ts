@@ -32,7 +32,6 @@ export type AdditionalServiceSections = {
   [sectionName: string]: Section<string>;
 };
 
-
 export type ValidateServiceResponse = {
   guild: Section<'null'>;
   pricefeed: Section<'null'>;

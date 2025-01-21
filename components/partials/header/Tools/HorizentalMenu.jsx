@@ -32,14 +32,14 @@ const HorizentalMenu = () => {
               <Link href={appendNetworkToLink(item.link)}>
                 <div className="flex flex-1 items-center space-x-[6px] rtl:space-x-reverse">
                   <span className="icon-box">
-                    <Icon 
-                      icon={item.icon} 
-                      width={32}     // Increased from 24
-                      height={32}    // Increased from 24
-                      className={twMerge(location === item.link ? 'text-primary-500' : '')} 
+                    <Icon
+                      icon={item.icon}
+                      width={32} // Increased from 24
+                      height={32} // Increased from 24
+                      className={twMerge(location === item.link ? 'text-primary-500' : '')}
                     />
                   </span>
-                  <div className={twMerge('text-box text-xl', location === item.link ? 'text-primary-500' : '')}> 
+                  <div className={twMerge('text-box text-xl', location === item.link ? 'text-primary-500' : '')}>
                     {item.title}
                   </div>
                 </div>
@@ -90,14 +90,16 @@ const HorizentalMenu = () => {
                         <Link href={appendNetworkToLink(ms_item.m_childlink)} key={ms_i}>
                           <div className="flex items-center space-x-2 text-[15px] leading-6 rtl:space-x-reverse">
                             <span
-                              className={`h-[6px] w-[6px] rounded-full border border-slate-600 dark:border-white inline-block flex-none ${location === ms_item.m_childlink ? ' bg-slate-900 dark:bg-white' : ''
-                                }`}
+                              className={`h-[6px] w-[6px] rounded-full border border-slate-600 dark:border-white inline-block flex-none ${
+                                location === ms_item.m_childlink ? ' bg-slate-900 dark:bg-white' : ''
+                              }`}
                             ></span>
                             <span
-                              className={`capitalize ${location === ms_item.m_childlink
-                                ? ' text-slate-900 dark:text-white font-medium'
-                                : 'text-slate-600 dark:text-slate-300'
-                                }`}
+                              className={`capitalize ${
+                                location === ms_item.m_childlink
+                                  ? ' text-slate-900 dark:text-white font-medium'
+                                  : 'text-slate-600 dark:text-slate-300'
+                              }`}
                             >
                               {ms_item.m_childtitle}
                             </span>

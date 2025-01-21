@@ -19,7 +19,9 @@ const validateProducer = async ({
   endDate,
   chain = 'mainnet',
 }: ValidateProducerParams): Promise<ProducerStatus> => {
-  const response = await apiClient.get<ProducerStatus>(`/validate-producer/${id}?start_date=${startDate}&end_date=${endDate}&chain=${chain}`);
+  const response = await apiClient.get<ProducerStatus>(
+    `/validate-producer/${id}?start_date=${startDate}&end_date=${endDate}&chain=${chain}`,
+  );
   return response as unknown as ProducerStatus;
 };
 

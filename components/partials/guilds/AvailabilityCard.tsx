@@ -19,14 +19,13 @@ export const AvailabilityCard: FC<AvailabilityCardProps> = ({
   icon,
   network = 'mainnet',
   isServiceProvided,
-  producerId
+  producerId,
 }) => {
-  const ids = data.ids?.flatMap(item => item.value).join(',') ?? null;
-
+  const ids = data.ids?.flatMap((item) => item.value).join(',') ?? null;
   const availability = calculateAvailability(data[serviceName]);
   const availabilityNum = Number(availability);
 
-  if(!isServiceProvided) return;
+  if (!isServiceProvided) return;
   return (
     <SimpleCard className="p-0 hover:shadow-lg transition-shadow duration-300">
       <SimpleCardHeadline className="mb-0 text-xl font-semibold bg-gray-50 dark:bg-slate-700 p-4 flex items-center gap-3">

@@ -25,7 +25,7 @@ async function HomePage({ searchParams }: HomePageProps) {
       endDate,
       chain: network,
     }),
-    getProducers(network)
+    getProducers(network),
   ]);
 
   const initialGuilds = mapToGuilds(validationResults, producers);

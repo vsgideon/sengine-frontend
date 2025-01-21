@@ -1,16 +1,7 @@
 'use client';
 
 import React from 'react';
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  Cell,
-} from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import { SimpleCard } from '@/components/ui/SimpleCard';
 
 interface MetricChartProps {
@@ -23,7 +14,7 @@ interface MetricChartProps {
 }
 
 const MetricChart: React.FC<MetricChartProps> = ({ data, metricName, onBarClick }) => {
-  const chartData = data.map(item => ({
+  const chartData = data.map((item) => ({
     date: new Date(item.date).toISOString().split('T')[0],
     value: item.percentages[metricName],
   }));
@@ -43,9 +34,7 @@ const MetricChart: React.FC<MetricChartProps> = ({ data, metricName, onBarClick 
     <SimpleCard>
       <div className="flex justify-between items-center mb-4">
         <h3 className="text-base font-semibold text-gray-800">{metricName}</h3>
-        <div className="text-sm text-gray-600">
-          Average: {average.toFixed(1)}%
-        </div>
+        <div className="text-sm text-gray-600">Average: {average.toFixed(1)}%</div>
       </div>
       <div style={{ width: '100%', height: '250px' }}>
         <ResponsiveContainer>
@@ -54,11 +43,7 @@ const MetricChart: React.FC<MetricChartProps> = ({ data, metricName, onBarClick 
             onClick={handleChartClick} // Attach event here
           >
             <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-            <XAxis
-              dataKey="date"
-              textAnchor="end"
-              tick={{ fontSize: 12, fill: '#666' }}
-            />
+            <XAxis dataKey="date" textAnchor="end" tick={{ fontSize: 12, fill: '#666' }} />
             <YAxis
               domain={[0, 100]}
               tick={{ fontSize: 12, fill: '#666' }}

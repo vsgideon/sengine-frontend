@@ -13,12 +13,7 @@ interface Params {
   chain?: string;
 }
 
-const getCpuForProducer = async ({
-  id,
-  startDate,
-  endDate,
-  chain = 'mainnet'
-}: Params): Promise<TimeSeriesData> => {
+const getCpuForProducer = async ({ id, startDate, endDate, chain = 'mainnet' }: Params): Promise<TimeSeriesData> => {
   if (!id || id <= 0) {
     throw new Error('Invalid producer ID');
   }

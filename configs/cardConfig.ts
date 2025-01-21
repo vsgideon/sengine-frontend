@@ -4,7 +4,7 @@ export const CARD_TYPES = {
   HISTORY: 'History',
   HYPERION: 'Hyperion',
   ATOMIC: 'Atomic',
-  lightApi: 'light-api',
+  lightApi: 'light_api',
   ipfs: 'Ipfs',
   PRICEFEED: 'Pricefeed',
 } as const;

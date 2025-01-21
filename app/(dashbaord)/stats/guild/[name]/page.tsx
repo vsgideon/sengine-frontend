@@ -19,16 +19,71 @@ export const metadata = {
 };
 
 const createCardData = (producerStats: any, latestResult: ProducerStatus): CardData[] => [
-  { title: CARD_TYPES.SEED, serviceName: 'p2p', data: producerStats, icon: 'mdi:seed', isServiceProvided: latestResult.p2P, producerId: latestResult.producerId },
-  { title: CARD_TYPES.API, serviceName: 'api', data: producerStats, icon: 'mdi:api', isServiceProvided: latestResult.api, producerId: latestResult.producerId },
-  { title: CARD_TYPES.HISTORY, serviceName: 'history', data: producerStats, icon: 'sengine:history', isServiceProvided: latestResult.history, producerId: latestResult.producerId },
-  { title: CARD_TYPES.HYPERION, serviceName: 'hyperion', data: producerStats, icon: 'sengine:hyperion', isServiceProvided: latestResult.hyperion, producerId: latestResult.producerId },
-  { title: CARD_TYPES.ATOMIC, serviceName: 'atomicassets', data: producerStats, icon: 'sengine:atomic', isServiceProvided: latestResult.atomicassets, producerId: latestResult.producerId },
-  { title: CARD_TYPES.lightApi, serviceName: 'light-api', data: producerStats, icon: 'mynaui:api-solid', isServiceProvided: latestResult.lightApi, producerId: latestResult.producerId },
-  { title: CARD_TYPES.ipfs, serviceName: 'ipfs', data: producerStats, icon: 'simple-icons:ipfs', isServiceProvided: latestResult.ipfs, producerId: latestResult.producerId },
-  { title: CARD_TYPES.PRICEFEED, serviceName: 'pricefeed', data: producerStats, icon: 'mdi:currency-usd', isServiceProvided: latestResult.pricefeed, producerId: latestResult.producerId },
+  {
+    title: CARD_TYPES.SEED,
+    serviceName: 'p2p',
+    data: producerStats,
+    icon: 'mdi:seed',
+    isServiceProvided: latestResult.p2P,
+    producerId: latestResult.producerId,
+  },
+  {
+    title: CARD_TYPES.API,
+    serviceName: 'api',
+    data: producerStats,
+    icon: 'mdi:api',
+    isServiceProvided: latestResult.api,
+    producerId: latestResult.producerId,
+  },
+  {
+    title: CARD_TYPES.HISTORY,
+    serviceName: 'history',
+    data: producerStats,
+    icon: 'sengine:history',
+    isServiceProvided: latestResult.history,
+    producerId: latestResult.producerId,
+  },
+  {
+    title: CARD_TYPES.HYPERION,
+    serviceName: 'hyperion',
+    data: producerStats,
+    icon: 'sengine:hyperion',
+    isServiceProvided: latestResult.hyperion,
+    producerId: latestResult.producerId,
+  },
+  {
+    title: CARD_TYPES.ATOMIC,
+    serviceName: 'atomicassets',
+    data: producerStats,
+    icon: 'sengine:atomic',
+    isServiceProvided: latestResult.atomicassets,
+    producerId: latestResult.producerId,
+  },
+  {
+    title: CARD_TYPES.lightApi,
+    serviceName: 'light_api',
+    data: producerStats,
+    icon: 'mynaui:api-solid',
+    isServiceProvided: latestResult.lightApi,
+    producerId: latestResult.producerId,
+  },
+  {
+    title: CARD_TYPES.ipfs,
+    serviceName: 'ipfs',
+    data: producerStats,
+    icon: 'simple-icons:ipfs',
+    isServiceProvided: latestResult.ipfs,
+    producerId: latestResult.producerId,
+  },
+  {
+    title: CARD_TYPES.PRICEFEED,
+    serviceName: 'pricefeed',
+    data: producerStats,
+    icon: 'mdi:currency-usd',
+    isServiceProvided: latestResult.pricefeed,
+    producerId: latestResult.producerId,
+  },
 ];
-
 
 interface ProducerStatsParams {
   id: number;
@@ -56,7 +111,6 @@ const ErrorDisplay = ({ message }: { message: string }) => (
   </div>
 );
 
-
 const StatePage = async ({ searchParams }: PageProps) => {
   const producerId = Array.isArray(searchParams.id) ? searchParams.id[0] : searchParams.id;
 
@@ -64,7 +118,6 @@ const StatePage = async ({ searchParams }: PageProps) => {
   const endDateParam = Array.isArray(searchParams.endDate) ? searchParams.endDate[0] : searchParams.endDate;
   const startDate = startDateParam ? dayjs(startDateParam).toISOString() : DATE_LAST_30_DAYS.toDate().toISOString();
   const endDate = endDateParam ? dayjs(endDateParam).toISOString() : CURRENT_DATE.toDate().toISOString();
-
 
   if (!producerId) {
     return <ErrorDisplay message="No producer ID provided" />;
@@ -77,7 +130,7 @@ const StatePage = async ({ searchParams }: PageProps) => {
     const producer = producers.find((p) => p.id === Number(producerId));
 
     const latestResults = await getLatestResult(network);
-    const latestResult = latestResults.find(result => result.producerName === producer.name);
+    const latestResult = latestResults.find((result) => result.producerName === producer.name);
     if (!producer) {
       return <ErrorDisplay message="Producer not found" />;
     }
@@ -90,14 +143,18 @@ const StatePage = async ({ searchParams }: PageProps) => {
     };
     const producerStatsResult = await getProducerStats(statsParams);
     const cardData = createCardData(producerStatsResult, latestResult);
-
     return (
       <div className="space-y-6">
         <ProducerHeader producer={producer} startDate={statsParams.startDate} endDate={statsParams.endDate} />
         <Suspense fallback={<LoadingSkeleton />}>
           <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {cardData.map((card) => (
-              <AvailabilityCard key={card.title} {...card} network={network} isServiceProvided={card.isServiceProvided} />
+              <AvailabilityCard
+                key={card.title}
+                {...card}
+                network={network}
+                isServiceProvided={card.isServiceProvided}
+              />
             ))}
           </section>
         </Suspense>

@@ -48,24 +48,19 @@ const formatCurlCommand = (curlCmd: string, payloadData?: string): string => {
 
   const [_, method, url] = urlMatch;
 
-  return [
-    `curl -X ${method} "${url}"`,
-    '--header "Content-Type: application/json"',
-    `--data '${payloadData}'`
-  ].join(' \\\n');
+  return [`curl -X ${method} "${url}"`, '--header "Content-Type: application/json"', `--data '${payloadData}'`].join(
+    ' \\\n',
+  );
 };
 
 const StyledBadge: React.FC<BadgeProps> = ({ label, bgColor, className = '' }) => (
-  <Badge
-    bgColor={bgColor}
-    className={`px-2 py-1 rounded-md text-xs font-medium shadow-sm ${className}`}
-  >
+  <Badge bgColor={bgColor} className={`px-2 py-1 rounded-md text-xs font-medium shadow-sm ${className}`}>
     {label}
   </Badge>
 );
 
 const SectionWrapper: React.FC<SectionWrapperProps> = ({ title, children, className }) => (
-  <div className={twMerge("rounded-xl transition-all duration-300 bg-gray-50/50 dark:bg-slate-800/50", className)}>
+  <div className={twMerge('rounded-xl transition-all duration-300 bg-gray-50/50 dark:bg-slate-800/50', className)}>
     <div className="mb-2 text-sm font-medium text-gray-700 dark:text-gray-200">{title}</div>
     <div className="flex flex-col gap-3">{children}</div>
   </div>
@@ -135,7 +130,7 @@ const ResponseSection: React.FC<ResponseSectionProps> = ({
   errorMessage,
   nodeType,
   curl_command,
-  is_successful
+  is_successful,
 }) => {
   const statusBgColor = is_successful
     ? 'bg-success-100 dark:bg-success-900/50 text-success-700 dark:text-success-300 ring-1 ring-success-200 dark:ring-success-800'
@@ -151,15 +146,17 @@ const ResponseSection: React.FC<ResponseSectionProps> = ({
       className="p-4 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
     >
       <div className="flex flex-col gap-2 sm:gap-3">
-        {nodeType === "Seed" || nodeType === "Pricefeed" ? (
+        {nodeType === 'Seed' || nodeType === 'Pricefeed' ? (
           <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
             <div className="sm:w-20 pl-2">
               <Icon
-                icon={is_successful ? "mdi:check-circle" : "mdi:alert-circle"}
+                icon={is_successful ? 'mdi:check-circle' : 'mdi:alert-circle'}
                 className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${is_successful ? 'text-success-500' : 'text-danger-500'}`}
               />
             </div>
-            <div className={twMerge("text-sm", is_successful ? 'text-success-500' : 'text-danger-500')}>{is_successful ? curl_command : errorMessage}</div>
+            <div className={twMerge('text-sm', is_successful ? 'text-success-500' : 'text-danger-500')}>
+              {is_successful ? curl_command : errorMessage}
+            </div>
           </div>
         ) : (
           <InfoRow
@@ -173,10 +170,12 @@ const ResponseSection: React.FC<ResponseSectionProps> = ({
             content={
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <Icon
-                  icon={is_successful ? "mdi:check-circle" : "mdi:alert-circle"}
+                  icon={is_successful ? 'mdi:check-circle' : 'mdi:alert-circle'}
                   className={`w - 3.5 h - 3.5 sm:w-4 sm:h-4 ${is_successful ? 'text-success-500' : 'text-danger-500'}`}
                 />
-                <span className={`text-sm sm:text-base font-medium ${is_successful ? 'text-success-600 dark:text-success-400' : 'text-danger-600 dark:text-danger-400'}`}>
+                <span
+                  className={`text-sm sm:text-base font-medium ${is_successful ? 'text-success-600 dark:text-success-400' : 'text-danger-600 dark:text-danger-400'}`}
+                >
                   {httpStatusTitle}
                 </span>
               </div>
@@ -184,19 +183,13 @@ const ResponseSection: React.FC<ResponseSectionProps> = ({
           />
         )}
 
-        {!is_successful && errorMessage && nodeType !== "Seed" && nodeType !== "Pricefeed" && (
+        {!is_successful && errorMessage && nodeType !== 'Seed' && nodeType !== 'Pricefeed' && (
           <div className="animate-fadeIn">
             <InfoRow
               badge={
-                <div className="flex items-center gap-1 text-xs sm:text-sm font-medium text-danger-600 pl-2">
-                  Error
-                </div>
+                <div className="flex items-center gap-1 text-xs sm:text-sm font-medium text-danger-600 pl-2">Error</div>
               }
-              content={
-                <div className="text-xs sm:text-sm text-danger-600">
-                  {errorMessage}
-                </div>
-              }
+              content={<div className="text-xs sm:text-sm text-danger-600">{errorMessage}</div>}
             />
           </div>
         )}
@@ -225,7 +218,10 @@ const ResponseSection: React.FC<ResponseSectionProps> = ({
 
 const formatRequestType = (type: string) => type.charAt(0).toUpperCase() + type.slice(1).toLowerCase();
 
-const GuildValidationItem: React.FC<{ validation: ValidationResultType, nodeType: string }> = ({ validation, nodeType }) => {
+const GuildValidationItem: React.FC<{ validation: ValidationResultType; nodeType: string }> = ({
+  validation,
+  nodeType,
+}) => {
   const {
     is_successful,
     test_type,
@@ -242,19 +238,11 @@ const GuildValidationItem: React.FC<{ validation: ValidationResultType, nodeType
       <div className="shrink-0">
         {is_successful ? (
           <div className="transform hover:scale-110 transition-transform">
-            <Icon
-              icon="heroicons:check-circle-16-solid"
-              width={28}
-              className="text-success-500"
-            />
+            <Icon icon="heroicons:check-circle-16-solid" width={28} className="text-success-500" />
           </div>
         ) : (
           <div className="transform hover:scale-110 transition-transform">
-            <Icon
-              icon="mdi:cross-circle"
-              width={28}
-              className="text-danger-500"
-            />
+            <Icon icon="mdi:cross-circle" width={28} className="text-danger-500" />
           </div>
         )}
       </div>
@@ -262,11 +250,7 @@ const GuildValidationItem: React.FC<{ validation: ValidationResultType, nodeType
         <div className="flex flex-col gap-2 sm:gap-3 flex-1">
           <div className="text-base sm:text-lg font-semibold">{test_type}</div>
           <div className="flex flex-col gap-3 sm:gap-4">
-            <RequestSection
-              requestType={request_type}
-              url={url_called}
-              payload={payload}
-            />
+            <RequestSection requestType={request_type} url={url_called} payload={payload} />
             <ResponseSection
               status_code={status_code}
               httpStatusTitle={getHttpStatusTitle(status_code)}
@@ -280,10 +264,7 @@ const GuildValidationItem: React.FC<{ validation: ValidationResultType, nodeType
         </div>
         {curl_command && (
           <div className="sm:mt-2 sm:ml-auto">
-            <CopyButton
-              text={formatCurlCommand(curl_command, payload)}
-              className="scale-90 sm:scale-100"
-            />
+            <CopyButton text={formatCurlCommand(curl_command, payload)} className="scale-90 sm:scale-100" />
           </div>
         )}
       </div>

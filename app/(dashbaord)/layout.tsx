@@ -59,10 +59,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <Header className={width > Number(breakpoints.xl) ? switchHeaderClass() : ''} />
       {menuType === 'vertical' && width > Number(breakpoints.xl) && !menuHidden && <Sidebar />}
       <MobileMenu
-        className={`${width < Number(breakpoints.xl) && mobileMenu
+        className={`${
+          width < Number(breakpoints.xl) && mobileMenu
             ? 'left-0 visible opacity-100  z-[9999]'
             : 'left-[-300px] invisible opacity-0  z-[-999] '
-          }`}
+        }`}
       />
       {/* mobile menu overlay*/}
       {width < Number(breakpoints.xl) && mobileMenu && (

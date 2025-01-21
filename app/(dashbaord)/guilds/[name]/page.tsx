@@ -13,18 +13,17 @@ import getLatestResult from '@/app/api/getLatestResult';
 
 type NetworkType = 'mainnet' | 'testnet';
 
-const getDateString = (date: string | string[]) => Array.isArray(date) ? date[0] : date;
+const getDateString = (date: string | string[]) => (Array.isArray(date) ? date[0] : date);
 
 async function ValidationPage({ params: { name }, searchParams }: SubPageProps) {
   const testId = searchParams.id;
   const producerId = searchParams.producer_id;
   const network = (searchParams.network === 'testnet' ? 'testnet' : 'mainnet') as NetworkType;
   const latestResults = await getLatestResult(network);
-  const latestResult = latestResults.find(result => result.id === Number(testId));
- 
+  const latestResult = latestResults.find((result) => result.id === Number(testId));
+
   const startDate = getDateString(searchParams.startDate) || DATE_LAST_30_DAYS.toDate().toISOString();
   const endDate = getDateString(searchParams.endDate) || CURRENT_DATE.toDate().toISOString();
-
 
   const producer = await getProducerByName(name, network);
   const serviceValidationResponse = await validateService(Number(testId)).catch(() => null);
@@ -51,7 +50,6 @@ async function ValidationPage({ params: { name }, searchParams }: SubPageProps) 
   return (
     <Suspense fallback={<LoadingSkeleton />}>
       <div className="flex flex-col gap-6 md:gap-8 max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8">
-
         {serviceValidationResponse && (
           <GuildValidationContent
             initialData={{
@@ -61,7 +59,7 @@ async function ValidationPage({ params: { name }, searchParams }: SubPageProps) 
               producerValidationResult,
               cpuData,
             }}
-            initialDateRange={{startDate,endDate}}
+            initialDateRange={{ startDate, endDate }}
             testId={testId}
             producerId={producerId}
             producerName={producer.name}
@@ -76,7 +74,6 @@ async function ValidationPage({ params: { name }, searchParams }: SubPageProps) 
       </div>
     </Suspense>
   );
-
 }
 
 const LoadingSkeleton = () => (
@@ -126,6 +123,5 @@ const LoadingSkeleton = () => (
     </div>
   </div>
 );
-
 
 export default ValidationPage;

@@ -19,20 +19,11 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
     const [day, month, year] = date.split('/').map(Number);
     const [hours, minutes] = time.split(':').map(Number);
 
-    if (
-      isNaN(day) || isNaN(month) || isNaN(year) ||
-      isNaN(hours) || isNaN(minutes)
-    ) {
+    if (isNaN(day) || isNaN(month) || isNaN(year) || isNaN(hours) || isNaN(minutes)) {
       return 'Invalid Date';
     }
 
-    const formattedDate = new Date(
-      2000 + year,
-      month - 1,
-      day,
-      hours,
-      minutes
-    );
+    const formattedDate = new Date(2000 + year, month - 1, day, hours, minutes);
 
     return formattedDate.toLocaleString(undefined, {
       dateStyle: 'medium',
@@ -48,10 +39,7 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
       <div className="space-y-1.5 sm:space-y-2">
         {payload.map((item) => (
           <div className="flex items-center gap-2 sm:gap-3" key={item.dataKey}>
-            <span
-              className="h-2 w-2 sm:h-3 sm:w-3 rounded-full"
-              style={{ backgroundColor: item.fill }}
-            />
+            <span className="h-2 w-2 sm:h-3 sm:w-3 rounded-full" style={{ backgroundColor: item.fill }} />
             <span className="text-xs sm:text-sm text-gray-700 dark:text-gray-300">
               {item.name}: <span className="font-semibold">{item.value}</span>
             </span>
@@ -62,8 +50,6 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
   );
 };
 
-
-
 const CustomLegend = ({ payload }: { payload?: any[] }) => {
   if (!payload) return null;
 
@@ -71,13 +57,8 @@ const CustomLegend = ({ payload }: { payload?: any[] }) => {
     <div className="flex flex-wrap justify-center items-center gap-3 sm:gap-6 pt-2 sm:pt-4">
       {payload.map((entry) => (
         <div key={entry.value} className="flex items-center gap-2">
-          <span
-            className="h-2 w-2 sm:h-3 sm:w-3 rounded-full"
-            style={{ backgroundColor: entry.color }}
-          />
-          <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">
-            {entry.value}
-          </span>
+          <span className="h-2 w-2 sm:h-3 sm:w-3 rounded-full" style={{ backgroundColor: entry.color }} />
+          <span className="text-xs sm:text-sm text-gray-600 dark:text-gray-400">{entry.value}</span>
         </div>
       ))}
     </div>
@@ -85,7 +66,6 @@ const CustomLegend = ({ payload }: { payload?: any[] }) => {
 };
 
 const MissingBlocksChart = ({ data }: { data: Array<Record<string, any>> }) => {
-
   const [isDark] = useDarkMode();
   const [hoveredBar, setHoveredBar] = useState<number | null>(null);
 
@@ -125,7 +105,7 @@ const MissingBlocksChart = ({ data }: { data: Array<Record<string, any>> }) => {
                 top: 20,
                 right: 10,
                 left: 0,
-                bottom: 5
+                bottom: 5,
               }}
               onMouseMove={(state) => {
                 if (state.activeTooltipIndex !== undefined) {
@@ -134,16 +114,12 @@ const MissingBlocksChart = ({ data }: { data: Array<Record<string, any>> }) => {
               }}
               onMouseLeave={() => setHoveredBar(null)}
             >
-              <CartesianGrid
-                strokeDasharray="3 3"
-                stroke={chartColors.grid}
-                vertical={false}
-              />
+              <CartesianGrid strokeDasharray="3 3" stroke={chartColors.grid} vertical={false} />
               <XAxis
                 dataKey="date"
                 tick={{
                   fill: chartColors.text,
-                  fontSize: window?.innerWidth < 640 ? 10 : 12
+                  fontSize: window?.innerWidth < 640 ? 10 : 12,
                 }}
                 tickLine={{ stroke: chartColors.text }}
                 stroke={chartColors.grid}
@@ -152,7 +128,7 @@ const MissingBlocksChart = ({ data }: { data: Array<Record<string, any>> }) => {
               <YAxis
                 tick={{
                   fill: chartColors.text,
-                  fontSize: window?.innerWidth < 640 ? 10 : 12
+                  fontSize: window?.innerWidth < 640 ? 10 : 12,
                 }}
                 tickLine={{ stroke: chartColors.text }}
                 stroke={chartColors.grid}

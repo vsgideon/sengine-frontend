@@ -34,9 +34,7 @@ class ApiClient {
     };
 
     if (data) {
-      const transformedData = this.settings.decamelizeRequestData
-        ? decamelizeKeys(data)
-        : data;
+      const transformedData = this.settings.decamelizeRequestData ? decamelizeKeys(data) : data;
 
       return {
         ...fetchOptions,
@@ -63,9 +61,7 @@ class ApiClient {
       throw new Error(errorMessage);
     }
 
-    const transformedData = this.settings.camelizeResponseData
-      ? camelcaseKeys(data, { deep: true })
-      : data;
+    const transformedData = this.settings.camelizeResponseData ? camelcaseKeys(data, { deep: true }) : data;
 
     return this.settings.extractResponseData
       ? transformedData

@@ -18,20 +18,29 @@ interface IconsProps {
 }
 
 const Icons: FC<IconsProps> = ({ icon, className, width, rotate, hFlip, vFlip, onClick }) => {
-  if (icon === "sengine:hyperion") {
+  if (icon === 'sengine:hyperion') {
     return <HyperionIcon width={width} height={width} className={className} onClick={onClick} />;
   }
 
-  if (icon === "sengine:history") {
+  if (icon === 'sengine:history') {
     return <HistoryIcon width={width} height={width} className={className} onClick={onClick} />;
   }
 
-  if (icon === "sengine:atomic") {
+  if (icon === 'sengine:atomic') {
     return <AtomicIcon width={width} height={width} className={className} onClick={onClick} />;
   }
 
-
-  return <Icon width={width} rotate={rotate} hFlip={hFlip} icon={icon} className={className} vFlip={vFlip} onClick={onClick} />;
+  return (
+    <Icon
+      width={width}
+      rotate={rotate}
+      hFlip={hFlip}
+      icon={icon}
+      className={className}
+      vFlip={vFlip}
+      onClick={onClick}
+    />
+  );
 };
 
 export default Icons;
