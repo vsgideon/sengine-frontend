@@ -13,6 +13,7 @@ import HyperionIcon from '../icons/HyperionIcon';
 import HistoryIcon from '../icons/HistoryIcon';
 import AtomicIcon from '../icons/AtomicIcon';
 import GuildLogo from '../GuildLogo';
+import { CURRENT_DATE, DATE_LAST_30_DAYS } from '@/constant/dates';
 
 interface GuildRowProps {
   guild: Guild;
@@ -22,6 +23,7 @@ interface GuildRowProps {
   startDate?: string;
   endDate?: string;
 }
+
 const SERVICE_ICONS = {
   guild: <Icon icon="mdi:shield-check" width={24} height={24} />,
   seed: <Icon icon="material-symbols:p2p" width={24} height={24} />,
@@ -36,7 +38,7 @@ const SERVICE_ICONS = {
   missedBlocks: <Icon icon="mdi:block-helper" width={24} height={24} />,
 } as const;
 
-const GuildInfo = ({ guild, ranking }: { guild: Guild; ranking: number }) => (
+const GuildInfo = ({ guild, ranking }: { guild: Guild; ranking?: number }) => (
   <div className="flex flex-col gap-1">
     <h3 className="text-xl font-semibold truncate dark:text-slate-100">{guild.producerName}</h3>
     <div className="flex gap-2 items-center">
@@ -106,6 +108,7 @@ const ServiceGrid = ({ guild, isStatistics }: { guild: Guild; chain: NetworkType
       availability: !!guild.cpu,
     },
   ];
+
   return (
     <div className="grid grid-cols-5 lg:grid-cols-10 w-full gap-3 lg:gap-4">
       {services.map((service) => (
@@ -125,7 +128,14 @@ const ServiceGrid = ({ guild, isStatistics }: { guild: Guild; chain: NetworkType
   );
 };
 
-const GuildRow = ({ guild, isStatistics, network, ranking, startDate, endDate }: GuildRowProps) => {
+const GuildRow = ({
+  guild,
+  isStatistics,
+  network,
+  ranking,
+  startDate = DATE_LAST_30_DAYS.toDate().toISOString(),
+  endDate = CURRENT_DATE.toDate().toISOString(),
+}: GuildRowProps) => {
   const href = isStatistics
     ? `/stats/guild/${guild.producerName}?id=${guild.producerId}&startDate=${startDate}&endDate=${endDate}&network=${network}`
     : `/guilds/${guild.producerName}?id=${guild.id}&producer_id=${guild.producerId}&startDate=${startDate}&endDate=${endDate}&network=${network}`;
