@@ -68,6 +68,8 @@ const ValidationResult = ({ validationResult, latestResult }: Props) => {
     'history-v1': historyResult,
     'hyperion-v2': hyperionResult,
     'atomic-assets-api': atomicResult,
+    ipfs: ipfsResult,
+    'light-api': lightApiResult,
   } = validationResult;
 
   const sections = [
@@ -123,6 +125,24 @@ const ValidationResult = ({ validationResult, latestResult }: Props) => {
       icon: 'sengine:atomic',
       isOpen: latestResult && !latestResult.atomicassetsOk,
       available: latestResult && latestResult.atomicassets,
+    },
+    {
+      id: 'lightApi',
+      title: 'Light-Api',
+      results: lightApiResult,
+      nodeType: 'lightApi',
+      icon: 'mynaui:api-solid',
+      isOpen: latestResult && !latestResult.lightApiOk,
+      available: latestResult && latestResult.lightApi,
+    },
+    {
+      id: 'ipfs',
+      title: 'Ipfs',
+      results: ipfsResult,
+      nodeType: 'ipfs',
+      icon: 'simple-icons:ipfs',
+      isOpen: latestResult && !latestResult.ipfsOk,
+      available: latestResult && latestResult.ipfs,
     },
     {
       id: 'pricefeed',
