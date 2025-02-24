@@ -10,6 +10,8 @@ import { SimpleCard } from '@/components/ui/SimpleCard';
 import GuildValidationContent from './GuildValidationContent';
 import ValidationResult from '@/components/partials/guilds/ValidationResult';
 import getLatestResult from '@/app/api/getLatestResult';
+import getProducers from '@/app/api/getProducers';
+import mapToGuilds from '@/utils/mappers/mapToGuilds';
 
 type NetworkType = 'mainnet' | 'testnet';
 
@@ -24,9 +26,11 @@ async function ValidationPage({ params: { name }, searchParams }: SubPageProps) 
 
   const startDate = getDateString(searchParams.startDate) || DATE_LAST_30_DAYS.toDate().toISOString();
   const endDate = getDateString(searchParams.endDate) || CURRENT_DATE.toDate().toISOString();
-
   const producer = await getProducerByName(name, network);
   const serviceValidationResponse = await validateService(Number(testId)).catch(() => null);
+  const producers = await getProducers(network);
+  const validationResults = await getLatestResult(network);
+  const guilds = mapToGuilds(validationResults, producers);
   const missingBlocks = await getMissingBlocks({
     ownerName: producer.name,
     startDate,
@@ -65,6 +69,7 @@ async function ValidationPage({ params: { name }, searchParams }: SubPageProps) 
             producerName={producer.name}
             producerLogo256={producer.logo256}
             producerLogoSVG={producer.logoSvg}
+            guilds={guilds}
             network={network}
           />
         )}

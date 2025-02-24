@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { SimpleCard } from '@/components/ui/SimpleCard';
 import Icon from '@/components/icons/Icon';
 import { buildMissedBlockData } from '@/utils/helpers';
@@ -11,6 +11,8 @@ import DateRangePicker from '@/components/ui/DateRangePicker';
 import { fetchValidationData } from '@/app/api/validation';
 import PercentageCard, { PercentageCardProps } from '@/components/partials/PercentageCard';
 import GuildLogo from '@/components/GuildLogo';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Guild } from '@/types/guild';
 
 const CpuChart = dynamic(() => import('@/components/partials/chart/CpuChart'), { ssr: false });
 const MissingBlocksChart = dynamic(() => import('@/components/partials/chart/MissingBlocksChart'), { ssr: false });
@@ -24,12 +26,24 @@ const GuildValidationContent = ({
   producerLogo256,
   producerLogoSVG,
   producerName,
+  guilds,
 }) => {
   const [_, setLoading] = useState(false);
   const [data, setData] = useState(initialData);
   const [dateRange, setDateRange] = useState(initialDateRange);
   const [endpointStates, setEndpointStates] = useState<PercentageCardProps[]>([]);
   const [dayDiff, setDayDiff] = useState(30);
+  const [selectedProducer, setSelectedProducer] = useState(guilds.find((g: Guild) => g.producerName === producerName));
+  guilds.sort((a: Guild, b: Guild) => a.producerName.localeCompare(b.producerName));
+
+  const handleProducerChange = (producerName: string) => {
+    const selectedProducer = guilds.find((g: Guild) => g.producerName === producerName);
+
+    if (selectedProducer) {
+      setSelectedProducer(selectedProducer);
+      window.location.href = `/guilds/${selectedProducer.producerName}?id=${selectedProducer.id}&producer_id=${selectedProducer.producerId}&startDate=${dateRange.startDate}&endDate=${dateRange.endDate}&network=${network}`;
+    }
+  };
 
   const updateEndpointStates = useCallback(() => {
     if (!data.producerValidationResult) {
@@ -131,6 +145,8 @@ const GuildValidationContent = ({
   const statisticsUrl = useMemo(() => {
     return `/stats/guild/${initialData.producer?.name}?id=${producerId}&startDate=${dateRange.startDate}&endDate=${dateRange.endDate}&network=${network}`;
   }, [initialData.producer?.name, dateRange, producerId, network]);
+  // eslint-disable-next-line no-console
+  console.log('selectedProducer :', selectedProducer);
 
   return (
     <div className="space-y-6 md:space-y-8">
@@ -147,7 +163,24 @@ const GuildValidationContent = ({
                 className="h-8 w-8"
               />
               <div>
-                <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">{producerName}</h1>
+                <Select value={selectedProducer.producerName} onValueChange={handleProducerChange}>
+                  <SelectTrigger className="border-none shadow-none focus:ring-slate-500 text-xl sm:text-2xl font-bold text-gray-900 dark:text-white">
+                    <div className="flex items-center gap-3">
+                      <SelectValue placeholder="Select producer" />
+                    </div>
+                  </SelectTrigger>
+                  <SelectContent className="z-[9999] border-none bg-white">
+                    {guilds.map((guild: Guild) => (
+                      <SelectItem
+                        value={guild.producerName}
+                        key={guild.id}
+                        className=" focus:bg-primary-500 focus:text-white text-lg"
+                      >
+                        {guild.producerName}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
             </div>
           </div>

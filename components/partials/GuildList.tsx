@@ -19,9 +19,9 @@ const GuildList = ({ guilds, network }: { guilds: Guild[]; network: NetworkType 
         </div>
         <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
           Guilds are checked every 20 minutes. This list shows the results of the last check. For a guild to be marked
-          as &#34;working,&#34; only one endpoint in the same category should pass. We include rate limiting, but if you are
-          getting 429 errors, whitelist the IP 77.68.122.201. If a service is greyed out, it means that the guild is not
-          running it on the particular chain, unless it is a requirement like pricefeed.
+          as &#34;working,&#34; only one endpoint in the same category should pass. We include rate limiting, but if you
+          are getting 429 errors, whitelist the IP 77.68.122.201. If a service is greyed out, it means that the guild is
+          not running it on the particular chain, unless it is a requirement like pricefeed.
         </p>
       </header>
       <div className="flex flex-col gap-2">
