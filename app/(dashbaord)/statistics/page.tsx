@@ -14,6 +14,9 @@ interface HomePageProps {
   };
 }
 
+export const revalidate = 3600
+
+
 async function HomePage({ searchParams }: HomePageProps) {
   const startDate = DATE_LAST_30_DAYS.toDate().toISOString();
   const endDate = CURRENT_DATE.toDate().toISOString();
