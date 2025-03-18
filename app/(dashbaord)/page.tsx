@@ -10,6 +10,8 @@ interface PageProps {
   };
 }
 
+export const revalidate = 3600
+
 const HomePage = async ({ searchParams }: PageProps) => {
   const network = (searchParams.network === 'testnet' ? 'testnet' : 'mainnet') as NetworkType;
 
