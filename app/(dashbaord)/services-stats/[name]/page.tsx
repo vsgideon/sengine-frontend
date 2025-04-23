@@ -1,3 +1,5 @@
+export const revalidate = 60;
+
 import getServicesStats from '@/app/api/getServicesStats';
 import { SubPageProps } from '@/types/subPageProps';
 import { SimpleCard } from '@/components/ui/SimpleCard';

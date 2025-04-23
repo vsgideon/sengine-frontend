@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import GuildRow from '@/components/partials/GuildRow';
 import { Guild } from '@/types/guild';
 import validateProducers from '@/app/api/validateProducers';

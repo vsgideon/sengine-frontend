@@ -1,3 +1,5 @@
+export const revalidate = 60;
+
 import validateService from '@/app/api/validateService';
 import { SubPageProps } from '@/types/subPageProps';
 import getProducerByName from '@/app/api/getProducerByName';

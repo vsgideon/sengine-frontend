@@ -1,3 +1,5 @@
+export const revalidate = 60;
+
 import getLatestResult from '@/app/api/getLatestResult';
 import getProducers from '@/app/api/getProducers';
 import mapToGuilds from '@/utils/mappers/mapToGuilds';
@@ -10,7 +12,7 @@ interface PageProps {
   };
 }
 
-export const revalidate = 3600
+export const dynamic = 'force-dynamic';
 
 const HomePage = async ({ searchParams }: PageProps) => {
   const network = (searchParams.network === 'testnet' ? 'testnet' : 'mainnet') as NetworkType;

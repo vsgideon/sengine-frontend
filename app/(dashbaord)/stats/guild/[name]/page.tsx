@@ -1,3 +1,5 @@
+export const revalidate = 60;
+
 import { Suspense } from 'react';
 import ReloadButton from '@/components/ui/ReloadButton';
 import getProducerStats from '@/app/api/getProducerStats';

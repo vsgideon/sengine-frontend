@@ -1,3 +1,5 @@
+export const revalidate = 60;
+
 import { Suspense } from 'react';
 import { CURRENT_DATE, DATE_LAST_30_DAYS } from '@/constant/dates';
 import { SimpleCard } from '@/components/ui/SimpleCard';
@@ -13,9 +15,6 @@ interface HomePageProps {
     network?: string;
   };
 }
-
-export const revalidate = 3600
-
 
 async function HomePage({ searchParams }: HomePageProps) {
   const startDate = DATE_LAST_30_DAYS.toDate().toISOString();
