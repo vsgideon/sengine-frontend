@@ -6,7 +6,7 @@ import { SimpleCard } from '@/components/ui/SimpleCard';
 import ValidationSection from '../ValidationSection';
 import Icon from '@/components/icons/Icon';
 import { ProducerStatus } from '@/types/producer';
-import { CURRENT_DATE } from '@/constant/dates';
+import { getCurrentDate } from '@/constant/dates';
 import { twMerge } from 'tailwind-merge';
 
 interface Props {
@@ -196,7 +196,7 @@ const ValidationResult = ({ validationResult, latestResult }: Props) => {
                   hour: '2-digit',
                   minute: '2-digit',
                   hour12: false,
-                }).format(CURRENT_DATE.toDate())}
+                }).format(getCurrentDate().toDate())}
               </h1>
             </div>
           </div>

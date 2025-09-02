@@ -5,7 +5,7 @@ import ReloadButton from '@/components/ui/ReloadButton';
 import getProducerStats from '@/app/api/getProducerStats';
 import { AvailabilityCard } from '@/components/partials/guilds/AvailabilityCard';
 import { CARD_TYPES } from '@/configs/cardConfig';
-import { CURRENT_DATE, DATE_LAST_30_DAYS } from '@/constant/dates';
+import { getCurrentDate, getLast30Days } from '@/constant/dates';
 import { CardData } from '@/types/availability';
 import { SubPageProps } from '@/types/subPageProps';
 import getProducers from '@/app/api/getProducers';
@@ -118,8 +118,8 @@ const StatePage = async ({ searchParams }: PageProps) => {
 
   const startDateParam = Array.isArray(searchParams.startDate) ? searchParams.startDate[0] : searchParams.startDate;
   const endDateParam = Array.isArray(searchParams.endDate) ? searchParams.endDate[0] : searchParams.endDate;
-  const startDate = startDateParam ? dayjs(startDateParam).toISOString() : DATE_LAST_30_DAYS.toDate().toISOString();
-  const endDate = endDateParam ? dayjs(endDateParam).toISOString() : CURRENT_DATE.toDate().toISOString();
+  const startDate = startDateParam ? dayjs(startDateParam).toISOString() : getLast30Days().toDate().toISOString();
+  const endDate = endDateParam ? dayjs(endDateParam).toISOString() : getCurrentDate().toDate().toISOString();
 
   if (!producerId) {
     return <ErrorDisplay message="No producer ID provided" />;

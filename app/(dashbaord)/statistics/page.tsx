@@ -1,7 +1,7 @@
 export const revalidate = 60;
 
 import { Suspense } from 'react';
-import { CURRENT_DATE, DATE_LAST_30_DAYS } from '@/constant/dates';
+import { getCurrentDate, getLast30Days } from '@/constant/dates';
 import { SimpleCard } from '@/components/ui/SimpleCard';
 import Skeleton from '@/components/ui/Skeleton';
 import getProducers from '@/app/api/getProducers';
@@ -13,12 +13,14 @@ import { NetworkType } from '@/types/netWorkType';
 interface HomePageProps {
   searchParams: {
     network?: string;
+    startDate?: string;
+    endDate?: string;
   };
 }
 
 async function HomePage({ searchParams }: HomePageProps) {
-  const startDate = DATE_LAST_30_DAYS.toDate().toISOString();
-  const endDate = CURRENT_DATE.toDate().toISOString();
+  const startDate = searchParams.startDate || getLast30Days().toDate().toISOString();
+  const endDate = searchParams.endDate || getCurrentDate().toDate().toISOString();
   const network = (searchParams.network || 'mainnet') as NetworkType;
 
   const [validationResults, producers] = await Promise.all([

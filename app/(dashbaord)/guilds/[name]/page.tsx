@@ -4,7 +4,7 @@ import validateService from '@/app/api/validateService';
 import { SubPageProps } from '@/types/subPageProps';
 import getProducerByName from '@/app/api/getProducerByName';
 import getMissingBlocks from '@/app/api/getMissingBlocks';
-import { CURRENT_DATE, DATE_LAST_30_DAYS } from '@/constant/dates';
+import { getCurrentDate, getLast30Days } from '@/constant/dates';
 import validateProducer from '@/app/api/validateProducer';
 import getCpuForProducer from '@/app/api/getCpuForProducer';
 import { Suspense } from 'react';
@@ -26,8 +26,8 @@ async function ValidationPage({ params: { name }, searchParams }: SubPageProps) 
   const latestResults = await getLatestResult(network);
   const latestResult = latestResults.find((result) => result.id === Number(testId));
 
-  const startDate = getDateString(searchParams.startDate) || DATE_LAST_30_DAYS.toDate().toISOString();
-  const endDate = getDateString(searchParams.endDate) || CURRENT_DATE.toDate().toISOString();
+  const startDate = getDateString(searchParams.startDate) || getLast30Days().toDate().toISOString();
+  const endDate = getDateString(searchParams.endDate) || getCurrentDate().toDate().toISOString();
   const producer = await getProducerByName(name, network);
   const serviceValidationResponse = await validateService(Number(testId)).catch(() => null);
   const producers = await getProducers(network);

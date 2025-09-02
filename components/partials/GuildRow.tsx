@@ -13,7 +13,7 @@ import HyperionIcon from '../icons/HyperionIcon';
 import HistoryIcon from '../icons/HistoryIcon';
 import AtomicIcon from '../icons/AtomicIcon';
 import GuildLogo from '../GuildLogo';
-import { CURRENT_DATE, DATE_LAST_30_DAYS } from '@/constant/dates';
+import { getCurrentDate, getLast30Days } from '@/constant/dates';
 
 interface GuildRowProps {
   guild: Guild;
@@ -133,8 +133,8 @@ const GuildRow = ({
   isStatistics,
   network,
   ranking,
-  startDate = DATE_LAST_30_DAYS.toDate().toISOString(),
-  endDate = CURRENT_DATE.toDate().toISOString(),
+  startDate = getLast30Days().toDate().toISOString(),
+  endDate = getCurrentDate().toDate().toISOString(),
 }: GuildRowProps) => {
   const href = isStatistics
     ? `/stats/guild/${guild.producerName}?id=${guild.producerId}&startDate=${startDate}&endDate=${endDate}&network=${network}`

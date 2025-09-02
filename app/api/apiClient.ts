@@ -72,14 +72,32 @@ class ApiClient {
     const url = new URL(path, this.baseURL);
     try {
       const transformedOptions = await this.transformRequest(options);
-      const response = await fetch(url.toString(), {
+      
+      // Add custom fetch options for development to handle SSL issues
+      const fetchOptions = {
         ...transformedOptions,
         next: { revalidate: 60 },
-      });
+      };
+
+      // In development, we might need to handle SSL certificate issues
+      if (process.env.NODE_ENV === 'development' && url.protocol === 'https:') {
+        // For development, we can try to handle self-signed certificates
+        // This is a workaround for development environments
+        console.warn('Making HTTPS request in development mode - SSL certificate issues may occur');
+      }
+
+      const response = await fetch(url.toString(), fetchOptions);
 
       return this.transformResponse(response);
     } catch (error) {
       console.error(`Request failed for ${url}:`, error);
+      
+      // Provide more helpful error messages for SSL issues
+      if (error instanceof Error && error.message.includes('self-signed certificate')) {
+        console.error('SSL Certificate Error: The API server has a self-signed certificate.');
+        console.error('In development, consider using HTTP or configuring SSL properly.');
+      }
+      
       throw error;
     }
   }
@@ -104,5 +122,8 @@ class ApiClient {
 export const createApiClient = (config?: CustomClientSettingsType) => {
   return new ApiClient(config);
 };
+
+// Alias for backward compatibility
+export const getClient = createApiClient;
 
 export default createApiClient;
