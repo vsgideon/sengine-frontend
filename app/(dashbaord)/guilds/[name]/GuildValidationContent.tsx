@@ -63,7 +63,7 @@ const GuildValidationContent = ({
         value: data.producerValidationResult.p2pOk ?? 0,
         isServiceProvided: data.producerValidationResult.p2P ?? false,
       },
-      { icon: 'mdi:api', name: 'API', value: 100, isServiceProvided: data.producerValidationResult.api ?? false },
+      { icon: 'mdi:api', name: 'API', value: data.producerValidationResult.apiOk, isServiceProvided: data.producerValidationResult.api ?? false },
       {
         icon: 'sengine:hyperion',
         name: 'Hyperion',
