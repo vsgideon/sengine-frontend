@@ -5,7 +5,7 @@ interface ServiceItem {
   name: string;
   availability?: boolean;
   status?: boolean;
-  value?: number | null;
+  value?: number | string | null;
   unit?: string;
 }
 export type { ServiceItem };

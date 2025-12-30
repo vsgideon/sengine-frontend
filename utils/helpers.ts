@@ -10,3 +10,9 @@ export const buildMissedBlockData = (data: Array<Block>): MissedBlocktDataPoint 
     };
   });
 };
+
+export const shortenVersionString = (version: string | null): string | null => {
+  if (!version) return null;
+  const index = version.indexOf('-');
+  return index !== -1 ? version.substring(0, index) : version;
+};

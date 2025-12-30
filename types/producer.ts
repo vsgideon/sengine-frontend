@@ -22,6 +22,7 @@ export type ProducerStatus = {
   ipfs: boolean;
   ipfsOk: boolean;
   cpu: number | null;
+  serverFullVersionString: string | null;
   chain: ChainType;
   timestamp: string;
   producerName: string;

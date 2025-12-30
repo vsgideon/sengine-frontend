@@ -14,6 +14,7 @@ import HistoryIcon from '../icons/HistoryIcon';
 import AtomicIcon from '../icons/AtomicIcon';
 import GuildLogo from '../GuildLogo';
 import { getCurrentDate, getLast30Days } from '@/constant/dates';
+import { shortenVersionString } from '@/utils/helpers';
 
 interface GuildRowProps {
   guild: Guild;
@@ -34,7 +35,7 @@ const SERVICE_ICONS = {
   lightApi: <Icon icon="mynaui:api-solid" width={24} height={24} />,
   ipfs: <Icon icon="simple-icons:ipfs" width={24} height={24} />,
   pricefeed: <Icon icon="mdi:currency-usd" width={24} height={24} />,
-  cpu: <Icon icon="hugeicons:cpu" width={24} height={24} />,
+  cpu: <Icon icon="mdi:tag" width={24} height={24} />,
   missedBlocks: <Icon icon="mdi:block-helper" width={24} height={24} />,
 } as const;
 
@@ -88,7 +89,7 @@ const CountryFlag = ({ countryCode }: { countryCode: string }) => (
 );
 
 const ServiceGrid = ({ guild, isStatistics }: { guild: Guild; chain: NetworkType; isStatistics?: boolean }) => {
-  const cpu = guild.cpu ? (guild.cpu / 1_000).toFixed(2) : null;
+  const version: string | null = shortenVersionString(guild.serverFullVersionString);
 
   const services: ServiceItem[] = [
     { icon: SERVICE_ICONS.guild, name: 'Guild', availability: guild.guild, status: guild.guildOk },
@@ -102,10 +103,10 @@ const ServiceGrid = ({ guild, isStatistics }: { guild: Guild; chain: NetworkType
     { icon: SERVICE_ICONS.pricefeed, name: 'Price feed', availability: guild.pricefeed, status: guild.pricefeedOk },
     {
       icon: SERVICE_ICONS.cpu,
-      name: 'CPU',
-      value: cpu ? Number(cpu) * 1000 : null,
-      unit: 'ms',
-      availability: !!guild.cpu,
+      name: version || 'UNKNOWN',
+      value: undefined,
+      unit: undefined,
+      availability: !!guild.serverFullVersionString,
     },
   ];
 
