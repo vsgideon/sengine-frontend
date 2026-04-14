@@ -1,33 +1,55 @@
-import getClient from '@/app/api/apiClient';
-import { MissingBlocksResponse } from '@/types/missingBlocks';
+import { Block, MissingBlocksResponse } from '@/types/missingBlocks';
 
-const apiClient = getClient({
-  camelizeResponseData: true,
-  extractResponseData: true,
-});
+/**
+ * Same shape as sengine-backend /missing-blocks when missm/misst fails:
+ * empty data, then insertDummyDataIfEmpty fills one row per day in range
+ * (see routes.js insertDummyDataIfEmpty). We skip the HTTP hop entirely so
+ * the guild page does not hit the backend or Sentnl missing-blocks APIs.
+ */
 
 interface MissingBlocksParams {
   ownerName: string;
   startDate: string;
   endDate: string;
-  chain: string;
+  chain?: string;
+}
+
+function buildDummyMissingBlocksData(ownerName: string, startDate: string, endDate: string): Block[] {
+  const start = new Date(startDate);
+  const end = new Date(endDate);
+  const oneDayMs = 24 * 60 * 60 * 1000;
+  const dayCount = Math.max(1, Math.ceil((end.getTime() - start.getTime()) / oneDayMs));
+  const rows: Block[] = [];
+
+  for (let i = 0; i < dayCount; i++) {
+    const dateObj = new Date(start.getTime() + i * oneDayMs);
+    rows.push({
+      ownerName,
+      blockNumber: 231959980 + i,
+      date: dateObj,
+      roundMissed: false,
+      blocksMissed: false,
+      missedBlockCount: 0,
+      totalEmpty: 0,
+    });
+  }
+
+  return rows.reverse();
 }
 
 const getMissingBlocks = async ({
   ownerName,
   startDate,
   endDate,
-  chain = 'mainnet',
 }: MissingBlocksParams): Promise<MissingBlocksResponse> => {
-  const url = `/missing-blocks?ownerName=${ownerName}&startDate=${startDate}&endDate=${endDate}&chain=${chain}`;
+  const data = buildDummyMissingBlocksData(ownerName, startDate, endDate);
+  const days = Math.max(1, data.length);
 
-  try {
-    const response = await apiClient.get(url);
-    return response as unknown as MissingBlocksResponse;
-  } catch (error) {
-    console.error('Failed to fetch missing blocks:', error);
-    throw new Error(error instanceof Error ? error.message : 'Failed to fetch missing blocks data');
-  }
+  return {
+    ownerName,
+    days,
+    data,
+  };
 };
 
 export default getMissingBlocks;
