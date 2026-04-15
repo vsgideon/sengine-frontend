@@ -5,6 +5,7 @@ import { ValidationResultType } from '@/types/validation';
 import CopyButton from '../CopyButton';
 import { twMerge } from 'tailwind-merge';
 import Icon from '@/components/icons/Icon';
+import { getTestTypeDisplayLabel } from '@/configs/testTypeDisplay';
 
 const HTTP_STATUS = {
   SUCCESS: 200,
@@ -233,6 +234,8 @@ const GuildValidationItem: React.FC<{ validation: ValidationResultType; nodeType
     curl_command,
     error_message,
   } = validation;
+  const testTypeTitle = getTestTypeDisplayLabel(test_type);
+  const testTypeTooltip = test_type !== testTypeTitle ? test_type : undefined;
   return (
     <div className="flex gap-4 border border-gray-200 dark:border-gray-700 rounded-2xl p-4 hover:shadow-md transition-shadow">
       <div className="shrink-0">
@@ -248,7 +251,9 @@ const GuildValidationItem: React.FC<{ validation: ValidationResultType; nodeType
       </div>
       <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 flex-1">
         <div className="flex flex-col gap-2 sm:gap-3 flex-1">
-          <div className="text-base sm:text-lg font-semibold">{test_type}</div>
+          <div className="text-base sm:text-lg font-semibold" title={testTypeTooltip}>
+            {testTypeTitle}
+          </div>
           <div className="flex flex-col gap-3 sm:gap-4">
             <RequestSection requestType={request_type} url={url_called} payload={payload} />
             <ResponseSection

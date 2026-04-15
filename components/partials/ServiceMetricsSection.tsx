@@ -3,6 +3,7 @@
 import React from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 import { SimpleCard } from '@/components/ui/SimpleCard';
+import { getTestTypeDisplayLabel } from '@/configs/testTypeDisplay';
 
 interface MetricChartProps {
   data: Array<{
@@ -30,10 +31,14 @@ const MetricChart: React.FC<MetricChartProps> = ({ data, metricName, onBarClick 
     }
   };
 
+  const chartTitle = getTestTypeDisplayLabel(metricName);
+
   return (
     <SimpleCard>
       <div className="flex justify-between items-center mb-4">
-        <h3 className="text-base font-semibold text-gray-800">{metricName}</h3>
+        <h3 className="text-base font-semibold text-gray-800" title={metricName !== chartTitle ? metricName : undefined}>
+          {chartTitle}
+        </h3>
         <div className="text-sm text-gray-600">Average: {average.toFixed(1)}%</div>
       </div>
       <div style={{ width: '100%', height: '250px' }}>

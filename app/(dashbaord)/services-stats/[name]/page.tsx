@@ -163,7 +163,7 @@ const StatePage = async ({ params: { name }, searchParams }: PageProps) => {
             endDate={endDate}
           />
         )}
-        <ServiceMetricsGrid dailyUptime={dailyUptime} endpoints={nodes} />
+        <ServiceMetricsGrid dailyUptime={dailyUptime} endpoints={nodes} serviceName={name} />
       </div>
     );
   } catch (error) {

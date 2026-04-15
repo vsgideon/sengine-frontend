@@ -3,6 +3,7 @@
 import MetricChart from '@/components/partials/ServiceMetricsSection';
 import { EndpointMetrics } from '@/types/serviceMetrics';
 import { useEffect, useState, useMemo } from 'react';
+import { getTestTypeDisplayLabel, sortServiceStatMetrics } from '@/configs/testTypeDisplay';
 import { SimpleCard } from '../ui/SimpleCard';
 import { TestResult } from '@/types/TestResult';
 import { Icon } from '@iconify/react';
@@ -15,6 +16,8 @@ interface ServiceMetricsGridProps {
     percentages: Record<string, number>;
   }>;
   endpoints: { [endpointUrl: string]: EndpointMetrics };
+  /** Route segment from services-stats (e.g. hyperion); used for stable metric sort order. */
+  serviceName?: string;
 }
 
 interface TestResultProps {
@@ -56,14 +59,14 @@ const TestResultCard = React.memo(({ result }: TestResultProps) => {
   );
 });
 
-const ServiceMetricsGrid = ({ dailyUptime, endpoints }: ServiceMetricsGridProps) => {
+const ServiceMetricsGrid = ({ dailyUptime, endpoints, serviceName = '' }: ServiceMetricsGridProps) => {
   const [selectedTest, setSelectedTest] = useState<{ name: string; date: string } | null>(null);
   const [selectedTestResult, setSelectedTestResult] = useState<TestResult[]>([]);
 
-  const metricsToShow = useMemo(
-    () => [...new Set(dailyUptime.flatMap((item) => Object.keys(item.percentages)))],
-    [dailyUptime],
-  );
+  const metricsToShow = useMemo(() => {
+    const unique = [...new Set(dailyUptime.flatMap((item) => Object.keys(item.percentages)))];
+    return sortServiceStatMetrics(serviceName, unique);
+  }, [dailyUptime, serviceName]);
 
   const handleBarClick = async (data: { name: string; date: string }) => {
     setSelectedTest(data);
@@ -121,8 +124,11 @@ const ServiceMetricsGrid = ({ dailyUptime, endpoints }: ServiceMetricsGridProps)
               <Icon icon="heroicons:clipboard-document-check" className="text-primary-500" width={24} />
               <div>
                 <h3 className="text-xl font-semibold text-gray-900">Test Results</h3>
-                <p className="text-lg text-gray-600 mt-1">
-                  {selectedTest.name} • {selectedTest.date}
+                <p
+                  className="text-lg text-gray-600 mt-1"
+                  title={getTestTypeDisplayLabel(selectedTest.name) !== selectedTest.name ? selectedTest.name : undefined}
+                >
+                  {getTestTypeDisplayLabel(selectedTest.name)} • {selectedTest.date}
                 </p>
               </div>
             </div>
